@@ -134,6 +134,28 @@ Execute Stage 0 -> Stage 4 de forma autônoma (Conta A + Conta B, Matriz A×B, F
 
 ---
 
+## Limitations & Campaign Snapshot — 2026-12-29
+
+The first complete campaign through the gate covered 20 cases. These counts come from the local
+frozen register generated at `2026-12-28T23:19:19Z` and reviewed on 2026-12-29; they are local
+records, not a platform-audited benchmark.
+
+| Outcome | Cases |
+|---|---:|
+| Approved packages awaiting human submission | 2 |
+| Logged submissions (1 `New`, 2 `N/A`, 1 duplicate note) | 4 |
+| Frozen or duplicate cases | 14 |
+| **Total** | **20** |
+
+Confirmed payouts or accepted bounties: **0** as of 2026-12-29.
+
+The harness organises hypotheses, preserves reproduction evidence, and stops a report at the
+gate. It does not prove a bounty rate or a revenue outcome. The two approved packages still need
+a human to submit them; the four logged submissions are tracked by their platform status. The
+snapshot is refreshed when the desk state changes.
+
+---
+
 ## License
 
 MIT © 2026 Yuri Queiroz. See [LICENSE](LICENSE).
