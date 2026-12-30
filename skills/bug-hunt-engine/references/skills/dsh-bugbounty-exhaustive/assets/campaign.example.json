@@ -1,0 +1,25 @@
+{
+  "campaign_id": "replace-with-campaign-label",
+  "authorization_ref": "",
+  "policy_snapshot": "",
+  "policy_checked_at": "",
+  "allowed_origins": ["https://app.example.test"],
+  "excluded_path_prefixes": ["/production-data", "/admin/destructive"],
+  "allowed_operations": [],
+  "automation_and_ai_permitted": false,
+  "controlled_account_labels": [],
+  "callback_allowlist": [],
+  "runtime_limits": {
+    "requests_per_second": 1,
+    "concurrency": 1,
+    "max_requests": 10000,
+    "max_seconds": 7200
+  },
+  "limits": {
+    "max_surfaces": 50,
+    "max_mixed_tasks": 10000,
+    "max_chain_length": 3
+  },
+  "data_handling": "Keep redacted local evidence; do not store secrets in the ledger.",
+  "cleanup_and_recovery_ref": ""
+}

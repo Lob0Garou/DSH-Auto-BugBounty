@@ -1,0 +1,32 @@
+# Secrets, auth & local machine state
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+.artex-session.json
+credentials.local.json
+cordis.patch.yml
+
+# Campaign / target dumps & generated outputs
+engagements/
+scopes/
+brief/
+SUBMITS/
+REPORTS/
+_corpus-bb/
+runs/
+*.jsonl.local
+
+# Backups, scratch & caches
+.flow-backups/
+*.bak
+*.bak-*
+.cache/
+.scratch/
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
