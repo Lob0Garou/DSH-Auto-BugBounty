@@ -1,4 +1,4 @@
-# dsh-bugbounty-skills
+﻿# dsh-bugbounty-skills
 
 [![tests](https://github.com/Lob0Garou/dsh-bugbounty-skills/actions/workflows/tests.yml/badge.svg)](https://github.com/Lob0Garou/dsh-bugbounty-skills/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -24,6 +24,8 @@ flowchart TD
 ```
 
 For the full runtime anatomy of the core hunting skill — six layers, the F1–F7 pipeline, the exit-code gate contract, and the closure floors — see [`docs/bug-hunt-engine-system-design.md`](docs/bug-hunt-engine-system-design.md).
+
+For the repository-level map (skills, motor, plugins, gates and data flow) with eight diagrams, see [docs/repository-system-design.md](docs/repository-system-design.md).
 
 ---
 
