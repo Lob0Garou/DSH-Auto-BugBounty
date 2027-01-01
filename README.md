@@ -1,118 +1,85 @@
-﻿# dsh-bugbounty-skills
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/banner-light.png">
+  <img alt="dsh-bugbounty-skills — evidence-gated bug-bounty engine for DeepSeek Harness" src="docs/assets/banner-light.png">
+</picture>
+
+# dsh-bugbounty-skills
+
+**Evidence-gated autonomous bug-bounty engine for DeepSeek Harness (DSH).**
 
 [![tests](https://github.com/Lob0Garou/dsh-bugbounty-skills/actions/workflows/tests.yml/badge.svg)](https://github.com/Lob0Garou/dsh-bugbounty-skills/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+![DSH skills](https://img.shields.io/badge/DSH%20skills-15-blue)
+![Node](https://img.shields.io/badge/Node-24-339933)
 
-DeepSeek Harness (DSH) skills and motor for autonomous end-to-end bug bounty (`~/.dsh/skills`, `bugbounty-ops/`, Firecrawl Local MCP, ARTEX evidence review, Swarm execution, and Neon High submission readiness gating).
+Fifteen DSH skills plus a deterministic Node motor that takes a scoped target from program selection to a submission-ready package. Every request is scope-checked, every finding carries raw evidence, and the pipeline stops at `ready-for-click` for the final human submit.
 
-Designed for low-intervention hunting focused on **P1 / P2 / P3** findings, chained **P4 + P5** escalations, multi-user **A×B Object-Lifecycle** IDOR/BAC coverage, deterministic readiness verification, and a strict **Hard Stop (`ready-for-click`)** before platform submission.
+### Em português
 
----
+Motor de bug bounty autônomo e **evidence-gated** para o DeepSeek Harness (DSH): 15 skills + um motor determinístico em Node que leva um alvo com escopo até um pacote pronto para envio. Cada requisição passa por gate de escopo, cada achado precisa de prova bruta (request/response com SHA-256) e o pipeline para em **`ready-for-click`** — o clique final é sempre seu. Comece por [Quickstart](#quickstart), [Skills](#skills) ou [How it works in 30 seconds](#how-it-works-in-30-seconds).
 
-## Architecture & Autonomous Pipeline
+## Why this exists
+
+Autonomous hunters fail in predictable ways: invented endpoints, duplicate reports, scope drift, and findings with no reproducible wire trace. This repository encodes the control layer for those failure modes — the model proposes hypotheses, and deterministic gates decide what counts as evidence and when a case can move forward. Hunting runs with low intervention and stops before platform submission.
+
+- **Scope-first, fail-closed** — `scope-first.mjs` and `esteira` preflight exit codes (0–10) refuse to advance without valid scope, transport, state, and model lock.
+- **Receipts, not claims** — findings carry raw request/response evidence with SHA-256 metadata, tracked in a hypothesis graph and checked by `hunt-closure-gate.mjs` (Path A proof or Path B 7 mechanical floors).
+- **A×B authorization matrix** — two test accounts run a 7-operation object lifecycle (open/read, edit, delete, download, share/role, export/job/webhook, revoke + replay) so IDOR/BAC cannot pass on owned-object self-access.
+- **Human hard stop** — `bug-bounty-submission` runs sibling expansion, VRT guard, and the Neon readiness gate (maximum 2 fix rounds); 0 blockers produces `approved-package` and `ready-for-click`, never an automatic submission.
+
+## How it works in 30 seconds
 
 ```mermaid
-flowchart TD
-    Entry["Trigger: Target URL or bug-bounty-target-radar"] --> Stage0["Stage 0: Scope Gate (scope-first.mjs) & Target Selection"]
-    Stage0 --> Stage1["Stage 1: Unlock, Accounts A & B, A×B Matrix Init, Firecrawl Local Harvest, ARTEX, Swarm Onda 0A/0B, Target Intel, Neon Force"]
-    Stage1 --> Stage2["Stage 2: P1/P2/P3 Hunt + P4/P5 Impact Chaining + Regression Diff"]
-    Stage2 -->|CANDIDATE / Proven| Stage3["Stage 3: Submission Desk + VRT Guard + Neon High Readiness Gate"]
-    Stage3 -->|Blockers found, max 2 rounds| FixLoop["Auto-Fix Evidence / Re-Verify"]
-    FixLoop --> Stage3
-    Stage3 -->|approved-package, 0 blockers| Stage4["Stage 4: Platform Draft Fill + Form Check"]
-    Stage4 --> HardStop["HARD STOP: ready-for-click (Human Final Click)"]
+flowchart LR
+  T["Target URL or<br/>target-radar"] --> S["Scope gate<br/>scope-first + preflight"]
+  S --> H["Hunt loop<br/>hypothesis graph · A×B matrix · receipts"]
+  H --> G{"Closure gate<br/>Path A proof or<br/>Path B 7 floors"}
+  G -->|exit 0| D["Submission desk<br/>VRT guard · readiness gate"]
+  D --> R["ready-for-click<br/>human final click"]
+  S -->|blocked| X["Stop before<br/>any request"]
 ```
 
-For the full runtime anatomy of the core hunting skill — six layers, the F1–F7 pipeline, the exit-code gate contract, and the closure floors — see [`docs/bug-hunt-engine-system-design.md`](docs/bug-hunt-engine-system-design.md).
+Full anatomy and exit-code contract: [repository system design](docs/repository-system-design.md) and [bug-hunt-engine system design](docs/bug-hunt-engine-system-design.md).
 
-For the repository-level map (skills, motor, plugins, gates and data flow) with eight diagrams, see [docs/repository-system-design.md](docs/repository-system-design.md).
+## Quickstart
 
----
+**Prerequisites:** DeepSeek Harness (DSH) using `~/.dsh`, Node.js 24, and PowerShell on Windows for the installer. Firecrawl Local harvesters are optional and use the WSL `Ubuntu-24.04` shim installed into `~/.dsh/bin`.
 
-## Included Skills
+1. Clone:
 
-| Skill | Role in Pipeline |
-| :--- | :--- |
-| [`bug-bounty-autopilot`](skills/bug-bounty-autopilot/SKILL.md) | Master 5-stage orchestrator from target selection or URL to `ready-for-click` draft. |
-| [`bug-bounty-target-radar`](skills/bug-bounty-target-radar/SKILL.md) | Ranks fresh programs (`radar.mjs`), competition density, scope fit, and surface yield. |
-| [`bug-hunt-engine`](skills/bug-hunt-engine/SKILL.md) | Core exploitation engine: `prove-it`, Owned-Test-Account Trap guard, `A×B Object-Lifecycle Matrix`, serial walk vs stateless fan-out, and `regression-diff.mjs`. |
-| [`bug-bounty-swarm`](skills/bug-bounty-swarm/SKILL.md) | Wave-based parallel hunters: Onda 0A (`firecrawl-local` + JS mining), Onda 0B, 7 specialized lanes + `killer` escalation lane. |
-| [`bug-bounty-submission`](skills/bug-bounty-submission/SKILL.md) | Strict triage & packaging desk: sibling expansion, blind validator, `vrt-guard.mjs`, `neon-readiness-gate.mjs` (max 2 fix rounds), `HOLD`, and `desk.mjs`. |
-| [`target-intel`](skills/target-intel/SKILL.md) | Docs/JS intelligence (`intel.mjs`), Firecrawl Local research index (`_corpus-bb/research-2026`), docs crawl, and method retrieval (`query.mjs`). |
-| [`artex-evidence-review`](skills/artex-evidence-review/SKILL.md) | Evidence grading and artifact verification (`artex-bridge.mjs`). |
-| [`neon-force`](skills/neon-force/SKILL.md) | Deep attack surface probing and escalation pressure (`neon-force.mjs`). |
-| [`bug-bounty-frontier`](skills/bug-bounty-frontier/SKILL.md) | Novel attack paths when standard checklists plateau (`frontier.mjs`). |
-| [`fast-browser`](skills/fast-browser/SKILL.md) | High-speed browser state inspection, dual-session isolation (Account A vs Account B), and replay capture. |
-| [`strix-pentest`](skills/strix-pentest/SKILL.md) | Structured offensive checks and verification playbooks. |
-| [`deep-asset-hunt`](skills/deep-asset-hunt/SKILL.md) | One-asset persistent assessment loop: sealed evidence packets, blind dual-model review, and a fail-closed decision engine. |
-| [`neon-hunt`](skills/neon-hunt/SKILL.md) | Gemini 4 Neon hunt over engagement artifacts: v3 evidence rubric, scope/duplicate gate, payout ranking. |
-| [`link-strike`](skills/link-strike/SKILL.md) | Link/host to model chain: passive recon, artifact assembly, Gemini 4 Neon dispatch with retry. |
-| [`hacking-tools`](skills/hacking-tools/SKILL.md) | Search the curated yogsec/Hacking-Tools catalog (868 tools, 50 categories) by barrier. |
+```powershell
+git clone https://github.com/Lob0Garou/dsh-bugbounty-skills.git
+cd dsh-bugbounty-skills
+```
 
----
-
-## Deterministic CLI & Motor Engines (`bugbounty-ops/`)
-
-- **Research Harvester & 45-Day Fresh Distiller:** `bugbounty-ops/tools/harvest-research.mjs` (`crawl`, `map`, `index`, `fresh45`) + `bugbounty-ops/tools/harvest-fresh-45d.mjs` — crawls Medium public RSS + PortSwigger/Assetnote/Doyensec/ProjectDiscovery/Trail of Bits via `firecrawl-local` (0 credits), filters paywalls & AI slop, and distills rolling 45-day write-ups into `bugbounty-ops/motor/methods/fresh-45d.jsonl`.
-- **Method Catalog & Query:** `bugbounty-ops/motor/methods/core-p1p2.jsonl` + `fresh-45d.jsonl` + `bugbounty-ops/motor/methods/query.mjs` (`m-01`..`m-22` + rolling 45-day methods with recency boost).
-- **Regression Diff:** `bugbounty-ops/motor/regression-diff.mjs` — detects surface/behavior deltas across snapshots and re-tests.
-- **Prior-Art & Duplicate-Clock Gate:** `bugbounty-ops/motor/prior-art-gate.mjs` — 3-gate anti-duplicate engine combining DefectDojo-style structural fingerprinting, Open-Kritt `dedupe_step_3` pre-PoC root-cause clustering, local/GHSA/OSV.dev prior-art indexing, and Duplicate Clock (`LOW`/`MEDIUM`/`HIGH`) collision-velocity scoring.
-- **Neon High Readiness Gate:** `bugbounty-ops/tools/submission-desk/neon-readiness-gate.mjs` — evaluates complete submission packages and enforces `approved-package` with zero blockers before platform draft filling (`desk.mjs`).
-- **Cookie & Session Safety:** `bugbounty-ops/tools/cookie-safety.mjs` + `cookie-safety.test.mjs` — static guard preventing unsafe Chrome cookie extraction patterns across scripts.
-- **Submission Desk & VRT Guard:** `bugbounty-ops/tools/submission-desk/{desk,validate,readiness,vrt-guard,package,promote,reports}.mjs`.
-
----
-
-## A×B Object-Lifecycle Matrix & Revoked Collaborator Replay
-
-Two-account authorization testing (`m-21` & `m-22` in `core-p1p2.jsonl`) is first-class in `bug-bounty-autopilot` (`state/ab-matrix.json`) and `bug-hunt-engine`:
-
-1. **Account A** creates, owns, and configures a target object (`invoice`, `file`, `message`, `project`, `report`, `webhook`, `API key`).
-2. **Account B** (cross-tenant / different org / lower-role user) executes the **7-Operation Lifecycle Matrix** against Account A's object IDs/tokens:
-   - `Open / Read` (`GET`)
-   - `Edit / Patch` (`PUT` / `PATCH`)
-   - `Delete / Archive` (`DELETE`)
-   - `Download / Presigned URL`
-   - `Share / Invite / Role Escalation`
-   - `Export / Async Job / Webhook Trigger`
-   - `Revoke + Replay` (`m-22`: invite B → capture token/session/presigned link/subscription → revoke B → replay after revocation across REST, GraphQL, WebSocket, and async exports)
-
-Every cross-user violation must prove real tenant/victim impact (never failing into the Owned-Test-Account Trap where A accesses A).
-
----
-
-## Firecrawl Local Setup
-
-- **Windows shim:** [`bin/firecrawl-local.cmd`](bin/firecrawl-local.cmd) delegates to WSL `Ubuntu-24.04` (`/home/yuri/.local/bin/firecrawl-local`) with zero cloud credits.
-- **DSH MCP snippet:** [`config/mcp-firecrawl-local.patch.yml`](config/mcp-firecrawl-local.patch.yml) exposes `mcp-firecrawl-local` (`--public-only --browser never`). Merge into `%USERPROFILE%\.dsh\profiles\web\cordis.patch.yml`.
-
----
-
-## Installation
-
-Preview what will be installed (non-destructive `-WhatIf`):
+2. Preview and install (existing skills are backed up under `.flow-backups`):
 
 ```powershell
 .\scripts\install-skills.ps1 -WhatIf
-```
-
-Install skills + `firecrawl-local.cmd` into `%USERPROFILE%\.dsh` (automatically backs up existing skills to `%USERPROFILE%\.dsh\skills\.flow-backups\`):
-
-```powershell
 .\scripts\install-skills.ps1
 ```
 
-Optional: also install [`config/dsh-AGENTS.md`](config/dsh-AGENTS.md) to `%USERPROFILE%\.dsh\AGENTS.md`:
+To also install `config/dsh-AGENTS.md` into `%USERPROFILE%\.dsh\AGENTS.md`, add `-InstallAgentsMd` to the install command.
 
-```powershell
-.\scripts\install-skills.ps1 -InstallAgentsMd
+3. Trigger on a direct target URL:
+
+```text
+Use bug-bounty-autopilot on this target: https://hackerone.com/TARGET (or https://bugcrowd.com/engagements/TARGET).
+Run Stage 0 -> Stage 4 autonomously (Account A + Account B, A×B matrix, Firecrawl Local, Swarm, Target Intel, Neon Force, P4/P5 chaining, Submission Desk + Neon High gate with at most 2 fix rounds) and stop at ready-for-click for my final click.
 ```
 
----
+<details>
+<summary>Autonomous target radar</summary>
 
-## Verification
+```text
+Use bug-bounty-autopilot starting with bug-bounty-target-radar to select the best active program within scope and low noise.
+Run Stage 0 -> Stage 4 autonomously (Account A + Account B, A×B matrix, Firecrawl Local, Swarm, Target Intel, Neon Force, P4/P5 chaining, Submission Desk + Neon High gate with at most 2 fix rounds) and stop at ready-for-click for my final click.
+```
 
-Run the full standalone Node test suite from the repository root (Windows/PowerShell):
+</details>
+
+Run the standalone suite (**23 test files / 119 tests** — same discovery command as GitHub Actions on `windows-latest`):
 
 ```powershell
 $tests = Get-ChildItem -Recurse -File -Filter '*.test.mjs' |
@@ -122,47 +89,73 @@ $env:NODE_OPTIONS = '--test-isolation=none'
 node --test @tests
 ```
 
-The local gate runs **23 test files / 119 tests**; GitHub Actions runs the same discovery command on `windows-latest`.
+## Skills
 
----
+Each link opens that skill's policy entry point.
 
-## Copy-Paste Triggers (DSH Autopilot)
+**Orchestration (2)**
+- [`bug-bounty-autopilot`](skills/bug-bounty-autopilot/SKILL.md) — five-stage master orchestrator from target or radar to `ready-for-click`.
+- [`bug-bounty-target-radar`](skills/bug-bounty-target-radar/SKILL.md) — ranks active programs by scope fit, competition density, and surface yield.
 
-### 1. Direct Target URL
+**Hunting (5)**
+- [`bug-hunt-engine`](skills/bug-hunt-engine/SKILL.md) — core exploitation engine: `prove-it`, hypothesis graph, A×B matrix, regression diff.
+- [`bug-bounty-swarm`](skills/bug-bounty-swarm/SKILL.md) — parallel hunter waves: Onda 0A/0B, seven specialist lanes, and a `killer` escalation lane.
+- [`deep-asset-hunt`](skills/deep-asset-hunt/SKILL.md) — persistent single-asset loop with sealed packets and blind dual-model review.
+- [`link-strike`](skills/link-strike/SKILL.md) — link or host to passive recon, evidence artifact, and model dispatch.
+- [`strix-pentest`](skills/strix-pentest/SKILL.md) — black-box offensive executor run from DSH with structured verification playbooks.
+
+**Intelligence & escalation (4)**
+- [`target-intel`](skills/target-intel/SKILL.md) — docs/JS intelligence, research corpus retrieval, and investigation plans.
+- [`neon-force`](skills/neon-force/SKILL.md) — deep surface probing and escalation pressure via the orchestrator bridge.
+- [`neon-hunt`](skills/neon-hunt/SKILL.md) — Gemini 4 Neon artifact review with the v3 evidence rubric and scope/duplicate gates.
+- [`bug-bounty-frontier`](skills/bug-bounty-frontier/SKILL.md) — second opinion on evidence summaries to pick novel paths when checklists plateau.
+
+**Evidence & submission (3)**
+- [`artex-evidence-review`](skills/artex-evidence-review/SKILL.md) — evidence grading and artifact verification.
+- [`bug-bounty-submission`](skills/bug-bounty-submission/SKILL.md) — blind validation, VRT guard, readiness gate, packaging, and `ready-for-click` desk.
+- [`fast-browser`](skills/fast-browser/SKILL.md) — dual-session browser state isolation (Account A vs Account B) and replay capture.
+
+**Utility (1)**
+- [`hacking-tools`](skills/hacking-tools/SKILL.md) — lookup in the curated 868-tool, 50-category catalog by current barrier.
+
+## Safety model
+
+- **Scope gate before requests** — `scope-first.mjs` and preflight fail closed (non-zero exit codes) until scope and state are valid.
+- **Verifiable evidence** — proof requires raw request/response artifacts with hashes; hypotheses and dead ends live in `state/`.
+- **Duplicate pressure** — `prior-art-gate.mjs` combines structural fingerprinting, root-cause clustering, and duplicate-clock scoring before PoC spend.
+- **No autonomous submission** — final status is `ready-for-click`; only the operator submits to a platform.
+
+Run this tooling only against targets in scope of a program you are authorized to test.
+
+## Repository layout & deep dives
+
 ```text
-Use bug-bounty-autopilot neste alvo: https://hackerone.com/TARGET (ou https://bugcrowd.com/engagements/TARGET).
-Execute Stage 0 -> Stage 4 de forma autônoma (Conta A + Conta B, Matriz A×B, Firecrawl Local, Swarm, Target Intel, Neon Force, chaining de P4/P5, Submission Desk + Neon High Gate com no máximo 2 rounds de correção) e pare apenas em ready-for-click para meu clique final.
+skills/                15 DSH skill packs (SKILL.md policy packs)
+bugbounty-ops/
+  esteira/             engagement state machine, queue, preflight
+  motor/               hypothesis graph, hunt arsenal, closure gate, prior-art gate, waves
+  tools/               submission-desk, VRT/readiness gates, harvesters, cookie safety
+  deep-hunt/           blind dual-model review, decision engine, SQLite state store
+  lib/                 engagement paths, radar intel, scaledown, target handoff
+plugins/               dsh-vuln-board, dsh-hunt-live, dsh-new-hunt (server routes + client UI)
+docs/                  system-design docs and eight rendered diagram sets
+scripts/ config/ bin/  installer, MCP patch, AGENTS.md, Firecrawl Local Windows shim
 ```
 
-### 2. Autonomous Target Radar Hunt
-```text
-Use bug-bounty-autopilot começando pelo bug-bounty-target-radar para selecionar o melhor programa ativo dentro do escopo e baixo ruído.
-Execute Stage 0 -> Stage 4 de forma autônoma (Conta A + Conta B, Matriz A×B, Firecrawl Local, Swarm, Target Intel, Neon Force, chaining de P4/P5, Submission Desk + Neon High Gate com no máximo 2 rounds de correção) e pare apenas em ready-for-click para meu clique final.
-```
+This repo ships policy and the deterministic motor. Runtime engagement state (`engagements/<slug>/`, `scopes/`, `runs/`, `SUBMITS/`) stays on disk and is git-ignored.
 
----
+| Core engine anatomy | Repository map |
+| :---: | :---: |
+| [<img src="docs/diagrams/03-pipeline.png" alt="bug-hunt-engine pipeline" width="440">](docs/bug-hunt-engine-system-design.md) | [<img src="docs/diagrams/02-repo-map.png" alt="Repository container map" width="440">](docs/repository-system-design.md) |
 
-## Limitations & Campaign Snapshot — 2026-12-29
+- [bug-hunt-engine system design](docs/bug-hunt-engine-system-design.md) — F1–F7 pipeline, exit-code contract, closure floors.
+- [Repository system design](docs/repository-system-design.md) — 8 diagrams: context, repo map, pipeline, data flow, exit codes, closure gate, deep-hunt, sequence.
 
-The first complete campaign through the gate covered 20 cases. These counts come from the local
-frozen register generated at `2026-12-28T23:19:19Z` and reviewed on 2026-12-29; they are local
-records, not a platform-audited benchmark.
+## Contributing
 
-| Outcome | Cases |
-|---|---:|
-| Approved packages awaiting human submission | 2 |
-| Logged submissions (1 `New`, 2 `N/A`, 1 duplicate note) | 4 |
-| Frozen or duplicate cases | 14 |
-| **Total** | **20** |
-
-Confirmed payouts or accepted bounties: **0** as of 2026-12-29.
-
-The harness organises hypotheses, preserves reproduction evidence, and stops a report at the
-gate. It does not prove a bounty rate or a revenue outcome. The two approved packages still need
-a human to submit them; the four logged submissions are tracked by their platform status. The
-snapshot is refreshed when the desk state changes.
-
----
+- Keep policy in `skills/` and deterministic logic in `bugbounty-ops/`; avoid hiding business logic only in prose.
+- Run the Quickstart test suite before opening a pull request; CI runs on `windows-latest` with Node 24.
+- Do not commit engagement dumps, credentials, cookies, or `.env` files (`engagements/`, `scopes/`, `runs/`, `*.pem`, `*.key` are git-ignored).
 
 ## License
 
