@@ -10,7 +10,7 @@ description: >
 
 # BUG HUNT ENGINE — o motor de ponta a ponta
 
-> **Doutrina única (precedência máxima):** [DOCTRINE.md](file:///c:/Users/Yuri/Desktop/Yuri/deepseek-harness/bugbounty-ops/docs/DOCTRINE.md) (`bugbounty-ops/docs/DOCTRINE.md`). Contratos de evidência bruta (`wire-probe.mjs`), 5 portas, pisos por classe, Matriz A×B de 7 ops, budget de taxa (`429`/CF `1015`), Anti-Under-Exploitation e 3 Perfis de Alvo vivem lá — não duplique prosa aqui.
+> **Doutrina única (precedência máxima):** `DOCTRINE.md` (`bugbounty-ops/docs/DOCTRINE.md`). Contratos de evidência bruta (`wire-probe.mjs`), 5 portas, pisos por classe, Matriz A×B de 7 ops, budget de taxa (`429`/CF `1015`), Anti-Under-Exploitation e 3 Perfis de Alvo vivem lá — não duplique prosa aqui.
 
 ## Routing, estado e entrada única
 

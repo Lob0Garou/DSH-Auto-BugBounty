@@ -269,7 +269,7 @@ Exact line: `MIT © 2026 Yuri Queiroz. See [LICENSE](LICENSE).`
   - Same palette, wordmark, tagline, and 4 chips at 64 px safe margins (60 px wordmark, 32 px tagline).
   - Bottom-left small caption: `github.com/Lob0Garou/dsh-bugbounty-skills`.
 - Constraints:
-  - No target names, no URLs of external platforms, no third-party logos, no personal file paths (`C:\Users\Yuri`, `/home/yuri`), no payout or case-count claims.
+  - No target names, no URLs of external platforms, no third-party logos, no personal file paths (`C:\Users\<user>`, `/home/yuri`), no payout or case-count claims.
   - All text must fit inside the canvas with no clipping or overlap.
 
 ### 5.3 Rendering Method

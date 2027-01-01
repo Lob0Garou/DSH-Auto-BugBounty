@@ -12,8 +12,8 @@
 
 ## Working Directory, Worktree, and Guardrails
 
-- **Repository clone (main worktree):** `C:\Users\Yuri\AppData\Local\Temp\dsh-autobugbounty-design` — branch `main` is checked out here (currently at local commit `f910a27`, containing the approved spec).
-- **Execution worktree (use this for Tasks 1–5):** `C:\Users\Yuri\AppData\Local\Temp\dshab-readme-worktree` — branch `feat/readme-homepage`, branched from `f910a27`. It already contains the approved spec at `docs/superpowers/specs/2027-01-01-readme-homepage-design.md`.
+- **Repository clone (main worktree):** `%TEMP%\main-clone` — branch `main` is checked out here (currently at local commit `f910a27`, containing the approved spec).
+- **Execution worktree (use this for Tasks 1–5):** `<worktree>` — branch `feat/readme-homepage`, branched from `f910a27`. It already contains the approved spec at `docs/superpowers/specs/2027-01-01-readme-homepage-design.md`.
 - **Remote:** `https://github.com/Lob0Garou/dsh-bugbounty-skills`, default branch `main`, currently at `581e54b`.
 - **Mandatory environment cleanup before every `git` or `gh` command** (this machine has broken `GIT_CONFIG_KEY_0..9` environment variables that make git fail unless cleared):
 
@@ -51,7 +51,7 @@ Do not touch: `skills/`, `bugbounty-ops/`, `plugins/`, `.github/`, `scripts/`, `
 
 - [x] **Step 1: Write the deterministic verifier script**
 
-Use the `write` tool to create `C:\Users\Yuri\AppData\Local\Temp\dshab-verify-readme.py` with this exact content:
+Use the `write` tool to create `%TEMP%\dshab-verify-readme.py` with this exact content:
 
 ```python
 #!/usr/bin/env python3
@@ -221,7 +221,7 @@ if __name__ == "__main__":
 Run in PowerShell:
 
 ```powershell
-python "$env:TEMP\dshab-verify-readme.py" "C:\Users\Yuri\AppData\Local\Temp\dshab-readme-worktree" all
+python "$env:TEMP\dshab-verify-readme.py" "<worktree>" all
 Write-Output "exit=$LASTEXITCODE"
 ```
 
@@ -234,8 +234,8 @@ Also confirm clean git baseline and branch:
 
 ```powershell
 Get-ChildItem Env: | Where-Object { $_.Name -like 'GIT_CONFIG*' } | ForEach-Object { Remove-Item "Env:$($_.Name)" -ErrorAction SilentlyContinue }
-git -C "C:\Users\Yuri\AppData\Local\Temp\dshab-readme-worktree" branch --show-current
-git -C "C:\Users\Yuri\AppData\Local\Temp\dshab-readme-worktree" status --porcelain
+git -C "<worktree>" branch --show-current
+git -C "<worktree>" status --porcelain
 ```
 
 Expected: branch `feat/readme-homepage`; `status --porcelain` prints nothing (clean tree — spec and plan are already committed on this branch).
@@ -253,7 +253,7 @@ Expected: branch `feat/readme-homepage`; `status --porcelain` prints nothing (cl
 
 - [x] **Step 1: Write the temporary SVG-to-PNG rasterizer helper**
 
-Use the `write` tool to create `C:\Users\Yuri\AppData\Local\Temp\dshab-banner-helpers.py` with this exact content:
+Use the `write` tool to create `%TEMP%\dshab-banner-helpers.py` with this exact content:
 
 ```python
 #!/usr/bin/env python3
@@ -313,7 +313,7 @@ if __name__ == "__main__":
 
 - [x] **Step 2: Write `docs/assets/banner-dark.svg`**
 
-Use the `write` tool to create `C:\Users\Yuri\AppData\Local\Temp\dshab-readme-worktree\docs\assets\banner-dark.svg` with this exact content:
+Use the `write` tool to create `<worktree>\docs\assets\banner-dark.svg` with this exact content:
 
 ```xml
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="400" viewBox="0 0 1600 400" role="img" aria-label="dsh-bugbounty-skills — evidence-gated bug-bounty engine for DeepSeek Harness">
@@ -370,7 +370,7 @@ Use the `write` tool to create `C:\Users\Yuri\AppData\Local\Temp\dshab-readme-wo
 
 - [x] **Step 3: Write `docs/assets/banner-light.svg`**
 
-Use the `write` tool to create `C:\Users\Yuri\AppData\Local\Temp\dshab-readme-worktree\docs\assets\banner-light.svg` with this exact content:
+Use the `write` tool to create `<worktree>\docs\assets\banner-light.svg` with this exact content:
 
 ```xml
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="400" viewBox="0 0 1600 400" role="img" aria-label="dsh-bugbounty-skills — evidence-gated bug-bounty engine for DeepSeek Harness">
@@ -425,7 +425,7 @@ Use the `write` tool to create `C:\Users\Yuri\AppData\Local\Temp\dshab-readme-wo
 Run in PowerShell:
 
 ```powershell
-$wt = "C:\Users\Yuri\AppData\Local\Temp\dshab-readme-worktree"
+$wt = "<worktree>"
 python "$env:TEMP\dshab-banner-helpers.py" "$wt\docs\assets\banner-dark.svg" "$wt\docs\assets\banner-dark.png" 1600 400
 python "$env:TEMP\dshab-banner-helpers.py" "$wt\docs\assets\banner-light.svg" "$wt\docs\assets\banner-light.png" 1600 400
 python "$env:TEMP\dshab-verify-readme.py" $wt banners
@@ -436,8 +436,8 @@ Expected: two `OK banner-...png 1600x400 ... bytes` lines (each size well below 
 - [x] **Step 5: Visually inspect both rendered PNGs**
 
 Call `read_image` on:
-- `C:\Users\Yuri\AppData\Local\Temp\dshab-readme-worktree\docs\assets\banner-dark.png`
-- `C:\Users\Yuri\AppData\Local\Temp\dshab-readme-worktree\docs\assets\banner-light.png`
+- `<worktree>\docs\assets\banner-dark.png`
+- `<worktree>\docs\assets\banner-light.png`
 
 Check: all text legible and high-contrast, chips contain their labels without clipping, no overlaps between text and nodes, right panel inside the frame with equal margins. If a defect is visible, edit the SVG geometry, re-run Step 4, and re-inspect with `read_image` before continuing.
 
@@ -447,7 +447,7 @@ Run:
 
 ```powershell
 Get-ChildItem Env: | Where-Object { $_.Name -like 'GIT_CONFIG*' } | ForEach-Object { Remove-Item "Env:$($_.Name)" -ErrorAction SilentlyContinue }
-Set-Location "C:\Users\Yuri\AppData\Local\Temp\dshab-readme-worktree"
+Set-Location "<worktree>"
 git add docs/assets/banner-dark.svg docs/assets/banner-dark.png docs/assets/banner-light.svg docs/assets/banner-light.png
 git commit -m "docs: add dark and light hero banners"
 git status --porcelain
@@ -465,7 +465,7 @@ Expected: commit succeeds on `feat/readme-homepage`; `git status --porcelain` is
 
 - [x] **Step 1: Write the temporary social preview SVG**
 
-Use the `write` tool to create `C:\Users\Yuri\AppData\Local\Temp\dshab-social-preview.svg` with this exact content:
+Use the `write` tool to create `%TEMP%\dshab-social-preview.svg` with this exact content:
 
 ```xml
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="dsh-bugbounty-skills — evidence-gated autonomous bug-bounty engine">
@@ -523,7 +523,7 @@ Use the `write` tool to create `C:\Users\Yuri\AppData\Local\Temp\dshab-social-pr
 Run in PowerShell:
 
 ```powershell
-$wt = "C:\Users\Yuri\AppData\Local\Temp\dshab-readme-worktree"
+$wt = "<worktree>"
 python "$env:TEMP\dshab-banner-helpers.py" "$env:TEMP\dshab-social-preview.svg" "$wt\docs\assets\social-preview.png" 1280 640
 python "$env:TEMP\dshab-verify-readme.py" $wt assets
 ```
@@ -532,7 +532,7 @@ Expected: `OK social-preview.png 1280x640 ... bytes` and `PASS (assets)` with ex
 
 - [x] **Step 3: Visually inspect the social preview PNG**
 
-Call `read_image` on `C:\Users\Yuri\AppData\Local\Temp\dshab-readme-worktree\docs\assets\social-preview.png`.
+Call `read_image` on `<worktree>\docs\assets\social-preview.png`.
 
 Check: no text overlap, chips fit labels, pipeline labels clear of circles, repo URL readable with bottom margin inside frame, no external logos or target names. If a defect appears, edit the temp SVG, re-run Step 2, and re-inspect with `read_image` before committing.
 
@@ -542,7 +542,7 @@ Run:
 
 ```powershell
 Get-ChildItem Env: | Where-Object { $_.Name -like 'GIT_CONFIG*' } | ForEach-Object { Remove-Item "Env:$($_.Name)" -ErrorAction SilentlyContinue }
-Set-Location "C:\Users\Yuri\AppData\Local\Temp\dshab-readme-worktree"
+Set-Location "<worktree>"
 git add docs/assets/social-preview.png
 git commit -m "docs: add social preview card"
 git status --porcelain
@@ -565,7 +565,7 @@ Expected: commit succeeds, `git status --porcelain` is empty, and `git ls-files 
 
 - [x] **Step 1: Replace `README.md` with the exact content below**
 
-Use the `write` tool to overwrite `C:\Users\Yuri\AppData\Local\Temp\dshab-readme-worktree\README.md` with this exact content:
+Use the `write` tool to overwrite `<worktree>\README.md` with this exact content:
 
 ````markdown
 <picture>
@@ -741,7 +741,7 @@ MIT © 2026 Yuri Queiroz. See [LICENSE](LICENSE).
 Run in PowerShell:
 
 ```powershell
-$wt = "C:\Users\Yuri\AppData\Local\Temp\dshab-readme-worktree"
+$wt = "<worktree>"
 python "$env:TEMP\dshab-verify-readme.py" $wt all
 Write-Output "exit=$LASTEXITCODE"
 ```
@@ -753,7 +753,7 @@ Expected: `PASS (all)` and `exit=0`.
 Run in PowerShell:
 
 ```powershell
-Set-Location "C:\Users\Yuri\AppData\Local\Temp\dshab-readme-worktree"
+Set-Location "<worktree>"
 $readme = Get-Content .\README.md -Raw
 $m = [regex]::Match($readme, '(?s)```mermaid\r?\n(.*?)```')
 if (-not $m.Success) { throw 'Mermaid block not found' }
@@ -774,7 +774,7 @@ Run:
 
 ```powershell
 Get-ChildItem Env: | Where-Object { $_.Name -like 'GIT_CONFIG*' } | ForEach-Object { Remove-Item "Env:$($_.Name)" -ErrorAction SilentlyContinue }
-Set-Location "C:\Users\Yuri\AppData\Local\Temp\dshab-readme-worktree"
+Set-Location "<worktree>"
 git add README.md
 git commit -m "docs: rewrite README as layered evidence-gated landing page"
 git status --porcelain
@@ -794,7 +794,7 @@ Expected: commit succeeds; `git status --porcelain` is empty.
 Run in PowerShell:
 
 ```powershell
-Set-Location "C:\Users\Yuri\AppData\Local\Temp\dshab-readme-worktree"
+Set-Location "<worktree>"
 $tests = Get-ChildItem -Recurse -File -Filter '*.test.mjs' |
   Where-Object { $_.FullName -notmatch 'node_modules' } |
   ForEach-Object { $_.FullName }
@@ -816,7 +816,7 @@ Run:
 
 ```powershell
 Get-ChildItem Env: | Where-Object { $_.Name -like 'GIT_CONFIG*' } | ForEach-Object { Remove-Item "Env:$($_.Name)" -ErrorAction SilentlyContinue }
-Set-Location "C:\Users\Yuri\AppData\Local\Temp\dshab-readme-worktree"
+Set-Location "<worktree>"
 git status --porcelain
 git fetch origin main
 git diff --name-only origin/main...HEAD
@@ -852,7 +852,7 @@ Run:
 
 ```powershell
 Get-ChildItem Env: | Where-Object { $_.Name -like 'GIT_CONFIG*' } | ForEach-Object { Remove-Item "Env:$($_.Name)" -ErrorAction SilentlyContinue }
-Set-Location "C:\Users\Yuri\AppData\Local\Temp\dshab-readme-worktree"
+Set-Location "<worktree>"
 git status --porcelain
 git fetch origin main
 git merge-base --is-ancestor origin/main HEAD
@@ -868,7 +868,7 @@ Run:
 
 ```powershell
 Get-ChildItem Env: | Where-Object { $_.Name -like 'GIT_CONFIG*' } | ForEach-Object { Remove-Item "Env:$($_.Name)" -ErrorAction SilentlyContinue }
-Set-Location "C:\Users\Yuri\AppData\Local\Temp\dshab-readme-worktree"
+Set-Location "<worktree>"
 git push origin feat/readme-homepage:main
 if ($LASTEXITCODE -ne 0) { throw 'git push failed — do not force-push; inspect origin/main' }
 git fetch origin main
@@ -916,7 +916,7 @@ Also sync the local main worktree branch so it is not left behind:
 
 ```powershell
 Get-ChildItem Env: | Where-Object { $_.Name -like 'GIT_CONFIG*' } | ForEach-Object { Remove-Item "Env:$($_.Name)" -ErrorAction SilentlyContinue }
-git -C "C:\Users\Yuri\AppData\Local\Temp\dsh-autobugbounty-design" pull --ff-only origin main
+git -C "%TEMP%\main-clone" pull --ff-only origin main
 ```
 
 Expected: `Fast-forward` output (or already up to date after sync) and exit code 0.
@@ -926,5 +926,5 @@ Expected: `Fast-forward` output (or already up to date after sync) and exit code
 Print in the final operator-facing summary:
 - The merged commit SHA on `origin/main` and the GitHub URL `https://github.com/Lob0Garou/dsh-bugbounty-skills`.
 - The social preview PNG URL: `https://github.com/Lob0Garou/dsh-bugbounty-skills/blob/main/docs/assets/social-preview.png`.
-- Instruction: open `https://github.com/Lob0Garou/dsh-bugbounty-skills/settings`, scroll to **Social preview**, click **Upload an image** (or **Edit** → **Upload an image**), and upload local file `C:\Users\Yuri\AppData\Local\Temp\dshab-readme-worktree\docs\assets\social-preview.png` (1280×640, < 1 MB), then **Save changes**.
+- Instruction: open `https://github.com/Lob0Garou/dsh-bugbounty-skills/settings`, scroll to **Social preview**, click **Upload an image** (or **Edit** → **Upload an image**), and upload local file `<worktree>\docs\assets\social-preview.png` (1280×640, < 1 MB), then **Save changes**.
 - Remind the operator that temporary helper scripts live only in `%TEMP%` and are not part of the repository.
