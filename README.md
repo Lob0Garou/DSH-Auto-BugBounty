@@ -1,9 +1,9 @@
-# DSH-Auto-BugBounty
+# dsh-bugbounty-skills
 
-[![tests](https://github.com/Lob0Garou/DSH-Auto-BugBounty/actions/workflows/tests.yml/badge.svg)](https://github.com/Lob0Garou/DSH-Auto-BugBounty/actions/workflows/tests.yml)
+[![tests](https://github.com/Lob0Garou/dsh-bugbounty-skills/actions/workflows/tests.yml/badge.svg)](https://github.com/Lob0Garou/dsh-bugbounty-skills/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Autonomous end-to-end Bug Bounty pipeline built for DSH (`~/.dsh/skills`, `bugbounty-ops/`, Firecrawl Local MCP, ARTEX evidence review, Swarm execution, and Neon High submission readiness gating).
+DeepSeek Harness (DSH) skills and motor for autonomous end-to-end bug bounty (`~/.dsh/skills`, `bugbounty-ops/`, Firecrawl Local MCP, ARTEX evidence review, Swarm execution, and Neon High submission readiness gating).
 
 Designed for low-intervention hunting focused on **P1 / P2 / P3** findings, chained **P4 + P5** escalations, multi-user **A×B Object-Lifecycle** IDOR/BAC coverage, deterministic readiness verification, and a strict **Hard Stop (`ready-for-click`)** before platform submission.
 
