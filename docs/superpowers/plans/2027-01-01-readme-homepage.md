@@ -288,6 +288,7 @@ def main() -> int:
             CHROME,
             "--headless=new",
             "--disable-gpu",
+            "--disable-lcd-text",
             "--no-first-run",
             "--hide-scrollbars",
             "--force-device-scale-factor=1",
@@ -319,16 +320,16 @@ Use the `write` tool to create `C:\Users\Yuri\AppData\Local\Temp\dshab-readme-wo
   <defs>
     <linearGradient id="bg-grad" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#0B1220"/>
-      <stop offset="100%" stop-color="#101B30"/>
+      <stop offset="100%" stop-color="#131D33"/>
     </linearGradient>
   </defs>
   <rect x="0" y="0" width="1600" height="400" fill="url(#bg-grad)"/>
   <rect x="0" y="0" width="8" height="400" fill="#3DDC97"/>
 
   <rect x="72" y="76" width="5" height="20" fill="#3DDC97"/>
-  <text x="88" y="93" fill="#3DDC97" font-family="Consolas, monospace" font-size="18" font-weight="bold" letter-spacing="1.5">DEEPSEEK HARNESS · BUG BOUNTY MOTOR</text>
+  <text x="88" y="93" fill="#3DDC97" font-family="Consolas, 'Cascadia Mono', monospace" font-size="18" font-weight="bold" letter-spacing="1.5">DEEPSEEK HARNESS · BUG BOUNTY MOTOR</text>
 
-  <text x="72" y="168" fill="#E6EDF3" font-family="Consolas, monospace" font-size="52" font-weight="bold">dsh-bugbounty-skills</text>
+  <text x="72" y="168" fill="#E6EDF3" font-family="Consolas, 'Cascadia Mono', monospace" font-size="52" font-weight="bold">dsh-bugbounty-skills</text>
   <text x="72" y="215" fill="#9BA8C0" font-family="'Segoe UI', Arial, sans-serif" font-size="25">Evidence-gated autonomous bug-bounty engine</text>
 
   <rect x="72" y="252" width="172" height="48" rx="24" fill="#131D33" stroke="#7AA2F7" stroke-width="1.5"/>
@@ -341,10 +342,10 @@ Use the `write` tool to create `C:\Users\Yuri\AppData\Local\Temp\dshab-readme-wo
   <text x="544" y="283" text-anchor="middle" fill="#E6EDF3" font-family="'Segoe UI', Arial, sans-serif" font-size="20">A×B matrix</text>
 
   <rect x="636" y="252" width="212" height="48" rx="24" fill="#131D33" stroke="#3DDC97" stroke-width="2"/>
-  <text x="742" y="283" text-anchor="middle" fill="#3DDC97" font-family="Consolas, monospace" font-size="20" font-weight="bold">ready-for-click</text>
+  <text x="742" y="283" text-anchor="middle" fill="#3DDC97" font-family="Consolas, 'Cascadia Mono', monospace" font-size="20" font-weight="bold">ready-for-click</text>
 
   <rect x="1056" y="72" width="472" height="256" rx="24" fill="#131D33"/>
-  <text x="1088" y="115" fill="#9BA8C0" font-family="Consolas, monospace" font-size="16">deterministic pipeline</text>
+  <text x="1088" y="115" fill="#9BA8C0" font-family="Consolas, 'Cascadia Mono', monospace" font-size="16">deterministic pipeline</text>
 
   <line x1="1126" y1="192" x2="1182" y2="192" stroke="#7AA2F7" stroke-width="3"/>
   <line x1="1218" y1="192" x2="1274" y2="192" stroke="#7AA2F7" stroke-width="3"/>
@@ -357,13 +358,13 @@ Use the `write` tool to create `C:\Users\Yuri\AppData\Local\Temp\dshab-readme-wo
   <circle cx="1384" cy="192" r="18" fill="#0B1220" stroke="#7AA2F7" stroke-width="2.5"/>
   <circle cx="1476" cy="192" r="18" fill="#3DDC97" stroke="#3DDC97" stroke-width="2.5"/>
 
-  <text x="1108" y="240" text-anchor="middle" fill="#9BA8C0" font-family="Consolas, monospace" font-size="15">scope</text>
-  <text x="1200" y="240" text-anchor="middle" fill="#9BA8C0" font-family="Consolas, monospace" font-size="15">hunt</text>
-  <text x="1292" y="240" text-anchor="middle" fill="#9BA8C0" font-family="Consolas, monospace" font-size="15">gate</text>
-  <text x="1384" y="240" text-anchor="middle" fill="#9BA8C0" font-family="Consolas, monospace" font-size="15">desk</text>
-  <text x="1476" y="240" text-anchor="middle" fill="#3DDC97" font-family="Consolas, monospace" font-size="15" font-weight="bold">click</text>
+  <text x="1108" y="240" text-anchor="middle" fill="#9BA8C0" font-family="Consolas, 'Cascadia Mono', monospace" font-size="15">scope</text>
+  <text x="1200" y="240" text-anchor="middle" fill="#9BA8C0" font-family="Consolas, 'Cascadia Mono', monospace" font-size="15">hunt</text>
+  <text x="1292" y="240" text-anchor="middle" fill="#9BA8C0" font-family="Consolas, 'Cascadia Mono', monospace" font-size="15">gate</text>
+  <text x="1384" y="240" text-anchor="middle" fill="#9BA8C0" font-family="Consolas, 'Cascadia Mono', monospace" font-size="15">desk</text>
+  <text x="1476" y="240" text-anchor="middle" fill="#3DDC97" font-family="Consolas, 'Cascadia Mono', monospace" font-size="15" font-weight="bold">click</text>
 
-  <text x="1292" y="296" text-anchor="middle" fill="#9BA8C0" font-family="Consolas, monospace" font-size="14">exit 0 advances · non-zero stops</text>
+  <text x="1292" y="296" text-anchor="middle" fill="#9BA8C0" font-family="Consolas, 'Cascadia Mono', monospace" font-size="14">exit 0 advances · non-zero stops</text>
 </svg>
 ```
 
@@ -375,47 +376,47 @@ Use the `write` tool to create `C:\Users\Yuri\AppData\Local\Temp\dshab-readme-wo
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="400" viewBox="0 0 1600 400" role="img" aria-label="dsh-bugbounty-skills — evidence-gated bug-bounty engine for DeepSeek Harness">
   <rect x="0" y="0" width="1600" height="400" fill="#FFFFFF"/>
   <rect x="0" y="0" width="8" height="400" fill="#3DDC97"/>
-  <rect x="0" y="398" width="1600" height="2" fill="#F1F5FB"/>
+  <rect x="8" y="398" width="1592" height="2" fill="#F1F5FB"/>
 
   <rect x="72" y="76" width="5" height="20" fill="#3DDC97"/>
-  <text x="88" y="93" fill="#475569" font-family="Consolas, monospace" font-size="18" font-weight="bold" letter-spacing="1.5">DEEPSEEK HARNESS · BUG BOUNTY MOTOR</text>
+  <text x="88" y="93" fill="#475569" font-family="Consolas, 'Cascadia Mono', monospace" font-size="18" font-weight="bold" letter-spacing="1.5">DEEPSEEK HARNESS · BUG BOUNTY MOTOR</text>
 
-  <text x="72" y="168" fill="#0B1220" font-family="Consolas, monospace" font-size="52" font-weight="bold">dsh-bugbounty-skills</text>
+  <text x="72" y="168" fill="#0B1220" font-family="Consolas, 'Cascadia Mono', monospace" font-size="52" font-weight="bold">dsh-bugbounty-skills</text>
   <text x="72" y="215" fill="#475569" font-family="'Segoe UI', Arial, sans-serif" font-size="25">Evidence-gated autonomous bug-bounty engine</text>
 
-  <rect x="72" y="252" width="172" height="48" rx="24" fill="#F1F5FB" stroke="#7AA2F7" stroke-width="1.5"/>
+  <rect x="72" y="252" width="172" height="48" rx="24" fill="#F1F5FB" stroke="#3B6BD6" stroke-width="1.5"/>
   <text x="158" y="283" text-anchor="middle" fill="#0B1220" font-family="'Segoe UI', Arial, sans-serif" font-size="20">15 DSH skills</text>
 
-  <rect x="260" y="252" width="192" height="48" rx="24" fill="#F1F5FB" stroke="#7AA2F7" stroke-width="1.5"/>
+  <rect x="260" y="252" width="192" height="48" rx="24" fill="#F1F5FB" stroke="#3B6BD6" stroke-width="1.5"/>
   <text x="356" y="283" text-anchor="middle" fill="#0B1220" font-family="'Segoe UI', Arial, sans-serif" font-size="20">Evidence-gated</text>
 
-  <rect x="468" y="252" width="152" height="48" rx="24" fill="#F1F5FB" stroke="#7AA2F7" stroke-width="1.5"/>
+  <rect x="468" y="252" width="152" height="48" rx="24" fill="#F1F5FB" stroke="#3B6BD6" stroke-width="1.5"/>
   <text x="544" y="283" text-anchor="middle" fill="#0B1220" font-family="'Segoe UI', Arial, sans-serif" font-size="20">A×B matrix</text>
 
-  <rect x="636" y="252" width="212" height="48" rx="24" fill="#F1F5FB" stroke="#3DDC97" stroke-width="2"/>
-  <text x="742" y="283" text-anchor="middle" fill="#0B1220" font-family="Consolas, monospace" font-size="20" font-weight="bold">ready-for-click</text>
+  <rect x="636" y="252" width="212" height="48" rx="24" fill="#F1F5FB" stroke="#128A55" stroke-width="2"/>
+  <text x="742" y="283" text-anchor="middle" fill="#0B1220" font-family="Consolas, 'Cascadia Mono', monospace" font-size="20" font-weight="bold">ready-for-click</text>
 
   <rect x="1056" y="72" width="472" height="256" rx="24" fill="#F1F5FB"/>
-  <text x="1088" y="115" fill="#475569" font-family="Consolas, monospace" font-size="16">deterministic pipeline</text>
+  <text x="1088" y="115" fill="#475569" font-family="Consolas, 'Cascadia Mono', monospace" font-size="16">deterministic pipeline</text>
 
-  <line x1="1126" y1="192" x2="1182" y2="192" stroke="#7AA2F7" stroke-width="3"/>
-  <line x1="1218" y1="192" x2="1274" y2="192" stroke="#7AA2F7" stroke-width="3"/>
-  <line x1="1310" y1="192" x2="1366" y2="192" stroke="#7AA2F7" stroke-width="3"/>
-  <line x1="1402" y1="192" x2="1458" y2="192" stroke="#7AA2F7" stroke-width="3"/>
+  <line x1="1126" y1="192" x2="1182" y2="192" stroke="#3B6BD6" stroke-width="3"/>
+  <line x1="1218" y1="192" x2="1274" y2="192" stroke="#3B6BD6" stroke-width="3"/>
+  <line x1="1310" y1="192" x2="1366" y2="192" stroke="#3B6BD6" stroke-width="3"/>
+  <line x1="1402" y1="192" x2="1458" y2="192" stroke="#3B6BD6" stroke-width="3"/>
 
-  <circle cx="1108" cy="192" r="18" fill="#FFFFFF" stroke="#7AA2F7" stroke-width="2.5"/>
-  <circle cx="1200" cy="192" r="18" fill="#FFFFFF" stroke="#7AA2F7" stroke-width="2.5"/>
-  <circle cx="1292" cy="192" r="18" fill="#FFFFFF" stroke="#7AA2F7" stroke-width="2.5"/>
-  <circle cx="1384" cy="192" r="18" fill="#FFFFFF" stroke="#7AA2F7" stroke-width="2.5"/>
-  <circle cx="1476" cy="192" r="18" fill="#3DDC97" stroke="#3DDC97" stroke-width="2.5"/>
+  <circle cx="1108" cy="192" r="18" fill="#FFFFFF" stroke="#3B6BD6" stroke-width="2.5"/>
+  <circle cx="1200" cy="192" r="18" fill="#FFFFFF" stroke="#3B6BD6" stroke-width="2.5"/>
+  <circle cx="1292" cy="192" r="18" fill="#FFFFFF" stroke="#3B6BD6" stroke-width="2.5"/>
+  <circle cx="1384" cy="192" r="18" fill="#FFFFFF" stroke="#3B6BD6" stroke-width="2.5"/>
+  <circle cx="1476" cy="192" r="18" fill="#3DDC97" stroke="#128A55" stroke-width="2.5"/>
 
-  <text x="1108" y="240" text-anchor="middle" fill="#475569" font-family="Consolas, monospace" font-size="15">scope</text>
-  <text x="1200" y="240" text-anchor="middle" fill="#475569" font-family="Consolas, monospace" font-size="15">hunt</text>
-  <text x="1292" y="240" text-anchor="middle" fill="#475569" font-family="Consolas, monospace" font-size="15">gate</text>
-  <text x="1384" y="240" text-anchor="middle" fill="#475569" font-family="Consolas, monospace" font-size="15">desk</text>
-  <text x="1476" y="240" text-anchor="middle" fill="#0B1220" font-family="Consolas, monospace" font-size="15" font-weight="bold">click</text>
+  <text x="1108" y="240" text-anchor="middle" fill="#475569" font-family="Consolas, 'Cascadia Mono', monospace" font-size="15">scope</text>
+  <text x="1200" y="240" text-anchor="middle" fill="#475569" font-family="Consolas, 'Cascadia Mono', monospace" font-size="15">hunt</text>
+  <text x="1292" y="240" text-anchor="middle" fill="#475569" font-family="Consolas, 'Cascadia Mono', monospace" font-size="15">gate</text>
+  <text x="1384" y="240" text-anchor="middle" fill="#475569" font-family="Consolas, 'Cascadia Mono', monospace" font-size="15">desk</text>
+  <text x="1476" y="240" text-anchor="middle" fill="#0B1220" font-family="Consolas, 'Cascadia Mono', monospace" font-size="15" font-weight="bold">click</text>
 
-  <text x="1292" y="296" text-anchor="middle" fill="#475569" font-family="Consolas, monospace" font-size="14">exit 0 advances · non-zero stops</text>
+  <text x="1292" y="296" text-anchor="middle" fill="#475569" font-family="Consolas, 'Cascadia Mono', monospace" font-size="14">exit 0 advances · non-zero stops</text>
 </svg>
 ```
 

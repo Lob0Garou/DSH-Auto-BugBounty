@@ -249,6 +249,7 @@ Exact line: `MIT © 2026 Yuri Queiroz. See [LICENSE](LICENSE).`
   - Dark: background `#0B1220`, secondary panel `#131D33`, primary text `#E6EDF3`, secondary text `#9BA8C0`.
   - Light: background `#FFFFFF`, secondary panel `#F1F5FB`, primary text `#0B1220`, secondary text `#475569`.
   - Accents (both variants): indigo `#7AA2F7` and mint `#3DDC97`.
+- Note (Task 2 quality review): light variant uses accessible stroke tokens #3B6BD6 (indigo) and #128A55 (mint) for >=4:1 non-text contrast on light surfaces while keeping #3DDC97 mint fills and the #475569 eyebrow label (7.6:1 text contrast); PNGs are rasterized with --disable-lcd-text to avoid RGB subpixel fringing.
 - Typography:
   - Wordmark: `Consolas, "Cascadia Mono", monospace`, bold, ~52 px on 1600×400 banner (scaled ~40 px on 1280×640 social preview).
   - Tagline and chips: `Segoe UI, Arial, sans-serif`, ~24 px tagline, ~20 px chip labels on banner.
