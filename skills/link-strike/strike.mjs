@@ -489,8 +489,8 @@ if (sub === 'artifact') {
   if (scopeDir && existsSync(join(scopeDir, 'scope.json'))) {
     const sc = JSON.parse(readFileSync(join(scopeDir, 'scope.json'), 'utf8'));
     const recPath = (() => { try { return new URL(rec.target).pathname; } catch { return '/' } })();
-    // O campo `asset` carrega o rótulo descritivo inteiro ("Klaviyo WebApp -
-    // klaviyo.com"). Casamento por igualdade de string nunca acerta, então os
+    // O campo `asset` carrega o rótulo descritivo inteiro ("Acme WebApp -
+    // acme.com"). Casamento por igualdade de string nunca acerta, então os
     // tokens (domínio, curinga, IP, caminho) são extraídos do rótulo e testados
     // um a um. `cobertura` é registrada porque domínio-pai é interpretação, não
     // consequência: quem triagem decide.

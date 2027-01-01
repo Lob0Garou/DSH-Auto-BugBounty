@@ -73,7 +73,7 @@ O pedido exige, por achado: conclusão de uma linha com severidade e classe, o r
 ## Limites conhecidos
 
 - **WAF challenge**: se a raiz devolve 403 de Cloudflare, o artefato marca `blocking` e avisa. Endpoint que exige JS pode dar falso negativo; o caminho é browser (`fast-browser`) ou sessão autenticada.
-- **Site de marketing rende superfície pobre.** `www.klaviyo.com` devolveu 65 caminhos e 0 de API — o valor aparece em host de API, painel ou app.
+- **Site de marketing rende superfície pobre.** Um site público de marketing devolveu 65 caminhos e 0 de API — o valor aparece em host de API, painel ou app.
 - **Alvo livre não autoriza submissão.** Sem programa, o achado existe mas não tem formulário que o receba.
 - **O recon passa por baixo de `robots.txt`** e sonda caminhos fixos. Se o alvo tiver rate limit agressivo, use `--active` desligado e espaçe as rodadas.
 - O bridge abre uma conversa nova no Antigravity por tentativa, até 180 s cada. Três tentativas ≈ 9 min.
