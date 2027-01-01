@@ -320,7 +320,7 @@ Use the `write` tool to create `C:\Users\Yuri\AppData\Local\Temp\dshab-readme-wo
   <defs>
     <linearGradient id="bg-grad" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#0B1220"/>
-      <stop offset="100%" stop-color="#131D33"/>
+      <stop offset="100%" stop-color="#0B1220"/>
     </linearGradient>
   </defs>
   <rect x="0" y="0" width="1600" height="400" fill="url(#bg-grad)"/>
