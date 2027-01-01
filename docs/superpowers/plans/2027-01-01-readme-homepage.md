@@ -496,11 +496,11 @@ Use the `write` tool to create `C:\Users\Yuri\AppData\Local\Temp\dshab-social-pr
   <rect x="702" y="310" width="236" height="56" rx="28" fill="#131D33" stroke="#3DDC97" stroke-width="2"/>
   <text x="820" y="346" text-anchor="middle" fill="#3DDC97" font-family="Consolas, monospace" font-size="22" font-weight="bold">ready-for-click</text>
 
-  <rect x="64" y="390" width="1152" height="136" rx="20" fill="#131D33"/>
-  <line x1="222" y1="446" x2="398" y2="446" stroke="#7AA2F7" stroke-width="3"/>
-  <line x1="442" y1="446" x2="618" y2="446" stroke="#7AA2F7" stroke-width="3"/>
-  <line x1="662" y1="446" x2="838" y2="446" stroke="#7AA2F7" stroke-width="3"/>
-  <line x1="882" y1="446" x2="1058" y2="446" stroke="#7AA2F7" stroke-width="3"/>
+  <rect x="64" y="390" width="1152" height="136" rx="20" fill="#131D33" stroke="#7AA2F7" stroke-opacity="0.4" stroke-width="1.5"/>
+  <line x1="200" y1="446" x2="420" y2="446" stroke="#7AA2F7" stroke-width="3"/>
+  <line x1="420" y1="446" x2="640" y2="446" stroke="#7AA2F7" stroke-width="3"/>
+  <line x1="640" y1="446" x2="860" y2="446" stroke="#7AA2F7" stroke-width="3"/>
+  <line x1="860" y1="446" x2="1080" y2="446" stroke="#7AA2F7" stroke-width="3"/>
 
   <circle cx="200" cy="446" r="20" fill="#0B1220" stroke="#7AA2F7" stroke-width="3"/>
   <circle cx="420" cy="446" r="20" fill="#0B1220" stroke="#7AA2F7" stroke-width="3"/>
@@ -508,13 +508,13 @@ Use the `write` tool to create `C:\Users\Yuri\AppData\Local\Temp\dshab-social-pr
   <circle cx="860" cy="446" r="20" fill="#0B1220" stroke="#7AA2F7" stroke-width="3"/>
   <circle cx="1080" cy="446" r="20" fill="#3DDC97" stroke="#3DDC97" stroke-width="3"/>
 
-  <text x="200" y="502" text-anchor="middle" fill="#9BA8C0" font-family="Consolas, monospace" font-size="18">scope</text>
-  <text x="420" y="502" text-anchor="middle" fill="#9BA8C0" font-family="Consolas, monospace" font-size="18">hunt</text>
-  <text x="640" y="502" text-anchor="middle" fill="#9BA8C0" font-family="Consolas, monospace" font-size="18">gate</text>
-  <text x="860" y="502" text-anchor="middle" fill="#9BA8C0" font-family="Consolas, monospace" font-size="18">desk</text>
-  <text x="1080" y="502" text-anchor="middle" fill="#3DDC97" font-family="Consolas, monospace" font-size="18" font-weight="bold">click</text>
+  <text x="200" y="503" text-anchor="middle" fill="#9BA8C0" font-family="Consolas, monospace" font-size="20">scope</text>
+  <text x="420" y="503" text-anchor="middle" fill="#9BA8C0" font-family="Consolas, monospace" font-size="20">hunt</text>
+  <text x="640" y="503" text-anchor="middle" fill="#9BA8C0" font-family="Consolas, monospace" font-size="20">gate</text>
+  <text x="860" y="503" text-anchor="middle" fill="#9BA8C0" font-family="Consolas, monospace" font-size="20">desk</text>
+  <text x="1080" y="503" text-anchor="middle" fill="#3DDC97" font-family="Consolas, monospace" font-size="20" font-weight="bold">click</text>
 
-  <text x="64" y="574" fill="#9BA8C0" font-family="Consolas, monospace" font-size="20">github.com/Lob0Garou/dsh-bugbounty-skills</text>
+  <text x="64" y="576" fill="#9BA8C0" font-family="Consolas, monospace" font-size="22">github.com/Lob0Garou/dsh-bugbounty-skills</text>
 </svg>
 ```
 
