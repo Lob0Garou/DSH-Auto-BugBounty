@@ -23,6 +23,8 @@ flowchart TD
     Stage4 --> HardStop["HARD STOP: ready-for-click (Human Final Click)"]
 ```
 
+For the full runtime anatomy of the core hunting skill — six layers, the F1–F7 pipeline, the exit-code gate contract, and the closure floors — see [`docs/bug-hunt-engine-system-design.md`](docs/bug-hunt-engine-system-design.md).
+
 ---
 
 ## Included Skills
