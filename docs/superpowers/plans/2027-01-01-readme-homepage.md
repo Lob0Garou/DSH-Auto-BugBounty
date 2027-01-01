@@ -49,7 +49,7 @@ Do not touch: `skills/`, `bugbounty-ops/`, `plugins/`, `.github/`, `scripts/`, `
 - Create: `$env:TEMP\dshab-verify-readme.py` (temporary verifier, never committed)
 - Already committed on `feat/readme-homepage` during planning: `docs/superpowers/plans/2027-01-01-readme-homepage.md` and `docs/superpowers/specs/2027-01-01-readme-homepage-design.md`
 
-- [ ] **Step 1: Write the deterministic verifier script**
+- [x] **Step 1: Write the deterministic verifier script**
 
 Use the `write` tool to create `C:\Users\Yuri\AppData\Local\Temp\dshab-verify-readme.py` with this exact content:
 
@@ -216,7 +216,7 @@ if __name__ == "__main__":
     raise SystemExit(main())
 ```
 
-- [ ] **Step 2: Run verifier against baseline and confirm it fails (red)**
+- [x] **Step 2: Run verifier against baseline and confirm it fails (red)**
 
 Run in PowerShell:
 
@@ -251,7 +251,7 @@ Expected: branch `feat/readme-homepage`; `status --porcelain` prints nothing (cl
 - Create: `docs/assets/banner-light.svg`
 - Create: `docs/assets/banner-light.png`
 
-- [ ] **Step 1: Write the temporary SVG-to-PNG rasterizer helper**
+- [x] **Step 1: Write the temporary SVG-to-PNG rasterizer helper**
 
 Use the `write` tool to create `C:\Users\Yuri\AppData\Local\Temp\dshab-banner-helpers.py` with this exact content:
 
@@ -311,7 +311,7 @@ if __name__ == "__main__":
     raise SystemExit(main())
 ```
 
-- [ ] **Step 2: Write `docs/assets/banner-dark.svg`**
+- [x] **Step 2: Write `docs/assets/banner-dark.svg`**
 
 Use the `write` tool to create `C:\Users\Yuri\AppData\Local\Temp\dshab-readme-worktree\docs\assets\banner-dark.svg` with this exact content:
 
@@ -368,7 +368,7 @@ Use the `write` tool to create `C:\Users\Yuri\AppData\Local\Temp\dshab-readme-wo
 </svg>
 ```
 
-- [ ] **Step 3: Write `docs/assets/banner-light.svg`**
+- [x] **Step 3: Write `docs/assets/banner-light.svg`**
 
 Use the `write` tool to create `C:\Users\Yuri\AppData\Local\Temp\dshab-readme-worktree\docs\assets\banner-light.svg` with this exact content:
 
@@ -420,7 +420,7 @@ Use the `write` tool to create `C:\Users\Yuri\AppData\Local\Temp\dshab-readme-wo
 </svg>
 ```
 
-- [ ] **Step 4: Render both PNGs and verify dimensions/sizes**
+- [x] **Step 4: Render both PNGs and verify dimensions/sizes**
 
 Run in PowerShell:
 
@@ -433,7 +433,7 @@ python "$env:TEMP\dshab-verify-readme.py" $wt banners
 
 Expected: two `OK banner-...png 1600x400 ... bytes` lines (each size well below 500,000 bytes), then `PASS (banners)` and `$LASTEXITCODE -eq 0`.
 
-- [ ] **Step 5: Visually inspect both rendered PNGs**
+- [x] **Step 5: Visually inspect both rendered PNGs**
 
 Call `read_image` on:
 - `C:\Users\Yuri\AppData\Local\Temp\dshab-readme-worktree\docs\assets\banner-dark.png`
@@ -441,7 +441,7 @@ Call `read_image` on:
 
 Check: all text legible and high-contrast, chips contain their labels without clipping, no overlaps between text and nodes, right panel inside the frame with equal margins. If a defect is visible, edit the SVG geometry, re-run Step 4, and re-inspect with `read_image` before continuing.
 
-- [ ] **Step 6: Commit banner sources and PNGs**
+- [x] **Step 6: Commit banner sources and PNGs**
 
 Run:
 
@@ -463,7 +463,7 @@ Expected: commit succeeds on `feat/readme-homepage`; `git status --porcelain` is
 - Create: `$env:TEMP\dshab-social-preview.svg` (temporary SVG source outside git, never committed)
 - Create: `docs/assets/social-preview.png`
 
-- [ ] **Step 1: Write the temporary social preview SVG**
+- [x] **Step 1: Write the temporary social preview SVG**
 
 Use the `write` tool to create `C:\Users\Yuri\AppData\Local\Temp\dshab-social-preview.svg` with this exact content:
 
@@ -518,7 +518,7 @@ Use the `write` tool to create `C:\Users\Yuri\AppData\Local\Temp\dshab-social-pr
 </svg>
 ```
 
-- [ ] **Step 2: Render and run asset checks**
+- [x] **Step 2: Render and run asset checks**
 
 Run in PowerShell:
 
@@ -530,13 +530,13 @@ python "$env:TEMP\dshab-verify-readme.py" $wt assets
 
 Expected: `OK social-preview.png 1280x640 ... bytes` and `PASS (assets)` with exit code 0.
 
-- [ ] **Step 3: Visually inspect the social preview PNG**
+- [x] **Step 3: Visually inspect the social preview PNG**
 
 Call `read_image` on `C:\Users\Yuri\AppData\Local\Temp\dshab-readme-worktree\docs\assets\social-preview.png`.
 
 Check: no text overlap, chips fit labels, pipeline labels clear of circles, repo URL readable with bottom margin inside frame, no external logos or target names. If a defect appears, edit the temp SVG, re-run Step 2, and re-inspect with `read_image` before committing.
 
-- [ ] **Step 4: Commit only `docs/assets/social-preview.png`**
+- [x] **Step 4: Commit only `docs/assets/social-preview.png`**
 
 Run:
 
@@ -563,7 +563,7 @@ Expected: commit succeeds, `git status --porcelain` is empty, and `git ls-files 
 **Files:**
 - Modify (full replacement): `README.md`
 
-- [ ] **Step 1: Replace `README.md` with the exact content below**
+- [x] **Step 1: Replace `README.md` with the exact content below**
 
 Use the `write` tool to overwrite `C:\Users\Yuri\AppData\Local\Temp\dshab-readme-worktree\README.md` with this exact content:
 
@@ -593,7 +593,7 @@ Motor de bug bounty autônomo e **evidence-gated** para o DeepSeek Harness (DSH)
 
 Autonomous hunters fail in predictable ways: invented endpoints, duplicate reports, scope drift, and findings with no reproducible wire trace. This repository encodes the control layer for those failure modes — the model proposes hypotheses, and deterministic gates decide what counts as evidence and when a case can move forward. Hunting runs with low intervention and stops before platform submission.
 
-- **Scope-first, fail-closed** — `scope-first.mjs` and `esteira` preflight exit codes (0, 2–10) refuse to advance without valid scope, target, state, evidence trail, and model lock.
+- **Scope-first, fail-closed** — `scope-first.mjs` and `esteira` preflight fail closed (preflight exit codes 0, 2–10) without valid scope, target, state, evidence trail, and model lock.
 - **Receipts, not claims** — findings carry raw request/response evidence with SHA-256 metadata, tracked in a hypothesis graph and checked by `hunt-closure-gate.mjs` (Path A proof or Path B 7 mechanical floors).
 - **A×B authorization matrix** — two test accounts run a 7-operation object lifecycle (open/read, edit, delete, download, share/role, export/job/webhook, revoke + replay) so IDOR/BAC cannot pass on owned-object self-access.
 - **Human hard stop** — `bug-bounty-submission` runs sibling expansion, VRT guard, and the Neon readiness gate (maximum 2 fix rounds); 0 blockers produces `approved-package` and `ready-for-click`, never an automatic submission.
@@ -654,9 +654,11 @@ Run Stage 0 -> Stage 4 autonomously (Account A + Account B, A×B matrix, Firecra
 Run the standalone suite (**23 test files / 119 tests** — same discovery command as GitHub Actions on `windows-latest`):
 
 ```powershell
+$ErrorActionPreference = 'Stop'
 $tests = Get-ChildItem -Recurse -File -Filter '*.test.mjs' |
   Where-Object { $_.FullName -notmatch 'node_modules' } |
   ForEach-Object { $_.FullName }
+if (-not $tests) { throw 'No test files found' }
 $env:NODE_OPTIONS = '--test-isolation=none'
 node --test @tests
 ```
@@ -670,7 +672,7 @@ Each link opens that skill's policy entry point.
 - [`bug-bounty-target-radar`](skills/bug-bounty-target-radar/SKILL.md) — ranks active programs by scope fit, competition, and surface yield.
 
 **Hunting (5)**
-- [`bug-hunt-engine`](skills/bug-hunt-engine/SKILL.md) — exploitation engine: `prove-it`, hypothesis graph, A×B matrix, regression diff.
+- [`bug-hunt-engine`](skills/bug-hunt-engine/SKILL.md) — exploitation engine: hypothesis graph, A×B, wire-first proof, regression diff.
 - [`bug-bounty-swarm`](skills/bug-bounty-swarm/SKILL.md) — parallel hunter waves: Onda 0A/0B, seven specialist lanes incl. `killer`.
 - [`deep-asset-hunt`](skills/deep-asset-hunt/SKILL.md) — persistent single-asset loop with sealed packets and blind dual-model review.
 - [`link-strike`](skills/link-strike/SKILL.md) — link or host to passive recon, evidence artifact, and model dispatch.
@@ -678,9 +680,9 @@ Each link opens that skill's policy entry point.
 
 **Intelligence & escalation (4)**
 - [`target-intel`](skills/target-intel/SKILL.md) — docs/JS intelligence, research corpus retrieval, and investigation plans.
-- [`neon-force`](skills/neon-force/SKILL.md) — deep surface probing and escalation pressure via the orchestrator bridge.
+- [`neon-force`](skills/neon-force/SKILL.md) — Neon/Hydrogen orchestrator swarm over captured live state and artifacts.
 - [`neon-hunt`](skills/neon-hunt/SKILL.md) — Gemini 4 Neon artifact review with the v3 evidence rubric and scope/duplicate gates.
-- [`bug-bounty-frontier`](skills/bug-bounty-frontier/SKILL.md) — second opinion on evidence summaries to pick novel escalation paths.
+- [`bug-bounty-frontier`](skills/bug-bounty-frontier/SKILL.md) — second opinion on evidence summaries to find what local scans missed.
 
 **Evidence & submission (3)**
 - [`artex-evidence-review`](skills/artex-evidence-review/SKILL.md) — evidence grading and artifact verification.
@@ -734,7 +736,7 @@ This repo ships policy and the deterministic motor. Runtime engagement state (`e
 MIT © 2026 Yuri Queiroz. See [LICENSE](LICENSE).
 ````
 
-- [ ] **Step 2: Run full verifier (green)**
+- [x] **Step 2: Run full verifier (green)**
 
 Run in PowerShell:
 
@@ -746,7 +748,7 @@ Write-Output "exit=$LASTEXITCODE"
 
 Expected: `PASS (all)` and `exit=0`.
 
-- [ ] **Step 3: Render-check the README Mermaid diagram**
+- [x] **Step 3: Render-check the README Mermaid diagram**
 
 Run in PowerShell:
 
@@ -766,7 +768,7 @@ Write-Output "Mermaid OK (HTTP 200, $($body.Length) bytes)"
 
 Expected: `Mermaid OK (HTTP 200, ... bytes)` and exit code 0.
 
-- [ ] **Step 4: Commit the README replacement**
+- [x] **Step 4: Commit the README replacement**
 
 Run:
 
@@ -787,7 +789,7 @@ Expected: commit succeeds; `git status --porcelain` is empty.
 **Files:**
 - No files created or modified in git.
 
-- [ ] **Step 1: Run the full Node test suite using the CI command**
+- [x] **Step 1: Run the full Node test suite using the CI command**
 
 Run in PowerShell:
 
@@ -808,7 +810,7 @@ Write-Output "Tests verified: 23 files, 119 tests, 0 failures"
 
 Expected: `node_exit=0`, `tests 119`, `pass 119`, `fail 0`, and `Tests verified: 23 files, 119 tests, 0 failures`.
 
-- [ ] **Step 2: Audit diff scope and cleanliness**
+- [x] **Step 2: Audit diff scope and cleanliness**
 
 Run:
 

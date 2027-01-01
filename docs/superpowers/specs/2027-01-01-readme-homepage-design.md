@@ -2,7 +2,7 @@
 
 Date: 2027-01-01
 Repository: `Lob0Garou/dsh-bugbounty-skills` (public, branch `main`, baseline commit `581e54b`)
-Status: Approved direction; awaiting spec review before implementation planning.
+Status: Approved; implemented on feat/readme-homepage (971aa93).
 
 ## 1. Goal
 
@@ -81,7 +81,7 @@ Lead paragraph (exact meaning, 3 sentences max in English):
 - The result is low-intervention hunting that stops before platform submission.
 
 Four bullets:
-- **Scope-first, fail-closed** — `scope-first.mjs` plus `esteira` preflight exit codes (0, 2–10) refuse to advance without valid scope, target, state, evidence trail, and model lock.
+- **Scope-first, fail-closed** — `scope-first.mjs` and `esteira` preflight fail closed (preflight exit codes 0, 2–10) without valid scope, target, state, evidence trail, and model lock.
 - **Receipts, not claims** — findings carry raw request/response evidence with SHA-256 metadata, tracked in a hypothesis graph and checked by `hunt-closure-gate.mjs` (Path A proof or Path B 7 mechanical floors).
 - **A×B authorization matrix** — two test accounts and a 7-operation object lifecycle (open/read, edit, delete, download, share/role, export/job/webhook, revoke + replay) so IDOR/BAC cannot pass on owned-object self-access.
 - **Human hard stop** — `bug-bounty-submission` runs sibling expansion, VRT guard, and the Neon readiness gate (maximum 2 fix rounds); 0 blockers produces `approved-package` and `ready-for-click`, never an automatic submission.
@@ -144,9 +144,11 @@ Run Stage 0 -> Stage 4 autonomously (Account A + Account B, A×B matrix, Firecra
    Command (powershell block, identical to CI):
 
 ```powershell
+$ErrorActionPreference = 'Stop'
 $tests = Get-ChildItem -Recurse -File -Filter '*.test.mjs' |
   Where-Object { $_.FullName -notmatch 'node_modules' } |
   ForEach-Object { $_.FullName }
+if (-not $tests) { throw 'No test files found' }
 $env:NODE_OPTIONS = '--test-isolation=none'
 node --test @tests
 ```
@@ -160,7 +162,7 @@ All 15 skills are visible (no collapsing of the catalog) and grouped under five 
    - `bug-bounty-target-radar` — ranks active programs by scope fit, competition, and surface yield.
 
 2. **Hunting (5)**
-   - `bug-hunt-engine` — exploitation engine: `prove-it`, hypothesis graph, A×B matrix, regression diff.
+   - [`bug-hunt-engine`](skills/bug-hunt-engine/SKILL.md) — exploitation engine: hypothesis graph, A×B, wire-first proof, regression diff.
    - `bug-bounty-swarm` — parallel hunter waves: Onda 0A/0B, seven specialist lanes incl. `killer`.
    - `deep-asset-hunt` — persistent single-asset loop with sealed packets and blind dual-model review.
    - `link-strike` — link or host to passive recon, evidence artifact, and model dispatch.
@@ -168,9 +170,9 @@ All 15 skills are visible (no collapsing of the catalog) and grouped under five 
 
 3. **Intelligence & escalation (4)**
    - `target-intel` — docs/JS intelligence, research corpus retrieval, and investigation plan building.
-   - `neon-force` — deep surface probing and escalation pressure via the orchestrator bridge.
+   - [`neon-force`](skills/neon-force/SKILL.md) — Neon/Hydrogen orchestrator swarm over captured live state and artifacts.
    - `neon-hunt` — Gemini 4 Neon artifact review with the v3 evidence rubric and scope/duplicate gates.
-   - `bug-bounty-frontier` — second opinion on evidence summaries to pick novel escalation paths.
+   - [`bug-bounty-frontier`](skills/bug-bounty-frontier/SKILL.md) — second opinion on evidence summaries to find what local scans missed.
 
 4. **Evidence & submission (3)**
    - `artex-evidence-review` — evidence grading and artifact verification.
@@ -254,7 +256,7 @@ Exact line: `MIT © 2026 Yuri Queiroz. See [LICENSE](LICENSE).`
   - Accents (both variants): indigo `#7AA2F7` and mint `#3DDC97`.
 - Note (Task 2 quality review): light variant uses accessible stroke tokens #3B6BD6 (indigo) and #128A55 (mint) for >=4:1 non-text contrast on light surfaces while keeping #3DDC97 mint fills and the #475569 eyebrow label (7.6:1 text contrast); PNGs are rasterized with --disable-lcd-text to avoid RGB subpixel fringing. Dark banner background is flat #0B1220 to preserve uniform separation from the #131D33 panel fill.
 - Typography:
-  - Wordmark: `Consolas, "Cascadia Mono", monospace`, bold, ~52 px on 1600×400 banner (scaled ~40 px on 1280×640 social preview).
+  - Wordmark: `Consolas, "Cascadia Mono", monospace`, bold, ~52 px on 1600×400 banner (60 px on 1280×640 social preview).
   - Tagline and chips: `Segoe UI, Arial, sans-serif`, ~24 px tagline, ~20 px chip labels on banner.
 - Composition (banner 1600×400):
   - Left-aligned content block with 72 px left margin, vertically centered.
@@ -264,7 +266,7 @@ Exact line: `MIT © 2026 Yuri Queiroz. See [LICENSE](LICENSE).`
   - Row of four rounded chips: `15 DSH skills`, `Evidence-gated`, `A×B matrix`, `ready-for-click` (last chip outlined in mint).
   - Right side: minimal abstract pipeline motif — 5 connected rounded nodes or dots with short labels `scope`, `hunt`, `gate`, `desk`, `click`, last node highlighted mint. Simple geometric lines only.
 - Social preview (1280×640):
-  - Same palette, wordmark, tagline, and 4 chips, scaled to fit inside a 64 px safe margin.
+  - Same palette, wordmark, tagline, and 4 chips at 64 px safe margins (60 px wordmark, 32 px tagline).
   - Bottom-left small caption: `github.com/Lob0Garou/dsh-bugbounty-skills`.
 - Constraints:
   - No target names, no URLs of external platforms, no third-party logos, no personal file paths (`C:\Users\Yuri`, `/home/yuri`), no payout or case-count claims.

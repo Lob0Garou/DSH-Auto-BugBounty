@@ -23,7 +23,7 @@ Motor de bug bounty autônomo e **evidence-gated** para o DeepSeek Harness (DSH)
 
 Autonomous hunters fail in predictable ways: invented endpoints, duplicate reports, scope drift, and findings with no reproducible wire trace. This repository encodes the control layer for those failure modes — the model proposes hypotheses, and deterministic gates decide what counts as evidence and when a case can move forward. Hunting runs with low intervention and stops before platform submission.
 
-- **Scope-first, fail-closed** — `scope-first.mjs` and `esteira` preflight exit codes (0, 2–10) refuse to advance without valid scope, target, state, evidence trail, and model lock.
+- **Scope-first, fail-closed** — `scope-first.mjs` and `esteira` preflight fail closed (preflight exit codes 0, 2–10) without valid scope, target, state, evidence trail, and model lock.
 - **Receipts, not claims** — findings carry raw request/response evidence with SHA-256 metadata, tracked in a hypothesis graph and checked by `hunt-closure-gate.mjs` (Path A proof or Path B 7 mechanical floors).
 - **A×B authorization matrix** — two test accounts run a 7-operation object lifecycle (open/read, edit, delete, download, share/role, export/job/webhook, revoke + replay) so IDOR/BAC cannot pass on owned-object self-access.
 - **Human hard stop** — `bug-bounty-submission` runs sibling expansion, VRT guard, and the Neon readiness gate (maximum 2 fix rounds); 0 blockers produces `approved-package` and `ready-for-click`, never an automatic submission.
@@ -84,9 +84,11 @@ Run Stage 0 -> Stage 4 autonomously (Account A + Account B, A×B matrix, Firecra
 Run the standalone suite (**23 test files / 119 tests** — same discovery command as GitHub Actions on `windows-latest`):
 
 ```powershell
+$ErrorActionPreference = 'Stop'
 $tests = Get-ChildItem -Recurse -File -Filter '*.test.mjs' |
   Where-Object { $_.FullName -notmatch 'node_modules' } |
   ForEach-Object { $_.FullName }
+if (-not $tests) { throw 'No test files found' }
 $env:NODE_OPTIONS = '--test-isolation=none'
 node --test @tests
 ```
@@ -100,7 +102,7 @@ Each link opens that skill's policy entry point.
 - [`bug-bounty-target-radar`](skills/bug-bounty-target-radar/SKILL.md) — ranks active programs by scope fit, competition, and surface yield.
 
 **Hunting (5)**
-- [`bug-hunt-engine`](skills/bug-hunt-engine/SKILL.md) — exploitation engine: `prove-it`, hypothesis graph, A×B matrix, regression diff.
+- [`bug-hunt-engine`](skills/bug-hunt-engine/SKILL.md) — exploitation engine: hypothesis graph, A×B, wire-first proof, regression diff.
 - [`bug-bounty-swarm`](skills/bug-bounty-swarm/SKILL.md) — parallel hunter waves: Onda 0A/0B, seven specialist lanes incl. `killer`.
 - [`deep-asset-hunt`](skills/deep-asset-hunt/SKILL.md) — persistent single-asset loop with sealed packets and blind dual-model review.
 - [`link-strike`](skills/link-strike/SKILL.md) — link or host to passive recon, evidence artifact, and model dispatch.
@@ -108,9 +110,9 @@ Each link opens that skill's policy entry point.
 
 **Intelligence & escalation (4)**
 - [`target-intel`](skills/target-intel/SKILL.md) — docs/JS intelligence, research corpus retrieval, and investigation plans.
-- [`neon-force`](skills/neon-force/SKILL.md) — deep surface probing and escalation pressure via the orchestrator bridge.
+- [`neon-force`](skills/neon-force/SKILL.md) — Neon/Hydrogen orchestrator swarm over captured live state and artifacts.
 - [`neon-hunt`](skills/neon-hunt/SKILL.md) — Gemini 4 Neon artifact review with the v3 evidence rubric and scope/duplicate gates.
-- [`bug-bounty-frontier`](skills/bug-bounty-frontier/SKILL.md) — second opinion on evidence summaries to pick novel escalation paths.
+- [`bug-bounty-frontier`](skills/bug-bounty-frontier/SKILL.md) — second opinion on evidence summaries to find what local scans missed.
 
 **Evidence & submission (3)**
 - [`artex-evidence-review`](skills/artex-evidence-review/SKILL.md) — evidence grading and artifact verification.
