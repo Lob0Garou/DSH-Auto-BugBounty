@@ -81,7 +81,7 @@ Lead paragraph (exact meaning, 3 sentences max in English):
 - The result is low-intervention hunting that stops before platform submission.
 
 Four bullets:
-- **Scope-first, fail-closed** — `scope-first.mjs` plus `esteira` preflight exit codes (0–10) refuse to advance without valid scope, transport, state, and model lock.
+- **Scope-first, fail-closed** — `scope-first.mjs` plus `esteira` preflight exit codes (0, 2–10) refuse to advance without valid scope, target, state, evidence trail, and model lock.
 - **Receipts, not claims** — findings carry raw request/response evidence with SHA-256 metadata, tracked in a hypothesis graph and checked by `hunt-closure-gate.mjs` (Path A proof or Path B 7 mechanical floors).
 - **A×B authorization matrix** — two test accounts and a 7-operation object lifecycle (open/read, edit, delete, download, share/role, export/job/webhook, revoke + replay) so IDOR/BAC cannot pass on owned-object self-access.
 - **Human hard stop** — `bug-bounty-submission` runs sibling expansion, VRT guard, and the Neon readiness gate (maximum 2 fix rounds); 0 blockers produces `approved-package` and `ready-for-click`, never an automatic submission.
@@ -123,8 +123,9 @@ cd dsh-bugbounty-skills
 ```
 
 Mention `-InstallAgentsMd` in one sentence as an optional flag for installing `config/dsh-AGENTS.md` to `%USERPROFILE%\.dsh\AGENTS.md`.
+Also include one sentence noting optional Firecrawl Local harvesters require `firecrawl-local` installed inside the WSL distro and telling the user to review and edit the distro and binary path in `bin/firecrawl-local.cmd` and `config/mcp-firecrawl-local.patch.yml` to match their machine before applying the MCP config.
 
-3. Trigger (label: `Direct target`); exact text inside `text` code block:
+3. Trigger on a direct target URL: exact text inside `text` code block:
 
 ```text
 Use bug-bounty-autopilot on this target: https://hackerone.com/TARGET (or https://bugcrowd.com/engagements/TARGET).
@@ -139,7 +140,7 @@ Run Stage 0 -> Stage 4 autonomously (Account A + Account B, A×B matrix, Firecra
 ```
 
 5. Verification block directly under Quickstart (plain paragraph followed by the PowerShell block, no extra heading so the Quickstart anchor stays clean):
-   Caption: `The standalone suite runs 23 test files / 119 tests with the same discovery command as GitHub Actions on windows-latest:`
+   Caption: `Run the standalone suite (**23 test files / 119 tests** — same discovery command as GitHub Actions on windows-latest):`
    Command (powershell block, identical to CI):
 
 ```powershell
@@ -156,25 +157,25 @@ All 15 skills are visible (no collapsing of the catalog) and grouped under five 
 
 1. **Orchestration (2)**
    - `bug-bounty-autopilot` — five-stage master orchestrator from target or radar to `ready-for-click`.
-   - `bug-bounty-target-radar` — ranks active programs by scope fit, competition density, and surface yield.
+   - `bug-bounty-target-radar` — ranks active programs by scope fit, competition, and surface yield.
 
 2. **Hunting (5)**
-   - `bug-hunt-engine` — core exploitation engine: `prove-it`, hypothesis graph, A×B matrix, regression diff.
-   - `bug-bounty-swarm` — parallel hunter waves: Onda 0A/0B, seven specialist lanes, and a `killer` escalation lane.
+   - `bug-hunt-engine` — exploitation engine: `prove-it`, hypothesis graph, A×B matrix, regression diff.
+   - `bug-bounty-swarm` — parallel hunter waves: Onda 0A/0B, seven specialist lanes incl. `killer`.
    - `deep-asset-hunt` — persistent single-asset loop with sealed packets and blind dual-model review.
    - `link-strike` — link or host to passive recon, evidence artifact, and model dispatch.
-   - `strix-pentest` — black-box offensive executor run from DSH with structured verification playbooks.
+   - `strix-pentest` — black-box offensive executor via WSL with scope preflight and result triage.
 
 3. **Intelligence & escalation (4)**
    - `target-intel` — docs/JS intelligence, research corpus retrieval, and investigation plan building.
    - `neon-force` — deep surface probing and escalation pressure via the orchestrator bridge.
    - `neon-hunt` — Gemini 4 Neon artifact review with the v3 evidence rubric and scope/duplicate gates.
-   - `bug-bounty-frontier` — second-opinion analysis of evidence summaries to pick novel attack paths when checklists plateau.
+   - `bug-bounty-frontier` — second opinion on evidence summaries to pick novel escalation paths.
 
 4. **Evidence & submission (3)**
    - `artex-evidence-review` — evidence grading and artifact verification.
-   - `bug-bounty-submission` — blind validation, VRT guard, readiness gate, packaging, and `ready-for-click` desk.
-   - `fast-browser` — dual-session browser state isolation (Account A vs Account B) and replay capture.
+   - `bug-bounty-submission` — VRT guard, readiness gate, packaging, and `ready-for-click` desk.
+   - `fast-browser` — 3-tier `hb_*` browser routing with isolated multi-account sessions.
 
 5. **Utility (1)**
    - `hacking-tools` — lookup in the curated 868-tool, 50-category catalog by current barrier.
@@ -194,7 +195,7 @@ Closing single sentence: `Run this tooling only against targets in scope of a pr
 Tree code block (`text`):
 
 ```text
-skills/                15 DSH skill packs (SKILL.md policy packs)
+skills/                15 DSH skill packs (SKILL.md entry points + references)
 bugbounty-ops/
   esteira/             engagement state machine, queue, preflight
   motor/               hypothesis graph, hunt arsenal, closure gate, prior-art gate, waves
@@ -203,7 +204,7 @@ bugbounty-ops/
   lib/                 engagement paths, radar intel, scaledown, target handoff
 plugins/               dsh-vuln-board, dsh-hunt-live, dsh-new-hunt (server routes + client UI)
 docs/                  system-design docs and eight rendered diagram sets
-scripts/ config/ bin/  installer, MCP patch, AGENTS.md, Firecrawl Local Windows shim
+scripts/ config/ bin/  installer, healthcheck, MCP patch, AGENTS.md, Firecrawl Local shim
 ```
 
 Two-line prose note: the repo is policy + deterministic motor; runtime engagement state (`engagements/<slug>/`, `scopes/`, `runs/`, `SUBMITS/`) stays on disk and is git-ignored.
@@ -211,14 +212,16 @@ Two-line prose note: the repo is policy + deterministic motor; runtime engagemen
 Two thumbnails in a 2-column markdown table (existing files, no regeneration needed):
 
 ```markdown
-| Core engine anatomy | Repository map |
+| Closure gate (Path A / Path B) | Repository map |
 | :---: | :---: |
-| [<img src="docs/diagrams/03-pipeline.png" alt="bug-hunt-engine pipeline" width="440">](docs/bug-hunt-engine-system-design.md) | [<img src="docs/diagrams/02-repo-map.png" alt="Repository container map" width="440">](docs/repository-system-design.md) |
+| [<img src="docs/diagrams/06-closure-gate.png" alt="Closure gate — Path A proof or Path B 7 floors" width="440">](docs/repository-system-design.md) | [<img src="docs/diagrams/02-repo-map.png" alt="Repository container map" width="440">](docs/repository-system-design.md) |
 ```
 
 Follow with two explicit links:
 - `docs/bug-hunt-engine-system-design.md` (F1–F7 pipeline, exit-code contract, closure floors).
 - `docs/repository-system-design.md` (8 Mermaid diagrams: context, repo map, pipeline, data flow, exit codes, closure gate, deep-hunt, sequence).
+
+Note (Task 4 quality review): thumbnail uses compact 06-closure-gate.png (1600x432) instead of the 1600x5327 pipeline strip; skill role lines capped at <=140 chars with capability claims checked against each SKILL.md; preflight gate list omits transport (not a preflight EXIT); optional Firecrawl Local WSL path configuration documented.
 
 ### 4.9 `## Contributing`
 
@@ -288,7 +291,7 @@ Apply via `gh repo edit Lob0Garou/dsh-bugbounty-skills`:
 ## 7. Verification Plan (After Implementation)
 
 1. Snapshot removal check: case-insensitive grep on `README.md` finds none of `Campaign Snapshot`, `Confirmed payouts`, `Frozen or duplicate`, `20 cases`, `0 payouts`.
-2. Link check: PowerShell/Python script resolves every relative markdown link and image `src` in `README.md` (including `docs/diagrams/03-pipeline.png`, `docs/diagrams/02-repo-map.png`, `docs/assets/banner-*.png`, `LICENSE`, `docs/*.md`, and all 15 `skills/*/SKILL.md`) to an existing file.
+2. Link check: PowerShell/Python script resolves every relative markdown link and image `src` in `README.md` (including `docs/diagrams/06-closure-gate.png`, `docs/diagrams/02-repo-map.png`, `docs/assets/banner-*.png`, `LICENSE`, `docs/*.md`, and all 15 `skills/*/SKILL.md`) to an existing file.
 3. Asset check: PIL asserts dimensions `1600×400` for `banner-dark.png` and `banner-light.png` and `1280×640` for `social-preview.png`, and social preview byte size `< 1,000,000`. Visual check with `read_image` on all three PNGs confirms no overlap or clipping.
 4. Mermaid check: the single Mermaid block in `README.md` renders HTTP 200 with `<svg` and no syntax error via `https://mermaid.ink/svg/<base64url>`.
 5. Test check: run the exact CI command block from a clean checkout of the branch; expected `tests 119`, `pass 119`, `fail 0`, exit code 0.

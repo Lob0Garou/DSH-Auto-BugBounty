@@ -23,7 +23,7 @@ Motor de bug bounty autônomo e **evidence-gated** para o DeepSeek Harness (DSH)
 
 Autonomous hunters fail in predictable ways: invented endpoints, duplicate reports, scope drift, and findings with no reproducible wire trace. This repository encodes the control layer for those failure modes — the model proposes hypotheses, and deterministic gates decide what counts as evidence and when a case can move forward. Hunting runs with low intervention and stops before platform submission.
 
-- **Scope-first, fail-closed** — `scope-first.mjs` and `esteira` preflight exit codes (0–10) refuse to advance without valid scope, transport, state, and model lock.
+- **Scope-first, fail-closed** — `scope-first.mjs` and `esteira` preflight exit codes (0, 2–10) refuse to advance without valid scope, target, state, evidence trail, and model lock.
 - **Receipts, not claims** — findings carry raw request/response evidence with SHA-256 metadata, tracked in a hypothesis graph and checked by `hunt-closure-gate.mjs` (Path A proof or Path B 7 mechanical floors).
 - **A×B authorization matrix** — two test accounts run a 7-operation object lifecycle (open/read, edit, delete, download, share/role, export/job/webhook, revoke + replay) so IDOR/BAC cannot pass on owned-object self-access.
 - **Human hard stop** — `bug-bounty-submission` runs sibling expansion, VRT guard, and the Neon readiness gate (maximum 2 fix rounds); 0 blockers produces `approved-package` and `ready-for-click`, never an automatic submission.
@@ -62,6 +62,8 @@ cd dsh-bugbounty-skills
 
 To also install `config/dsh-AGENTS.md` into `%USERPROFILE%\.dsh\AGENTS.md`, add `-InstallAgentsMd` to the install command.
 
+Optional Firecrawl Local harvesters require `firecrawl-local` installed inside your WSL distro. Review and edit the distro and binary path in [`bin/firecrawl-local.cmd`](bin/firecrawl-local.cmd) and [`config/mcp-firecrawl-local.patch.yml`](config/mcp-firecrawl-local.patch.yml) to match your machine before applying the MCP config.
+
 3. Trigger on a direct target URL:
 
 ```text
@@ -95,25 +97,25 @@ Each link opens that skill's policy entry point.
 
 **Orchestration (2)**
 - [`bug-bounty-autopilot`](skills/bug-bounty-autopilot/SKILL.md) — five-stage master orchestrator from target or radar to `ready-for-click`.
-- [`bug-bounty-target-radar`](skills/bug-bounty-target-radar/SKILL.md) — ranks active programs by scope fit, competition density, and surface yield.
+- [`bug-bounty-target-radar`](skills/bug-bounty-target-radar/SKILL.md) — ranks active programs by scope fit, competition, and surface yield.
 
 **Hunting (5)**
-- [`bug-hunt-engine`](skills/bug-hunt-engine/SKILL.md) — core exploitation engine: `prove-it`, hypothesis graph, A×B matrix, regression diff.
-- [`bug-bounty-swarm`](skills/bug-bounty-swarm/SKILL.md) — parallel hunter waves: Onda 0A/0B, seven specialist lanes, and a `killer` escalation lane.
+- [`bug-hunt-engine`](skills/bug-hunt-engine/SKILL.md) — exploitation engine: `prove-it`, hypothesis graph, A×B matrix, regression diff.
+- [`bug-bounty-swarm`](skills/bug-bounty-swarm/SKILL.md) — parallel hunter waves: Onda 0A/0B, seven specialist lanes incl. `killer`.
 - [`deep-asset-hunt`](skills/deep-asset-hunt/SKILL.md) — persistent single-asset loop with sealed packets and blind dual-model review.
 - [`link-strike`](skills/link-strike/SKILL.md) — link or host to passive recon, evidence artifact, and model dispatch.
-- [`strix-pentest`](skills/strix-pentest/SKILL.md) — black-box offensive executor run from DSH with structured verification playbooks.
+- [`strix-pentest`](skills/strix-pentest/SKILL.md) — black-box offensive executor via WSL with scope preflight and result triage.
 
 **Intelligence & escalation (4)**
 - [`target-intel`](skills/target-intel/SKILL.md) — docs/JS intelligence, research corpus retrieval, and investigation plans.
 - [`neon-force`](skills/neon-force/SKILL.md) — deep surface probing and escalation pressure via the orchestrator bridge.
 - [`neon-hunt`](skills/neon-hunt/SKILL.md) — Gemini 4 Neon artifact review with the v3 evidence rubric and scope/duplicate gates.
-- [`bug-bounty-frontier`](skills/bug-bounty-frontier/SKILL.md) — second opinion on evidence summaries to pick novel paths when checklists plateau.
+- [`bug-bounty-frontier`](skills/bug-bounty-frontier/SKILL.md) — second opinion on evidence summaries to pick novel escalation paths.
 
 **Evidence & submission (3)**
 - [`artex-evidence-review`](skills/artex-evidence-review/SKILL.md) — evidence grading and artifact verification.
-- [`bug-bounty-submission`](skills/bug-bounty-submission/SKILL.md) — blind validation, VRT guard, readiness gate, packaging, and `ready-for-click` desk.
-- [`fast-browser`](skills/fast-browser/SKILL.md) — dual-session browser state isolation (Account A vs Account B) and replay capture.
+- [`bug-bounty-submission`](skills/bug-bounty-submission/SKILL.md) — VRT guard, readiness gate, packaging, and `ready-for-click` desk.
+- [`fast-browser`](skills/fast-browser/SKILL.md) — 3-tier `hb_*` browser routing with isolated multi-account sessions.
 
 **Utility (1)**
 - [`hacking-tools`](skills/hacking-tools/SKILL.md) — lookup in the curated 868-tool, 50-category catalog by current barrier.
@@ -130,7 +132,7 @@ Run this tooling only against targets in scope of a program you are authorized t
 ## Repository layout & deep dives
 
 ```text
-skills/                15 DSH skill packs (SKILL.md policy packs)
+skills/                15 DSH skill packs (SKILL.md entry points + references)
 bugbounty-ops/
   esteira/             engagement state machine, queue, preflight
   motor/               hypothesis graph, hunt arsenal, closure gate, prior-art gate, waves
@@ -139,14 +141,14 @@ bugbounty-ops/
   lib/                 engagement paths, radar intel, scaledown, target handoff
 plugins/               dsh-vuln-board, dsh-hunt-live, dsh-new-hunt (server routes + client UI)
 docs/                  system-design docs and eight rendered diagram sets
-scripts/ config/ bin/  installer, MCP patch, AGENTS.md, Firecrawl Local Windows shim
+scripts/ config/ bin/  installer, healthcheck, MCP patch, AGENTS.md, Firecrawl Local shim
 ```
 
 This repo ships policy and the deterministic motor. Runtime engagement state (`engagements/<slug>/`, `scopes/`, `runs/`, `SUBMITS/`) stays on disk and is git-ignored.
 
-| Core engine anatomy | Repository map |
+| Closure gate (Path A / Path B) | Repository map |
 | :---: | :---: |
-| [<img src="docs/diagrams/03-pipeline.png" alt="bug-hunt-engine pipeline" width="440">](docs/bug-hunt-engine-system-design.md) | [<img src="docs/diagrams/02-repo-map.png" alt="Repository container map" width="440">](docs/repository-system-design.md) |
+| [<img src="docs/diagrams/06-closure-gate.png" alt="Closure gate — Path A proof or Path B 7 floors" width="440">](docs/repository-system-design.md) | [<img src="docs/diagrams/02-repo-map.png" alt="Repository container map" width="440">](docs/repository-system-design.md) |
 
 - [bug-hunt-engine system design](docs/bug-hunt-engine-system-design.md) — F1–F7 pipeline, exit-code contract, closure floors.
 - [Repository system design](docs/repository-system-design.md) — 8 diagrams: context, repo map, pipeline, data flow, exit codes, closure gate, deep-hunt, sequence.
