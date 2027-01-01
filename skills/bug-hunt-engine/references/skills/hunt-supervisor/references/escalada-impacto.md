@@ -22,6 +22,13 @@ cada degrau recusado com o probe do degrau.
 Degrau 3 sozinho já leva T1 a T2. Degrau 5 é o único que sustenta P1 fora de credencial viva.
 Degrau 6 é o que separa "funcionou para mim" de "funciona para quem explorar amanhã".
 
+**Degrau 3 é obrigatório, não opcional.** Achado parado no degrau 2 (só a própria conta, a própria
+chave, o próprio sandbox) é fechado pelo triador como **RTFS** — *"own API key against own
+subscription, no other vendor/client affected, no security barrier crossed"* (Paddle 69994,
+report 998378, CVSS 4.9 CWE-840, −2 créditos). Sem o degrau 3 o registro é `rejected`/`chain_fuel`,
+nunca `P3` e nunca submissão; `triage-check.mjs` (`triage:self-only-scope`) e `hunt-closure-gate.mjs`
+não contam esse caso como vitória.
+
 ## Por família de achado
 
 **Emissão sem auth (OTP, token, device-id, UUID).** O achado é emissão; o impacto é o que ela permite.

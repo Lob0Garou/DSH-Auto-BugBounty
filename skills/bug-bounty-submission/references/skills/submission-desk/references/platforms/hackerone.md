@@ -8,7 +8,7 @@ Capture exact current required controls and attachment limits. Do not assume VRT
 
 ## Report form mechanics
 
-Observed on one HackerOne program form; confirm against the live form before relying on any of it.
+Observed on the Vercel program form; confirm against the live form before relying on any of it.
 
 Field selectors that stayed stable across renders:
 

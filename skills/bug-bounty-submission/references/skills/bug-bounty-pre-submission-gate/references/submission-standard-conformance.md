@@ -14,7 +14,7 @@ Confirme contra o formulário **vivo**, não de memória — os campos e rótulo
 | Item | Critério | Falha típica |
 |---|---|---|
 | Título | descreve a falha técnica + local + efeito; sem adjetivo dramático, sem "critical", sem emoji | "Critical RCE devastating" |
-| Target | o ativo selecionado é exatamente o host testado e existe na lista do programa | escolher `*.example.com` quando o teste foi em `booking.example.com` sem dizer qual |
+| Target | o ativo selecionado é exatamente o host testado e existe na lista do programa | escolher `*.mgm.mo` quando o teste foi em `booking.mgm.mo` sem dizer qual |
 | VRT / Weakness | Bugcrowd: VRT vigente (`Other` na 38ª opção se nenhuma servir). H1/Intigriti/YWH: CWE/Bug Type exato | `Price or Fee Manipulation` (blockchain) num alvo web |
 | Severity / CVSS | Bugcrowd: **não é campo selecionável** (derivada da VRT). H1: CVSS 4.0/3.1 ou rating. YesWeHack: CVSS 3.1 + grid de criticidade | prompt que manda "selecionar P4" no Bugcrowd, ou `S:C`/`I:H` inflado |
 | Description | o que está quebrado, em 3–5 linhas, antes do contexto, com **Expected vs Actual** | começar pela história da investigação |
@@ -76,7 +76,7 @@ Tabela com `PASS` / `FAIL` / `N/A` por item, e a evidência de cada veredito:
 
 ```
 A1 Título                  PASS   "Unauthenticated negative roomCount..."  (sem adjetivo)
-A2 Target                  PASS   booking.example.com, in-scope *.example.com
+A2 Target                  PASS   booking.mgm.mo, in-scope *.mgm.mo
 A3 VRT / Weakness          PASS   Other + justificativa / CWE exata
 A4 Severity / CVSS         PASS   P4 / CVSS 3.1 verificado, coerente com impacto demonstrado
 A5 Steps (escrito-somente) PASS   HTTP/curl colável inline, verificado nesta sessão

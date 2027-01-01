@@ -42,6 +42,10 @@ For the full runtime anatomy of the core hunting skill — six layers, the F1–
 | [`bug-bounty-frontier`](skills/bug-bounty-frontier/SKILL.md) | Novel attack paths when standard checklists plateau (`frontier.mjs`). |
 | [`fast-browser`](skills/fast-browser/SKILL.md) | High-speed browser state inspection, dual-session isolation (Account A vs Account B), and replay capture. |
 | [`strix-pentest`](skills/strix-pentest/SKILL.md) | Structured offensive checks and verification playbooks. |
+| [`deep-asset-hunt`](skills/deep-asset-hunt/SKILL.md) | One-asset persistent assessment loop: sealed evidence packets, blind dual-model review, and a fail-closed decision engine. |
+| [`neon-hunt`](skills/neon-hunt/SKILL.md) | Gemini 4 Neon hunt over engagement artifacts: v3 evidence rubric, scope/duplicate gate, payout ranking. |
+| [`link-strike`](skills/link-strike/SKILL.md) | Link/host to model chain: passive recon, artifact assembly, Gemini 4 Neon dispatch with retry. |
+| [`hacking-tools`](skills/hacking-tools/SKILL.md) | Search the curated yogsec/Hacking-Tools catalog (868 tools, 50 categories) by barrier. |
 
 ---
 

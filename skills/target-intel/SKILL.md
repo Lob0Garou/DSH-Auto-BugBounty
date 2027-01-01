@@ -28,7 +28,8 @@ state of that target, a correlation over it, a package, and a prepared context.
 | `bug-bounty-submission` | the report for an already proven finding |
 
 `target-intel` sits between radar and engine. It never sends a request to the target and
-never writes a submission. It reads, keeps, correlates, packages.
+never writes a submission. It reads, keeps, correlates, packages. Shared contract:
+`bugbounty-ops/docs/DOCTRINE.md`.
 
 ## The principle it implements
 
@@ -38,6 +39,12 @@ That state is already on disk, scattered across `state/angles.json`, `SUBMITS/`,
 `submission-desk/_sources/receipts-*/`, `swarm/wave0-*.json`, `VULNERABILIDADES.md`,
 `dsh-context.md` and `brief/*.md`. Cold-starting a hunt throws it away. This skill loads it,
 cuts it to the target, and hands back a plan that begins where the last one stopped.
+
+The live DSH vuln-board right sidebar is another on-disk source: `node bugbounty-ops/motor/hunt-window.mjs --target <slug>`
+(or run inside the engagement dir) reads the GUI payload (target, scope assets, vulns by tier,
+chains by status, deep-hunt cases) and writes `<engagement>/artifacts/window-context.json`.
+Use it instead of asking the operator for sidebar data; when the GUI is down the same command
+falls back to the `dsh-vuln-board` plugin module.
 
 ## Engine
 

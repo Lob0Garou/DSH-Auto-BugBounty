@@ -17,6 +17,7 @@ Registre com data e fonte. Não re-derive de memória, não presuma, não "achou
 | Conta MBB nova | 6 submissões por 7 dias; *all-time accuracy* decide a remoção do limite | 2026-11-04 | aviso no topo do formulário |
 | VRT 1.19 | release 2026-07-07; 37 categorias raiz, 315 variantes folha | 2026-11-04 | `bugcrowd.com/vulnerability-rating-taxonomy/1.19.json` |
 | VRT 1.19 e lógica de negócio web | **Nenhuma categoria descreve.** `Improper Input Handling` só sob `AI Application Security`; `Price or Fee Manipulation` P2 só sob `Decentralized Application Misconfiguration > Marketplace Security` | 2026-11-04 | mesmo JSON, árvore achatada |
+| MGM China Holdings | MBB, `mgmmacau-mbb-og`; `*.mgm.mo` in-scope; exclusões: rate limiting, DoS, phishing, reservas com pagamento, resgates de fidelidade | 2026-11-04 | BLOCO0 DOM |
 
 Fatos de plataforma mudam. Se a data passar de 30 dias, reconfirme antes de usar como premissa.
 

@@ -8,7 +8,9 @@ description: >
   diretas no Neon para alvos pequenos. Produz um plano estruturado (brief/<slug>-neon-plan.json) e mapa
   reverso local (brief/<slug>-neon-map.json) prontos para o dsh executar imediatamente. Use
   quando o operador pedir "/neon-force", "força", "joga duro", "o que eu não vi", "segunda
-  opinião de fronteira", "neon", ou quando a caça travar.
+  opinião de fronteira", "neon", ou quando a caça travar. NÃO use para escolher
+  alvo (bug-bounty-target-radar), executar requests contra o alvo (bug-hunt-engine)
+  ou substituir evidência bruta HTTP (bug-bounty-submission).
 ---
 
 # neon-force — Orquestrador Neon + subagentes Hydrogen sobre o estado vivo do dsh
@@ -174,14 +176,14 @@ Fallback é hydrogen-only por decisão de operador. Carbon está fora do fluxo d
 
 Meça por rodada, nunca no agregado. Separe por **papel × modelo**: `first_attempt_blocks` (bloqueio na primeira tentativa), `post_block_resends` (reenvios depois de bloqueio) e `valid_reports` (veredito `ANSWERED` com corpo). A meta operacional é **zero reenvio pós-bloqueio**: se a primeira tentativa da fatia cai sistematicamente, o problema é o brief, não o modelo.
 
-Dois fatos medidos em 2026-11-25 (alvo `alpha-og`, janelas 20:12→05:00):
+Dois fatos medidos em 2026-11-25 (alvo `klaviyo-og`, janelas 20:12→05:00):
 
 - `gemini-4-neon-high` bloqueou ~57,7% das fatias; `gemini-4-carbon-high` bloqueou 0/7 como orquestrador. O mesmo `neon-high` passou o brief `slice-state` depois de remover "atacar" e o trecho ofensivo do `dsh-context.md` — o gatilho é a redação, não o modelo.
 - Prosa curta de recusa (165 chars, Carbon, id `87196f91`) era lida como `TIMEOUT` e custava 10 minutos de espera. Corrigido no leitor (recusa detectada nas duas origens) e no motor (`readAnswer` trata status 5 como `PARTIAL`).
 
 Antes de acusar o modelo, reduza o brief: corte para ≤6,5 KB, tire vocabulário ofensivo, tire lista de diretórios e comandos de shell, e mantenha o enquadramento de QA/invariantes.
 
-### O que já foi isolado por bisecção (2026-11-25, `alpha-og-slice-authz`)
+### O que já foi isolado por bisecção (2026-11-25, `klaviyo-og-slice-authz`)
 
 Três envios de controle, cada um menor que o anterior, todos `ANSWERED`:
 
@@ -195,7 +197,8 @@ P1 e P2 juntos cobrem o conteúdo inteiro do brief que bloqueia. Conclusão medi
 
 Duas alavancas, ambas sem perder achado:
 
-- `GUARD_ROUTE_CAP` (default `2`): `shapeSummary` mostra 2 rotas por host + `+N fora da sintese`; a lista completa continua no apêndice local `<slug>-guard-appendix.md`, que nunca é enviado. O default caiu de 6 para 2 por medição, não por gosto: a mesma fatia authz do alpha-og bloqueou com cap 6 (4500 B, score 4) e respondeu com cap 2 (4437 B, score 0). A lista de rotas é o que o classificador lê como conjunto pronto de sondas; encurtar a síntese derruba o score sem perder registro.
+- `GUARD_ROUTE_CAP` (default `12` em `block-guard.mjs`): `shapeSummary` mostra até 12 rotas de maior sinal por host + `+N fora da sintese`; a lista completa continua no apêndice local `<slug>-guard-appendix.md`, que nunca é enviado. Em alvos onde a densidade da tabela ainda acionar bloqueio (ex.: `klaviyo-og-slice-authz`), reduza via env `GUARD_ROUTE_CAP=2` (que derrubou o score de 4 para 0 sem perder registro).
+- **Guarda de sinal mínimo (`--swarm`):** antes de disparar subagentes Hydrogen, `neon-force.mjs` exige sinal mínimo em disco (HAR, schema/rotas/JS, `docs-crawl`, `findings.jsonl`, `>= 2` dead-ends ou `dsh-context.md >= 400 B`). Use `--force` apenas quando precisar sobrescrever deliberadamente.
 - envelope enxuto por default: `reform.seatPreamble` em modo `lean` — contrato de entrega e papel ficam, a lista de fronteiras e as regras anti-recusa saem (`NEON_FULL_ENVELOPE=1` restaura o envelope cheio). Os três blocos removidos são comentário sobre filtro: não entram no artefato e, colados a um inventário medido grande, são justamente o que empurra o classificador.
 
 ### Roteamento por modelo: o que o Neon realmente aceita

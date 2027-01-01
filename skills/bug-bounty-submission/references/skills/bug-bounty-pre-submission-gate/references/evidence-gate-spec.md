@@ -42,44 +42,44 @@ preferência: um agente que passou dez horas caçando um bug tem incentivo para 
 Um arquivo `EVIDENCE-<achado>.yaml` ao lado do relatório. Sem ele, o gate não começa.
 
 ```yaml
-finding: A1-negative-quantity
-program: bugcrowd/example-program
+finding: A1-roomCount-negativo
+program: bugcrowd/mgm-china-holdings
 date: 2026-11-04
 claims:
   - id: C1
-    claim: "POST /api/example/get aceita quantity negativo sem autenticação"
+    claim: "POST /api/rateAndRoom/get aceita roomCount negativo sem autenticação"
     status: demonstrated          # demonstrated | plausible | hypothetical
     evidence:
-      - request: request.json
-      - response: response.json
-      - control: "quantity 1 -> total 100.00 | quantity -2 -> total -200.00"
+      - request: PROVA-A1-MATRIZ-2026-11-04.json
+      - response: PROVA-LIVE-2026-11-04-neg-RESP.json
+      - control: "roomCount 1 -> 6426.20 | roomCount -2 -> -12852.40"
     reproducible_by: "curl no relatório, sem cookie"
 
   - id: C2
-    claim: "A validação de inventário é inconsistente (3 rejeitado, -100 aceito)"
+    claim: "O gate de inventário é burlado (3 rejeitado, -100 aceito)"
     status: demonstrated
     evidence:
-      - control: "quantity 3 -> data:[] | quantity -100 -> total negativo"
+      - control: "roomCount 3 -> data:[] | roomCount -100 -> totalPrice -642620.00"
     note: "mecanismo do gate é inferência a partir da assimetria, não leitura de código"
 
   - id: C3
-    claim: "O total negativo persiste numa cobrança"
+    claim: "O valor negativo persiste numa reserva"
     status: plausible             # <-- o gate vai checar isto e NÃO aceitar como fato
-    blocked_by: "createCharge devolve erro idêntico para quantity 1 e -2"
-    not_tested_reason: "cobrança com pagamento é atividade excluída pelo brief"
+    blocked_by: "createBooking devolve erro idêntico para roomCount 1 e -2"
+    not_tested_reason: "reserva com pagamento é atividade excluída pelo brief"
 
 severity:
   proposed: P4
   defended_floor: P4
   ceiling_with_more_evidence: P3
-  ceiling_requires: "prova de que total é consumido a jusante"
+  ceiling_requires: "prova de que totalPrice é consumido a jusante"
 scope:
   asset_in_scope: true
   activity_excluded: false
   environment: production
 originality:
   classification: POSSIBLE_DUPLICATE
-  differential: "bypass de validação de quantidade, não apenas o sinal"
+  differential: "bypass de gate de inventário, não apenas o sinal"
 ```
 
 ## Como o gate consome o manifest

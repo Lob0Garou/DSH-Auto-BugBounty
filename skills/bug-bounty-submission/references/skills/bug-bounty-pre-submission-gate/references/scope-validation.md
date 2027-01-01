@@ -8,7 +8,7 @@ a mesma lista.
 
 1. **Ativos in-scope** — hosts, apps, domínios, wildcards. Responde "posso tocar?".
 2. **Atividades excluídas** — "No rate limiting tests", "No DoS", "No submissions that process a
-   payment", "No loyalty-point redemptions", "No phishing". Responde "posso fazer isto aqui?".
+   payment", "No MGM loyalty redemptions", "No phishing". Responde "posso fazer isto aqui?".
    Um host in-scope pode ter atividades proibidas.
 3. **Known Issues / out-of-scope findings** — classes que o programa não paga mesmo válidas.
    Responde "paga?".
@@ -19,8 +19,8 @@ pela lista 3. Escreva qual lista se aplica.
 ## Perguntas obrigatórias
 
 - O ativo exato está listado? Cite a linha literal, com wildcard e tudo.
-  `*.example.com` cobre `booking.example.com`? Sim, por definição de wildcard. `dlbooking.example.com`? Também.
-  Mas `acmeholdings.example` não, ainda que pareça família.
+  `*.mgm.mo` cobre `booking.mgm.mo`? Sim, por definição de wildcard. `dlbooking.mgm.mo`? Também.
+  Mas `mgmchinaholdings.com` não, ainda que pareça família.
 - O endpoint pertence àquele ativo, ou é outro domínio por trás (CDN, API terceirizada, gateway)?
   Se a requisição sai do host declarado, o escopo é do host de destino, não do da página.
 - A **atividade** usada para chegar ali está excluída? Exemplos reais que invalidam relatórios:
@@ -36,6 +36,14 @@ pela lista 3. Escreva qual lista se aplica.
   pré-requisitos e frequentemente a severidade.
 - O relatório lista contas de teste usadas e estão dentro do permitido (domínio do programa,
   endereço descartável)?
+- **O efeito é cross-actor (barreira de segurança ultrapassada) ou self-only?** Um achado cujo
+  efeito demonstrado é **um principal agindo no próprio recurso** (chave própria contra a própria
+  assinatura/conta/cliente, em sandbox ou não) não é report: o triador fecha como **RTFS**
+  (`Read The Fine Scope`) — *"own API key against own subscription, no security barrier crossed"*
+  (Paddle 69994, report 998378, CVSS 4.9 CWE-840, −2 créditos). Exija observação
+  cross-actor (`triageGate.crossActorEffect { actors: [a,b], observation }` ou obs
+  `cross-actor-effect`): dois tenants/contas, quem age muda o estado do outro. Nomear um
+  segundo actor solto em claim separada não conta.
 
 ## Captura integral do brief (sem truncamento)
 
@@ -57,6 +65,9 @@ Quando a política do programa traz uma cláusula guarda-chuva como `"Anything r
   com severidade de staging.
 - **Funcionalidade intencional ≠ implementação segura.** Um oráculo público de criptografia pode
   ser intencional e continuar quebrado.
+- **Efeito na própria conta/sandbox ≠ barreira de segurança ultrapassada.** Guard bypass, crédito
+  ou proração disparados com a própria chave e a própria assinatura são *inconsistência funcional
+  de faturamento* para o triador — RTFS, não P3.
 - **Fora de escopo ≠ proibido investigar.** Investigar é livre; submeter é o que perde o valor.
 
 ## Standing não é gate de investigação
@@ -70,9 +81,9 @@ do achado. O único bloqueio real é escrever em dado de terceiro ou gastar dinh
 Para cada dimensão, um veredito com a citação que o sustenta:
 
 ```
-ATIVO:      booking.example.com — IN SCOPE (`*.example.com`, linha N)
-ATIVIDADE:  lookup unauthenticated — NÃO EXCLUÍDA
-AMBIENTE:   produção (dlbooking.example.com é paridade de build, mesmo corpo, mesma resposta)
+ATIVO:      booking.mgm.mo — IN SCOPE (`*.mgm.mo`, linha N)
+ATIVIDADE:  rateAndRoom/get unauthenticated lookup — NÃO EXCLUÍDA
+AMBIENTE:   produção (dlbooking.mgm.mo é paridade de build, mesmo corpo, mesma resposta)
 CONTA:      nenhuma necessária
 VEREDITO:   submetível quanto a escopo
 ```

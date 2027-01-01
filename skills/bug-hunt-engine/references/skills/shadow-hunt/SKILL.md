@@ -12,7 +12,7 @@ O mesmo arquivo roda nos dois harnesses. O que muda:
 | shell | `pwsh` | `bash` |
 | raiz do repo | `C:\Users\Yuri\Desktop\Yuri\deepseek-harness` | `/c/Users/Yuri/Desktop/Yuri/deepseek-harness` |
 | delegação | `subagent`, `subagent_fork` | não existe — execute em série |
-| browser | `browser_session` / `browser_observe` / `browser_run` / `browser_finalize` | `chrome_launch` / `chrome_snapshot` / `chrome_click` / `chrome_type` / `chrome_evaluate` |
+| browser | `hb_*` 3-tier: `background` (`9229`) / `isolated` (A/B) → `logged_in` (extensão `37086`, zero popup) → `new_browser` (`9230`); proibido `--auto-connect` / `9222` | `agent-browser --session <nome>` headless (proibido `--auto-connect` / `9222`) |
 | busca web | `web_search` / `web_fetch` | `google_search` (com `urls` para página específica) |
 | id de sessão | `DSH_SESSION_ID` | `PI_SESSION_ID` |
 
@@ -88,7 +88,9 @@ Toda conclusão de "aberto" passa por elas, em ordem. Reprovou uma, descarta sem
 
 ## Munição
 
-**Sem teto.** Ilimitado. Fica revogado contador, budget por trilha e regra de 80%. O que limita é **sinal**:
+> **Precedência:** as regras de budget/circuito (`429`/CF `1015`, 10 mutações/min) e de P4/P5 (`chain_fuel`, nunca submeter isolado) em `bugbounty-ops/docs/DOCTRINE.md` substituem a formulação legada abaixo.
+
+**Sem teto (legado).** O que limita é **sinal**:
 
 - 3 probes do mesmo tipo sem mudança de sinal → troca de abordagem.
 - 80% dos candidatos morrendo no controle negativo → troca de fonte.
@@ -99,8 +101,7 @@ namespace → eixo → juiz. Repetir o mesmo probe com outro valor **não é** t
 
 Confirmação nunca é sacrificada por economia — só por exaustão de hipóteses.
 
-**P3 e P4 são dinheiro.** Achado provado não se descarta por severidade baixa: submete o P3 com
-receipt e depois tenta subir pelo mesmo receipt. Um achado provado vale mais que dez hipóteses abertas.
+**P3 é dinheiro; P4/P5 são `chain_fuel` (precedência: `bugbounty-ops/docs/DOCTRINE.md`).** Não descarte achado provado P3; para P4/P5, registre em `hypothesis-graph.mjs add-primitive` e tente encadear antes de considerar submissão.
 E o alvo é a **linha específica da tabela do programa** (ex.: payout manipulation na faixa financeira),
 não a severidade genérica dos tiers.
 

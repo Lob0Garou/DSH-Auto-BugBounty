@@ -21,7 +21,7 @@ O mesmo arquivo roda nos dois harnesses. O que muda:
 | shell | `pwsh` | `bash` |
 | raiz do repo | `C:\Users\Yuri\Desktop\Yuri\deepseek-harness` | `/c/Users/Yuri/Desktop/Yuri/deepseek-harness` |
 | delegação | `subagent`, `subagent_fork` | não existe — execute em série |
-| browser | `browser_session` / `browser_observe` / `browser_run` / `browser_finalize` | `chrome_launch` / `chrome_snapshot` / `chrome_click` / `chrome_type` / `chrome_evaluate` |
+| browser | `hb_*` 3-tier: `background` (`9229`) / `isolated` (A/B) → `logged_in` (extensão `37086`, zero popup) → `new_browser` (`9230`); proibido `--auto-connect` / `9222` | `agent-browser --session <nome>` headless (proibido `--auto-connect` / `9222`) |
 | busca web | `web_search` / `web_fetch` | `google_search` (com `urls` para página específica) |
 | id de sessão | `DSH_SESSION_ID` | `PI_SESSION_ID` |
 
@@ -57,7 +57,7 @@ Uma afirmação sem evidência é uma hipótese, e hipótese não se submete.
    Impacto não demonstrado não é impacto — é a razão para baixar a severidade.
 6. **O gate não submete.** Aprovar é uma etapa; enviar é outra, e exige autorização explícita
    do operador. Nunca envie, nunca clique em submit, nunca abra o formulário com dados.
-7. **O relatório não argumenta contra si mesmo.** Julgamento de escopo/elegibilidade, prior-art/duplicidade, piso/prioridade, mitigação e o Strongest Likely Triager Counterargument ficam no caso/gate. O texto externo não contém nota de escopo, prior-art, piso, concessão ("Gate N worked as designed"), lista de não-alegações sem função de reprodução, jargão de gate/revisão, nem qualquer menção a IA/modelo/prompt/agente/ferramenta de geração. Mitigação real fica e é derrotada por prova primária. Carregar `references/triager-facing-text.md` na skill principal e rodar o scanner determinístico antes de aprovar.
+7. **O relatório não argumenta contra si mesmo.** Julgamento de escopo/elegibilidade, prior-art/duplicidade, piso/prioridade, mitigação e o Strongest Likely Triager Counterargument ficam no caso/gate. O texto externo não contém nota de escopo, prior-art, piso, concessão ("Gate N worked as designed"), lista de não-alegações sem função de reprodução, jargão de gate/revisão, nem qualquer menção a IA/modelo/prompt/agente/ferramenta de geração. Mitigação real fica e é derrotada por prova primária. Carregar `~/.dsh/skills/bug-bounty-submission/references/triager-facing-text.md` (na raiz da skill principal: `references/triager-facing-text.md`) e rodar o scanner determinístico antes de aprovar.
 
 ## Como executar
 
@@ -134,13 +134,15 @@ Antes de qualquer aprovação, estabeleça com o texto do programa em mãos:
 6. **Fixtures e segurança de mutação:** para qualquer teste que altere estado ou sobrescreva objeto, foram usadas **2 fixtures autorizadas sob controle do pesquisador** com preservação do estado original para recuperação? Sobrescrever objeto fora do próprio controle é **HOLD/REJECTED** imediato.
 7. A funcionalidade é intencionalmente exposta a pesquisadores?
 8. Existe regra específica para contas de teste, APIs auxiliares ou endpoints de demonstração?
+9. **Efeito é cross-actor (barreira de segurança real) ou self-only?** Se o efeito demonstrado é **um principal agindo no próprio recurso** — chave própria contra a própria assinatura/conta/cliente, sandbox ou não — o triador fecha como **RTFS** (`Read The Fine Scope`): *"you used your own API key against your own subscription; no other vendor/client is affected; no security barrier was crossed"* (Paddle caso 69994, report 998378, CVSS 4.9 CWE-840, −2 créditos). Isso é falha de **qualificação do programa**, não achado reportável. Exija `triageGate.crossActorEffect { actors: [a,b], observation }` ou observação `cross-actor-effect` — dois tenants/contas onde quem age muda o estado do outro. Nomear um segundo actor numa claim separada **não** fecha o gate. Sem isso: `REJECTED` como submissão, arquivar como `chain_fuel`.
 
 Não confunda, em nenhuma direção:
 
 - dentro do escopo ≠ automaticamente remunerável;
 - sandbox ≠ automaticamente inválido;
 - não existir em produção ≠ ausência de impacto;
-- funcionalidade intencional ≠ implementação segura.
+- funcionalidade intencional ≠ implementação segura;
+- efeito na própria conta/sandbox ≠ barreira de segurança ultrapassada (RTFS).
 
 Se a autorização for duvidosa, o resultado é **HOLD** naquela afirmação — nunca aprovação
 condicional silenciosa.
@@ -270,7 +272,7 @@ ou contra-argumento aberto = **HOLD**, e o motivo vai escrito.
 Revise o relatório inteiro contra `references/report-quality-checklist.md` e `references/poc-reference-library.md`. O critério central:
 **outro pesquisador reproduz seguindo só o texto escrito, sem acreditar nas conclusões do autor e sem depender de screenshots ou de abrir um ZIP para entender por que o achado importa.**
 
-**Regra triager-facing (obrigatória nesta fase):** aplicar `references/triager-facing-text.md` da skill principal. O relatório externo não pode conter nota de escopo/elegibilidade, prior-art/duplicidade, `Proposed priority`/`defensible floor`/disposição alternativa, concessão "Gate N worked as designed"/"intended design", lista de "não testado/não medido/não afirmado" sem função de reprodução, jargão de gate/revisão, nem autoria/processo de IA (AI-generated/AI-assisted, modelo, LLM, prompt, agente, GenAI, nomes de ferramenta/assistente, chat logs). O Strongest Likely Triager Counterargument continua sendo formulado e resolvido **internamente** com evidência primária; não vira seção nem frase de concessão no texto. Mitigação existente fica e é derrotada pela demonstração do caminho prático; constraint material fica em forma positiva. Anexos: só PoCs/receipts/fontes do alvo; nunca `prior-art-check`, `desk-audit`, `desk-triage`, `quality-gate`, `neon-review`, `review-handoff`, `case.json`, `revision.json`, `scope.json`, notas internas ou prompts/chat logs.
+**Regra triager-facing (obrigatória nesta fase):** aplicar `~/.dsh/skills/bug-bounty-submission/references/triager-facing-text.md`. O relatório externo não pode conter nota de escopo/elegibilidade, prior-art/duplicidade, `Proposed priority`/`defensible floor`/disposição alternativa, concessão "Gate N worked as designed"/"intended design", lista de "não testado/não medido/não afirmado" sem função de reprodução, jargão de gate/revisão, nem autoria/processo de IA (AI-generated/AI-assisted, modelo, LLM, prompt, agente, GenAI, nomes de ferramenta/assistente, chat logs). O Strongest Likely Triager Counterargument continua sendo formulado e resolvido **internamente** com evidência primária; não vira seção nem frase de concessão no texto. Mitigação existente fica e é derrotada pela demonstração do caminho prático; constraint material fica em forma positiva. Anexos: só PoCs/receipts/fontes do alvo; nunca `prior-art-check`, `desk-audit`, `desk-triage`, `quality-gate`, `neon-review`, `review-handoff`, `case.json`, `revision.json`, `scope.json`, notas internas ou prompts/chat logs.
 
 Rodar e exigir exit 0/high=0:
 
@@ -281,7 +283,7 @@ node bugbounty-ops/tools/submission-desk/desk.mjs triage-check --case <caseDir>
 
 `summary.medium` do scanner é revisão humana: reescrever como constraint/contrato ou mover para o caso; não apagar mitigação/pré-requisito real para zerar o número. `triage-check` precisa deixar `triage:triager-facing-text` e `triage:attachment-hygiene` em `pass`. Scanner verde não prova revisão humana, autoria ou verdade semântica; não declarar revisão/reprodução que não ocorreu.
 
-**Calibração pelos benchmarks internos:** confronte o pacote contra o padrão de **Benchmark A (9,0)**, **Benchmark B (8,5)** e **Benchmark C (8,5)** — pré-requisito explícito na abertura, controle pareado visível no corpo e estado de segurança resultante medido sem suposição. Se o título/1º parágrafo prometer consequência não medida ou esconder o antes/depois apenas no ZIP, reprovar (`APPROVED WITH CORRECTIONS`).
+**Calibração pelos benchmarks internos:** confronte o pacote contra o padrão de **Vercel / better-auth (9.0)**, **Vinted (8.5)** e **Bingo email change (8.5)** — pré-requisito explícito na abertura, controle pareado visível no corpo e estado de segurança resultante medido sem suposição. Se o título/1º parágrafo prometer consequência não medida ou esconder o antes/depois apenas no ZIP, reprovar (`APPROVED WITH CORRECTIONS`).
 
 Verifique em especial: resposta às **5 perguntas irrefutáveis** (Reprodução, Causa, Impacto, Autorização, Integridade); cada passo tem request + evidência bruta de fio correspondente; o JSON citado é literal do servidor e não reconstruído de memória; as datas e contagens batem com os arquivos; zero boilerplate de scanner ("could lead to..."); não há credencial, token, cookie, PII ou identificador de conta real no texto nem em anexos `.eml`/`.http`; não há contradição entre tabela, corpo e anexos.
 
@@ -320,7 +322,9 @@ revelou a ausência de campo de severidade e o regime MBB de accuracy.
 
 **O custo de estar errado entra na decisão.** Um achado tecnicamente real, com piso P5 e conta
 sob accuracy, é **arquivado com a limitação registrada**, não submetido. "Não enviei" também é
-resultado do gate.
+resultado do gate. Um achado tecnicamente real **self-only** (própria chave × própria assinatura
+em sandbox) custa **RTFS + créditos** (Paddle 69994, report 998378: −2 créditos, CVSS 4.9 CWE-840):
+também é arquivado como `chain_fuel`, não submetido.
 
 ## Formato da saída
 

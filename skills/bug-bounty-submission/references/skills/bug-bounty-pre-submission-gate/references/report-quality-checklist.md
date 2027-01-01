@@ -1,7 +1,8 @@
 # Report quality checklist
 
 Checklist da Fase 7. Critério central: **outro pesquisador reproduz seguindo só o texto, sem
-acreditar nas conclusões do autor.**
+acreditar nas conclusões do autor.** O submission desk exige **duas revisões independentes
+APPROVED no mesmo digest**; cada uma aplica esta lista, inclusive a auditoria de sanitização.
 
 ## Estrutura mínima
 
@@ -43,6 +44,11 @@ acreditar nas conclusões do autor.**
 - [ ] Contas de teste citadas apenas se o programa exigir; caso contrário, "conta de teste
       criada conforme o brief".
 - [ ] Nenhum arquivo anexado que contenha segredo ou sessão viva.
+- [ ] Auditoria de sanitização feita **contra os originais**, não só pelo scanner de padrões:
+      nenhum serial/hash real, sessão viva, PII de terceiro, path local ou host/IP interno.
+      IDs técnicos residuais que permanecem (por exemplo installation/subscription UUID,
+      `friendlyName`/tenant, trace IDs) são mínimos, necessários à prova e justificados no caso;
+      o scanner automático não prova ausência.
 
 ## Linguagem e filtro anti-slop
 

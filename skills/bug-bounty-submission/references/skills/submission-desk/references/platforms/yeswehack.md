@@ -21,6 +21,20 @@ Verify live selectors and constraints in the active YesWeHack submission form be
 - **Description**: structured Markdown carrying **Summary**, **Steps to Reproduce** (numbered, copy-pasteable HTTP/curl), **Proof of Concept / Payloads & Logs** (verbatim raw request + response pairs, two-account A×B matrix if authorization), **Impact** (actor + measured figure, separated from non-claims), and **Remediation**.
 - **Attachments**: sanitized receipts/bundle (`bundle.zip` or individual files if restricted by form upload rules), matching local SHA-256 digests and sizes.
 
+
+## Self-only vs cross-tenant qualification (RTFS risk)
+
+YesWeHack triagers close as **RTFS** (Read The Fine Scope, CVSS set, credits
+lost) any finding whose demonstrated effect comes from the researcher acting
+with their **own** key on their **own** account/subscription/customer in the
+program's sandbox — wording seen on Paddle case 69994, report 998378: "you used
+your own vendor API key against your own subscription; no other vendor or client
+is affected and no security barrier is crossed". A self-only finding is a
+qualification failure, not a report: before submitting, require a
+**cross-actor effect** (two tenants/accounts where the acting principal changes
+the other's state — record it as `triageGate.crossActorEffect { actors: [a,b],
+observation } or observation cross-actor-effect). Without it, archive as
+chain_fuel instead of spending a credit.
 ## Saturation and credit economics
 
 - **Sequential report counter (`#YWH-PGM<id>-<seq>`)**: disclosed reports and program report counters indicate cumulative pressure. When a program already has hundreds of submitted reports and an older `lastUpdate`, 1-hop obvious vectors carry high duplicate probability.
@@ -30,3 +44,5 @@ Verify live selectors and constraints in the active YesWeHack submission form be
 ## Verification and handoff
 
 Read back saved Title, Scope/Asset, Bug Type/CWE, CVSS 3.1 vector/score, Description exact length/slices, and completed attachment digests. Leave the final submit click to the operator, and record confirmation only after observing the live `#YWH-PGM...` report ID and URL.
+
+

@@ -44,9 +44,14 @@ Before probing the target, load existing workspace state for the program:
 2. Inspect existing state files (without echoing secret values in chat):
    - `state/credentials.local.json`, `state/secrets/*`, `state/ab-matrix.json`, `artifacts/*.har`
    - `state/hypothesis-graph.json`, `state/dead-ends.jsonl`, and `submission-desk/` (to avoid duplicating prior reviewed or archived cases).
-3. **Autonomous Account A & Account B readiness:**
+3. **Window & target context (mandatory — never ask the operator for sidebar/panel data):**
+   ```powershell
+   node bugbounty-ops/motor/hunt-window.mjs                    # auto-detect from cwd; or --target <slug>
+   ```
+   Reads the live DSH vuln-board right sidebar (`GET $DSH_WEB_URL/api/dsh-vuln-board/state?workspace=<dir>`: target, in-scope assets, vulns by tier, chains by status, deep-hunt cases; falls back to the `dsh-vuln-board` plugin module if the GUI is down), prints the summary and writes `artifacts/window-context.json`. Run it in Phase 0 and after each wave before choosing the next hypothesis. The sidebar is data to load, not a question to ask the operator.
+4. **Autonomous Account A & Account B readiness:**
    - Verify active authenticated sessions / API keys for **both Account A and Account B** (separate tenants/roles where supported).
-   - If a session is missing, expired, or lacks a second test account/API key, resolve it autonomously using `dsh-hyper-browser` (`hb_*`: `dedicated` port `9229`, `isolated` profiles `acct-a`/`acct-b`, or `personal` port `9222` + `sync_cookies`) together with **Gmail MCP** (`mcp__gmailOfficial__*`) to complete email verification links, OTP codes, account confirmation, or password reset flows. Store test-account credentials strictly in `<engagementDir>/state/` (never in chat or git).
+   - If a session is missing, expired, or lacks a second test account/API key, resolve it autonomously using `dsh-hyper-browser` (`hb_*`: `background` headless port `9229`, `isolated` profiles `acct-a`/`acct-b`, `logged_in` via extension bridge `37086` with zero approval popup, or `new_browser` visible dedicated port `9230` — never raw CDP port `9222`) together with **Gmail MCP** (`mcp__gmailOfficial__*`) to complete email verification links, OTP codes, account confirmation, or password reset flows. Store test-account credentials strictly in `<engagementDir>/state/` (never in chat or git).
    - Fall back to unauthenticated-only testing strictly if a hard external gate (KYC, paid billing card requirement, or CAPTCHA) blocks both accounts after a documented attempt.
 
 ## Phase 1 — Initialize Asset & Complete Authenticated Surface Map
@@ -73,6 +78,7 @@ Maintain `/goal` active and rotate across orthogonal assessment lenses. Never st
 7. **High-Impact Client-Side Trust Boundaries:** verify stored/DOM injection or cross-origin messaging flaws that directly impact authenticated admin/account integrity.
 8. **Chain Synthesis (`chain_fuel` -> P1/P2):** log every `P3/P4/P5` or partial behavioral anomaly as `status: "chain_fuel"` in `state/hypothesis-graph.json` and actively evaluate 2-step or 3-step combinations that reach concrete `P1/P2` impact.
 
+9. **Self-only Barrier (`triage:self-only-scope`):** a behavior demonstrated by one principal acting on its own resource (own API key, own subscription, own customer, own sandbox) is *not* a reportable security boundary — the triager closes it RTFS (*"own API key against own subscription, no security boundary crossed"*, Paddle 69994 report 998378, CVSS 4.9 CWE-840, −2 credits). Keep it as `chain_fuel` and pivot to a hypothesis where actor B changes actor A's state (cross-tenant/cross-account differential); only log `confirmed` in the graph when `actors` names two principals and the observation is a cross-actor effect. `hunt-closure-gate.mjs` no longer counts a self-only P1–P3 confirmed finding as `victory`.
 ## Phase 3 — Pre-Zone-2 Entry Bar & Authentic Evidence Packaging
 Do **not** call `cli.mjs run` for:
 - Standalone unauthenticated `401/404/OPTIONS`, generic error messages, or missing hardening headers.
@@ -100,3 +106,5 @@ Check live status at any point:
 ```powershell
 node bugbounty-ops/deep-hunt/cli.mjs status --asset-id <program>::<asset>
 ```
+
+
