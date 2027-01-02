@@ -20,7 +20,7 @@ description: >
 | | `dsh` | `Pi` |
 |---|---|---|
 | shell | `pwsh` | `bash` |
-| raiz do repo | `C:\Users\Yuri\Desktop\Yuri\deepseek-harness` | `/c/Users/Yuri/Desktop/Yuri/deepseek-harness` |
+| raiz do repo | `%USERPROFILE%\Desktop\Yuri\deepseek-harness` | `$HOME/Desktop/Yuri/deepseek-harness` |
 | delegação | `subagent`, `subagent_fork` | série |
 | browser | `hb_*` 3-tier: `background` (`9229`) / `isolated` (A/B) → `logged_in` (extensão `37086`, zero popup) → `new_browser` (`9230`); proibido `--auto-connect` / `9222` | `agent-browser --session <nome>` headless (proibido `--auto-connect` / `9222`) |
 | busca web | `web_search` / `web_fetch` | `google_search` |

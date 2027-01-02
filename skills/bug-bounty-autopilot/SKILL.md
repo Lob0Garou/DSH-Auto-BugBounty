@@ -17,7 +17,7 @@ description: >
 
 > **Doutrina única (precedência máxima):** `bugbounty-ops/docs/DOCTRINE.md`. Todos os pisos por classe, Matriz A×B de 7 ops, wire-first, circuit-breaker (`exit 6`), Anti-Under-Exploitation e 3 Perfis de Alvo vivem lá — não os duplique aqui.
 
-Raiz obrigatória: `C:\Users\Yuri\Desktop\Yuri\deepseek-harness`. Persista tudo sob o diretório resolvido por `bugbounty-ops/lib/engagement-paths.mjs`. Invocar esta skill autoriza execução autônoma até o **rascunho preenchido e verificado por `form-check` (`ready-for-click`)**. **Submit final é estritamente humano — NUNCA clique em Submit.**
+Raiz obrigatória: `%USERPROFILE%\Desktop\Yuri\deepseek-harness`. Persista tudo sob o diretório resolvido por `bugbounty-ops/lib/engagement-paths.mjs`. Invocar esta skill autoriza execução autônoma até o **rascunho preenchido e verificado por `form-check` (`ready-for-click`)**. **Submit final é estritamente humano — NUNCA clique em Submit.**
 
 ## Startup (obrigatório)
 

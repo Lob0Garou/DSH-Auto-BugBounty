@@ -1,7 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
 
-export const DEFAULT_HARNESS_ROOT = 'C:\\Users\\Yuri\\Desktop\\Yuri\\deepseek-harness';
+export const DEFAULT_HARNESS_ROOT = path.join(os.homedir(), 'Desktop', 'Yuri', 'deepseek-harness');
 
 function readJsonSafe(file, fallback = null) {
   try {

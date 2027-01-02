@@ -583,11 +583,11 @@ Use the `write` tool to overwrite `<worktree>\README.md` with this exact content
 ![DSH skills](https://img.shields.io/badge/DSH%20skills-15-blue)
 ![Node](https://img.shields.io/badge/Node-24-339933)
 
-Fifteen DSH skills plus a deterministic Node motor that takes a scoped target from program selection to a submission-ready package. Every request is scope-checked, every finding carries raw evidence, and the pipeline stops at `ready-for-click` for the final human submit.
+Fifteen DSH skills plus a deterministic Node motor that takes a scoped target from program selection to a submission-ready package. Hunting is gated on a captured program scope, and replayed requests are blocked when they fall outside it. Every finding carries raw evidence, and the pipeline stops at `ready-for-click` for the final human submit.
 
 ### Em português
 
-Motor de bug bounty autônomo e **evidence-gated** para o DeepSeek Harness (DSH): 15 skills + um motor determinístico em Node que leva um alvo com escopo até um pacote pronto para envio. Cada requisição passa por gate de escopo, cada achado precisa de prova bruta (request/response com SHA-256) e o pipeline para em **`ready-for-click`** — o clique final é sempre seu. Comece por [Quickstart](#quickstart), [Skills](#skills) ou [How it works in 30 seconds](#how-it-works-in-30-seconds).
+Motor de bug bounty autônomo e **evidence-gated** para o DeepSeek Harness (DSH): 15 skills + um motor determinístico em Node que leva um alvo com escopo até um pacote pronto para envio. A caça depende de um escopo capturado, e requisições reexecutadas fora dele são bloqueadas. Cada achado precisa de prova bruta (request/response com SHA-256) e o pipeline para em **`ready-for-click`** — o clique final é sempre seu. Comece por [Quickstart](#quickstart), [Skills](#skills) ou [How it works in 30 seconds](#how-it-works-in-30-seconds).
 
 ## Why this exists
 
@@ -607,7 +607,7 @@ flowchart LR
   H --> G{"Closure gate<br/>Path A proof or<br/>Path B 7 floors"}
   G -->|exit 0| D["Submission desk<br/>VRT guard · readiness gate"]
   D --> R["ready-for-click<br/>human final click"]
-  S -->|blocked| X["Stop before<br/>any request"]
+  S -->|blocked| X["Stop before<br/>hunting starts"]
 ```
 
 Full anatomy and exit-code contract: [repository system design](docs/repository-system-design.md) and [bug-hunt-engine system design](docs/bug-hunt-engine-system-design.md).
@@ -694,7 +694,7 @@ Each link opens that skill's policy entry point.
 
 ## Safety model
 
-- **Scope gate before requests** — `scope-first.mjs` and preflight fail closed (non-zero exit codes) until scope and state are valid.
+- **Scope gate before hunting** — `scope-first.mjs` captures the program scope and exits non-zero when no public, eligible scope is captured, and preflight fails closed (non-zero exit codes) until scope and state are valid. Scripted sweep, deepen, and replay paths enforce `scope-policy.mjs` (the replay preload blocks out-of-scope `fetch` calls, and browser CDP checks its URL predicate before navigation). There is no global interception of direct agent or CLI requests.
 - **Verifiable evidence** — proof requires raw request/response artifacts with hashes; hypotheses and dead ends live in `state/`.
 - **Duplicate pressure** — `prior-art-gate.mjs` combines structural fingerprinting, root-cause clustering, and duplicate-clock scoring before PoC spend.
 - **No autonomous submission** — final status is `ready-for-click`; only the operator submits to a platform.

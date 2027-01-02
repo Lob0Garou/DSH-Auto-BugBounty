@@ -52,7 +52,7 @@ test('reform.mjs demotes accented PT, preserves inline code/URLs, and makes --ag
 });
 
 test('anonymize strips file:// and Windows paths without eating closing backticks', () => {
-  const { text } = anonymize('Veja `C:\\Users\\Yuri\\secret\\brief.md` e `file:///C:/repo/notes.md`.', { slug: 'acme-og' });
+  const { text } = anonymize('Veja `C:\\Users\\alguem\\secret\\brief.md` e `file:///C:/repo/notes.md`.', { slug: 'acme-og' });
   assert.equal(text, 'Veja `brief.md` e `notes.md`.');
 });
 

@@ -192,6 +192,6 @@ OBSERVE ──► MODEL ──► CHOOSE ──► EXECUTE ──► CONFRONT �
 - **State is the truth:** `hypothesis-graph.json` is the source of truth and syncs the legacy mirrors read by older gates.
 - **Operator STOP overrides everything;** `hunt-supervisor` persists STOP and never clears it.
 - **Model lock:** subagents inherit the session's provider/model (`motor.json`); overrides are rejected.
-- **Scope fail-closed:** `wire-probe` validates `scope.json` before any request.
+- **Scope fail-closed (entry and scripted paths):** `scope-first.mjs` capture and preflight fail closed at entry, and scripted sweep/deepen/replay paths plus the replay preload block out-of-scope requests via `scope-policy.mjs`. Direct agent or CLI requests outside those paths are not intercepted.
 - **Anti-theater:** closing requires pivot rounds + adversarial review; any open untested hypothesis suspends the gate.
 - **Cost control:** `rate_limit_tripped` / exit 6 stops bursts; 10 mutations/min per test account; 2 failures force a climb on the Impasse Ladder.
