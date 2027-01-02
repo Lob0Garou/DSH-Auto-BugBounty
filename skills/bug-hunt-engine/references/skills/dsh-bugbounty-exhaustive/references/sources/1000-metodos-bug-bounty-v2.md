@@ -1,10 +1,10 @@
-# 1000 Métodos de Bug Bounty — v2 (mecanismos distintos, fontes verificadas)
+# 1000 Métodos de Bug Bounty — v2 (mecanismos distintos)
 
-> Documento cumulativo. Cada método descreve um mecanismo específico e distinto, com ao menos uma fonte real verificada (HTTP 200). Exemplos hipotéticos, apenas para alvos autorizados/in-scope.
+> Documento cumulativo. Cada método descreve um mecanismo específico e distinto. Exemplos hipotéticos, apenas para alvos autorizados/in-scope. Links externos e perfis foram removidos desta distribuição.
 
 - **Total de métodos:** 1000
 - **Última atualização:** 2026-11-11 (America/Fortaleza)
-- **Certificação (ruler estrito):** 0 boilerplate; 0 pares método–método ≥0.50; 0 método ≥0.50 vs. as 1000 dicas; todas as URLs HTTP 200.
+- **Qualidade (checagem original de autoria):** 0 boilerplate; 0 pares método–método ≥0.50.
 
 ---
 <a id="indice"></a>
@@ -1062,10 +1062,6 @@
 
 **Remediação:** Normalizar/rejeitar requisições ambíguas no front-end; preferir HTTP/2 end-to-end; descartar a conexão ao detectar ambos os cabeçalhos.
 
-**Fontes:**
-- https://portswigger.net/web-security/request-smuggling
-- https://portswigger.net/research/http-desync-attacks-request-smuggling-reborn
-
 [↑ Índice](#indice)
 ---
 
@@ -1089,10 +1085,6 @@
 **Variantes:** H2.CL (downgrade de HTTP/2 com Content-Length mentiroso), 0.CL (front-end ignora corpo).
 
 **Remediação:** Garantir que todo handler consuma/valide o corpo; fechar conexão em rota sem corpo esperado.
-
-**Fontes:**
-- https://portswigger.net/research/browser-powered-desync-attacks
-- https://portswigger.net/web-security/request-smuggling
 
 [↑ Índice](#indice)
 ---
@@ -1118,9 +1110,6 @@
 
 **Remediação:** Eliminar CL.0 no servidor; HTTP/2; isolar conexões.
 
-**Fontes:**
-- https://portswigger.net/research/browser-powered-desync-attacks
-
 [↑ Índice](#indice)
 ---
 
@@ -1144,10 +1133,6 @@
 **Variantes:** Cache deception (abaixo), poisoning via query param não-chave, via fat-GET.
 
 **Remediação:** Incluir todos os inputs que afetam a resposta na cache key; normalizar headers; Vary correto.
-
-**Fontes:**
-- https://portswigger.net/web-security/web-cache-poisoning
-- https://portswigger.net/research/practical-web-cache-poisoning
 
 [↑ Índice](#indice)
 ---
@@ -1173,10 +1158,6 @@
 
 **Remediação:** Alinhar normalização de caminho entre cache e origem; não cachear por extensão sem validar content-type/resposta.
 
-**Fontes:**
-- https://portswigger.net/research/gotta-cache-em-all
-- https://portswigger.net/web-security/web-cache-deception
-
 [↑ Índice](#indice)
 ---
 
@@ -1200,9 +1181,6 @@
 **Variantes:** Static-dir deception, extension deception, cache-busting inverso.
 
 **Remediação:** Normalização idêntica cache/origem; rejeitar sequências ambíguas.
-
-**Fontes:**
-- https://portswigger.net/research/gotta-cache-em-all
 
 [↑ Índice](#indice)
 ---
@@ -1228,10 +1206,6 @@
 
 **Remediação:** Exigir match exato de redirect_uri (string completa) e sem wildcard.
 
-**Fontes:**
-- https://portswigger.net/web-security/oauth
-- https://datatracker.ietf.org/doc/html/rfc6749#section-10.6
-
 [↑ Índice](#indice)
 ---
 
@@ -1255,10 +1229,6 @@
 **Variantes:** Leak via window.name, via open redirect no callback, via service worker.
 
 **Remediação:** Preferir Authorization Code + PKCE; nunca implicit; fragment stripping.
-
-**Fontes:**
-- https://portswigger.net/web-security/oauth
-- https://portswigger.net/web-security/oauth/openid
 
 [↑ Índice](#indice)
 ---
@@ -1284,10 +1254,6 @@
 
 **Remediação:** state aleatório por sessão, verificado; nonce no OIDC.
 
-**Fontes:**
-- https://portswigger.net/web-security/oauth
-- https://owasp.org/www-community/attacks/csrf
-
 [↑ Índice](#indice)
 ---
 
@@ -1311,10 +1277,6 @@
 **Variantes:** kid path traversal/SQLi, jku/x5u apontando para JWKS do atacante, chave fraca por brute-force.
 
 **Remediação:** Fixar algoritmo e chave no verificador; rejeitar none; validar kid/jku contra allowlist.
-
-**Fontes:**
-- https://portswigger.net/web-security/jwt
-- https://portswigger.net/web-security/jwt/algorithm-confusion
 
 [↑ Índice](#indice)
 ---
@@ -1340,10 +1302,6 @@
 
 **Remediação:** kid como índice opaco em allowlist; parametrizar consultas.
 
-**Fontes:**
-- https://portswigger.net/web-security/jwt
-- https://github.com/ticarpi/jwt_tool
-
 [↑ Índice](#indice)
 ---
 
@@ -1367,9 +1325,6 @@
 **Variantes:** XSW tipos 1–8 (posição do Signature/Assertion), comment injection no NameID.
 
 **Remediação:** Validar assinatura referenciando exatamente o elemento consumido; schema estrito; canonicalização.
-
-**Fontes:**
-- https://portswigger.net/research/saml-roulette-the-hacker-always-wins
 
 [↑ Índice](#indice)
 ---
@@ -1395,10 +1350,6 @@
 
 **Remediação:** Rejeitar nós de texto com comentários; normalizar antes de validar.
 
-**Fontes:**
-- https://portswigger.net/research/saml-roulette-the-hacker-always-wins
-- https://duo.com/blog/duo-finds-saml-vulnerabilities-affecting-multiple-implementations
-
 [↑ Índice](#indice)
 ---
 
@@ -1422,10 +1373,6 @@
 **Variantes:** Dangling markup injection no e-mail, cache poisoning do host.
 
 **Remediação:** Host allowlist; URL base canônica fixa no servidor.
-
-**Fontes:**
-- https://portswigger.net/web-security/host-header
-- https://portswigger.net/web-security/host-header/exploiting/password-reset-poisoning
 
 [↑ Índice](#indice)
 ---
@@ -1451,10 +1398,6 @@
 
 **Remediação:** CSPRNG, expiração curta, uso único, binding ao usuário.
 
-**Fontes:**
-- https://portswigger.net/web-security/authentication
-- https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html
-
 [↑ Índice](#indice)
 ---
 
@@ -1478,10 +1421,6 @@
 **Variantes:** Bypass por omitir o passo de OTP, por response manipulation, por race (abaixo).
 
 **Remediação:** Rate limit + lockout + expiração curta + invalidar após falhas.
-
-**Fontes:**
-- https://portswigger.net/web-security/authentication/multi-factor
-- https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html
 
 [↑ Índice](#indice)
 ---
@@ -1507,10 +1446,6 @@
 
 **Remediação:** Locks/transações atômicas; idempotência; contador antes do processamento.
 
-**Fontes:**
-- https://portswigger.net/web-security/race-conditions
-- https://portswigger.net/research/smashing-the-state-machine
-
 [↑ Índice](#indice)
 ---
 
@@ -1534,10 +1469,6 @@
 **Variantes:** BOLA em API, IDOR em import/export, IDOR via método HTTP alternativo.
 
 **Remediação:** Checagem de autorização por objeto no servidor; IDs não adivinháveis não substituem authz.
-
-**Fontes:**
-- https://portswigger.net/web-security/access-control/idor
-- https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/
 
 [↑ Índice](#indice)
 ---
@@ -1563,10 +1494,6 @@
 
 **Remediação:** Allowlist de campos (DTOs); separar modelo de entrada.
 
-**Fontes:**
-- https://cheatsheetseries.owasp.org/cheatsheets/Mass_Assignment_Cheat_Sheet.html
-- https://owasp.org/API-Security/editions/2023/en/0xa3-broken-object-property-level-authorization/
-
 [↑ Índice](#indice)
 ---
 
@@ -1590,10 +1517,6 @@
 **Variantes:** Bypass por content-type, por case do verbo, por trailing slash/encoding do path.
 
 **Remediação:** Autorização independente do verbo; negar overrides não usados.
-
-**Fontes:**
-- https://portswigger.net/web-security/access-control
-- https://owasp.org/www-project-web-security-testing-guide/
 
 [↑ Índice](#indice)
 ---
@@ -1619,10 +1542,6 @@
 
 **Remediação:** Normalizar antes de autorizar; autorização na origem, não só no edge.
 
-**Fontes:**
-- https://portswigger.net/web-security/access-control
-- https://portswigger.net/research/gotta-cache-em-all
-
 [↑ Índice](#indice)
 ---
 
@@ -1646,10 +1565,6 @@
 **Variantes:** Bypass por redirect, DNS rebinding, IPv6/decimal/octal do IP, gopher.
 
 **Remediação:** IMDSv2 (token obrigatório), bloquear 169.254.0.0/16, allowlist de destinos.
-
-**Fontes:**
-- https://portswigger.net/web-security/ssrf
-- https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html
 
 [↑ Índice](#indice)
 ---
@@ -1675,10 +1590,6 @@
 
 **Remediação:** Pinning do IP resolvido; resolver e conectar ao mesmo IP; bloquear privados.
 
-**Fontes:**
-- https://portswigger.net/web-security/ssrf
-- https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html
-
 [↑ Índice](#indice)
 ---
 
@@ -1702,10 +1613,6 @@
 **Variantes:** CRLF na URL, decimal/hex IP, enclosed alphanumerics.
 
 **Remediação:** Um único parser robusto (WHATWG/urllib) para validar e conectar.
-
-**Fontes:**
-- https://portswigger.net/web-security/ssrf
-- https://portswigger.net/research/introducing-the-url-validation-bypass-cheat-sheet
 
 [↑ Índice](#indice)
 ---
@@ -1731,10 +1638,6 @@
 
 **Remediação:** Mesmas defesas de SSRF; egress filtering.
 
-**Fontes:**
-- https://portswigger.net/web-security/ssrf/blind
-- https://portswigger.net/burp/documentation/collaborator
-
 [↑ Índice](#indice)
 ---
 
@@ -1758,10 +1661,6 @@
 **Variantes:** Blind XXE (OOB via parameter entities), XInclude, via content-type XML inesperado.
 
 **Remediação:** Desabilitar DTD/entidades externas; usar parser seguro.
-
-**Fontes:**
-- https://portswigger.net/web-security/xxe
-- https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html
 
 [↑ Índice](#indice)
 ---
@@ -1787,10 +1686,6 @@
 
 **Remediação:** Desabilitar entidades/param entities; parser seguro.
 
-**Fontes:**
-- https://portswigger.net/web-security/xxe/blind
-- https://portswigger.net/web-security/xxe
-
 [↑ Índice](#indice)
 ---
 
@@ -1814,10 +1709,6 @@
 **Variantes:** SSTI em assunto de e-mail, em nome exibido, blind SSTI por tempo.
 
 **Remediação:** Sandbox/logic-less templates; não interpolar entrada do usuário.
-
-**Fontes:**
-- https://portswigger.net/web-security/server-side-template-injection
-- https://portswigger.net/research/server-side-template-injection
 
 [↑ Índice](#indice)
 ---
@@ -1843,10 +1734,6 @@
 
 **Remediação:** Não avaliar entrada; atualizar frameworks; allowlist.
 
-**Fontes:**
-- https://portswigger.net/web-security/server-side-template-injection
-- https://owasp.org/www-community/vulnerabilities/Expression_Language_Injection
-
 [↑ Índice](#indice)
 ---
 
@@ -1870,10 +1757,6 @@
 **Variantes:** XSS via postMessage sem checar origin, via template client-side, DOM clobbering.
 
 **Remediação:** Sinks seguros (textContent), sanitização (DOMPurify), Trusted Types.
-
-**Fontes:**
-- https://portswigger.net/web-security/cross-site-scripting/dom-based
-- https://portswigger.net/web-security/dom-based
 
 [↑ Índice](#indice)
 ---
@@ -1899,10 +1782,6 @@
 
 **Remediação:** Sanitizar com a mesma árvore do navegador (DOMPurify atualizado); Trusted Types.
 
-**Fontes:**
-- https://portswigger.net/research/whats-in-a-tag-name-javascript-apparently
-- https://cure53.de/fp170.pdf
-
 [↑ Índice](#indice)
 ---
 
@@ -1926,10 +1805,6 @@
 **Variantes:** Clobbering de document.cookie-like getters, de funções via nested forms.
 
 **Remediação:** Não confiar em globais do DOM; prefixar/validar; sanitizar id/name.
-
-**Fontes:**
-- https://portswigger.net/web-security/dom-based/dom-clobbering
-- https://research.securitum.com/xss-in-amp4email-dom-clobbering/
 
 [↑ Índice](#indice)
 ---
@@ -1955,10 +1830,6 @@
 
 **Remediação:** Não permitir CSS do usuário; mover segredos para fora de atributos.
 
-**Fontes:**
-- https://portswigger.net/research/inline-style-exfiltration
-- https://portswigger.net/research/blind-css-exfiltration
-
 [↑ Índice](#indice)
 ---
 
@@ -1982,10 +1853,6 @@
 **Variantes:** Batching por array de operações, por fragments, query cost bypass.
 
 **Remediação:** Rate limit por operação; desabilitar aliases em campos sensíveis; query cost.
-
-**Fontes:**
-- https://portswigger.net/web-security/graphql
-- https://portswigger.net/web-security/graphql/what-is-graphql
 
 [↑ Índice](#indice)
 ---
@@ -2011,10 +1878,6 @@
 
 **Remediação:** Desabilitar introspection e suggestions em produção; autorização por campo.
 
-**Fontes:**
-- https://portswigger.net/web-security/graphql
-- https://github.com/nikitastupin/clairvoyance
-
 [↑ Índice](#indice)
 ---
 
@@ -2038,10 +1901,6 @@
 **Variantes:** Boolean-based, error-based, out-of-band (DNS), stacked queries.
 
 **Remediação:** Prepared statements; ORM parametrizado; menor privilégio no DB.
-
-**Fontes:**
-- https://portswigger.net/web-security/sql-injection
-- https://portswigger.net/web-security/sql-injection/blind
 
 [↑ Índice](#indice)
 ---
@@ -2067,10 +1926,6 @@
 
 **Remediação:** Validar tipos; proibir operadores do usuário; cast para string.
 
-**Fontes:**
-- https://portswigger.net/web-security/nosql-injection
-- https://owasp.org/www-project-web-security-testing-guide/
-
 [↑ Índice](#indice)
 ---
 
@@ -2094,10 +1949,6 @@
 **Variantes:** Via query string (qs), via constructor.prototype, client-side PP.
 
 **Remediação:** Object.create(null); bloquear __proto__/constructor; Map em vez de objeto.
-
-**Fontes:**
-- https://portswigger.net/web-security/prototype-pollution
-- https://portswigger.net/web-security/prototype-pollution/server-side
 
 [↑ Índice](#indice)
 ---
@@ -2123,10 +1974,6 @@
 
 **Remediação:** Freeze de prototypes; libs atualizadas; evitar merge de query.
 
-**Fontes:**
-- https://portswigger.net/web-security/prototype-pollution/client-side
-- https://portswigger.net/research/widespread-prototype-pollution-gadgets
-
 [↑ Índice](#indice)
 ---
 
@@ -2150,10 +1997,6 @@
 **Variantes:** Aceitação de Origin null (sandbox/iframe), prefixo/sufixo frouxo no match.
 
 **Remediação:** Allowlist estrita de origins; nunca refletir; sem credenciais com wildcard.
-
-**Fontes:**
-- https://portswigger.net/web-security/cors
-- https://portswigger.net/web-security/cors/access-control-allow-origin
 
 [↑ Índice](#indice)
 ---
@@ -2179,10 +2022,6 @@
 
 **Remediação:** Respostas de tempo constante; não ramificar por segredo.
 
-**Fontes:**
-- https://portswigger.net/research/listen-to-the-whispers-web-timing-attacks-that-actually-work
-- https://owasp.org/www-project-web-security-testing-guide/
-
 [↑ Índice](#indice)
 ---
 
@@ -2206,10 +2045,6 @@
 **Variantes:** Last-byte sync em HTTP/1.1, race em upload/estado.
 
 **Remediação:** Locks atômicos; idempotência; controle de concorrência no DB.
-
-**Fontes:**
-- https://portswigger.net/research/smashing-the-state-machine
-- https://portswigger.net/web-security/race-conditions
 
 [↑ Índice](#indice)
 ---
@@ -2235,10 +2070,6 @@
 
 **Remediação:** Validar/rejeitar headers inválidos no downgrade; HTTP/2 end-to-end.
 
-**Fontes:**
-- https://portswigger.net/research/http2
-- https://portswigger.net/web-security/request-smuggling/advanced
-
 [↑ Índice](#indice)
 ---
 
@@ -2262,10 +2093,6 @@
 **Variantes:** UTF-7/punycode confusion, Unicode normalization no local-part.
 
 **Remediação:** Validar com parser canônico; verificar propriedade por link de confirmação.
-
-**Fontes:**
-- https://portswigger.net/research/splitting-the-email-atom
-- https://portswigger.net/web-security/host-header
 
 [↑ Índice](#indice)
 ---
@@ -2291,10 +2118,6 @@
 
 **Remediação:** Parser canônico único; comparar host resolvido.
 
-**Fontes:**
-- https://portswigger.net/research/introducing-the-url-validation-bypass-cheat-sheet
-- https://portswigger.net/research/concealing-payloads-in-url-credentials
-
 [↑ Índice](#indice)
 ---
 
@@ -2318,10 +2141,6 @@
 **Variantes:** Cookie sandwich (abaixo), cookie splitting por vírgula.
 
 **Remediação:** Parser de cookies estrito; revalidar condições do prefixo.
-
-**Fontes:**
-- https://portswigger.net/research/cookie-chaos-how-to-bypass-host-and-secure-cookie-prefixes
-- https://portswigger.net/web-security/csrf
 
 [↑ Índice](#indice)
 ---
@@ -2347,10 +2166,6 @@
 
 **Remediação:** Parser moderno; não refletir cookies; isolar.
 
-**Fontes:**
-- https://portswigger.net/research/stealing-httponly-cookies-with-the-cookie-sandwich-technique
-- https://portswigger.net/web-security/cross-site-scripting/exploiting
-
 [↑ Índice](#indice)
 ---
 
@@ -2374,10 +2189,6 @@
 **Variantes:** Quoted-string smuggling, cookie splitting.
 
 **Remediação:** Desabilitar parsing legado; normalizar antes do WAF.
-
-**Fontes:**
-- https://portswigger.net/research/bypassing-wafs-with-the-phantom-version-cookie
-- https://portswigger.net/web-security/essential-skills/obfuscating-attacks-using-encodings
 
 [↑ Índice](#indice)
 ---
@@ -2403,10 +2214,6 @@
 
 **Remediação:** Normalizar antes de filtrar; usar allowlist/encoding de saída.
 
-**Fontes:**
-- https://portswigger.net/research/bypassing-character-blocklists-with-unicode-overflows
-- https://portswigger.net/web-security/cross-site-scripting/contexts
-
 [↑ Índice](#indice)
 ---
 
@@ -2430,10 +2237,6 @@
 **Variantes:** Deser via Kryo/Jackson polymorphic, pickle, Marshal, BinaryFormatter.
 
 **Remediação:** Não deserializar dados do usuário; allowlist de tipos; assinatura/HMAC.
-
-**Fontes:**
-- https://portswigger.net/web-security/deserialization
-- https://github.com/frohoff/ysoserial
 
 [↑ Índice](#indice)
 ---
@@ -2459,10 +2262,6 @@
 
 **Remediação:** Validar magic bytes + reencode; servir de domínio sem execução; nome aleatório.
 
-**Fontes:**
-- https://portswigger.net/web-security/file-upload
-- https://owasp.org/www-community/vulnerabilities/Unrestricted_File_Upload
-
 [↑ Índice](#indice)
 ---
 
@@ -2486,10 +2285,6 @@
 **Variantes:** Absolute path, path na parte de nome do upload, via archive extraction (zip slip).
 
 **Remediação:** Canonicalizar e validar dentro de base dir; sem concatenação de caminho.
-
-**Fontes:**
-- https://portswigger.net/web-security/file-path-traversal
-- https://owasp.org/www-community/attacks/Path_Traversal
 
 [↑ Índice](#indice)
 ---
@@ -2515,10 +2310,6 @@
 
 **Remediação:** Token vinculado à sessão, verificado sempre; SameSite; checar origin.
 
-**Fontes:**
-- https://portswigger.net/web-security/csrf
-- https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html
-
 [↑ Índice](#indice)
 ---
 
@@ -2542,10 +2333,6 @@
 **Variantes:** Double-clickjacking, drag-and-drop, likejacking.
 
 **Remediação:** frame-ancestors 'none'/allowlist; XFO; confirmação com step que não é clique único.
-
-**Fontes:**
-- https://portswigger.net/web-security/clickjacking
-- https://cheatsheetseries.owasp.org/cheatsheets/Clickjacking_Defense_Cheat_Sheet.html
 
 [↑ Índice](#indice)
 ---
@@ -2571,10 +2358,6 @@
 
 **Remediação:** Validar Origin; token por conexão; não autenticar só por cookie.
 
-**Fontes:**
-- https://portswigger.net/web-security/websockets
-- https://portswigger.net/web-security/websockets/cross-site-websocket-hijacking
-
 [↑ Índice](#indice)
 ---
 
@@ -2598,10 +2381,6 @@
 **Variantes:** Currency confusion, rounding, race em cupom, parâmetro oculto de desconto.
 
 **Remediação:** Recalcular tudo no servidor; validar faixas; preços de catálogo autoritativos.
-
-**Fontes:**
-- https://portswigger.net/web-security/logic-flaws
-- https://portswigger.net/web-security/logic-flaws/examples
 
 [↑ Índice](#indice)
 ---
@@ -2627,10 +2406,6 @@
 
 **Remediação:** Verificar pré-condições no servidor a cada etapa; estado server-side.
 
-**Fontes:**
-- https://portswigger.net/web-security/logic-flaws/examples
-- https://portswigger.net/web-security/logic-flaws
-
 [↑ Índice](#indice)
 ---
 
@@ -2654,10 +2429,6 @@
 **Variantes:** Verbo alternativo, mass assignment de role, parâmetro de tenant.
 
 **Remediação:** Autorização por função no servidor; deny by default.
-
-**Fontes:**
-- https://owasp.org/API-Security/editions/2023/en/0xa5-broken-function-level-authorization/
-- https://portswigger.net/web-security/access-control
 
 [↑ Índice](#indice)
 ---
@@ -2683,10 +2454,6 @@
 
 **Remediação:** Serializar só o necessário (DTO); autorização por propriedade.
 
-**Fontes:**
-- https://owasp.org/API-Security/editions/2023/en/0xa3-broken-object-property-level-authorization/
-- https://owasp.org/API-Security/editions/2019/en/0xa3-excessive-data-exposure/
-
 [↑ Índice](#indice)
 ---
 
@@ -2710,10 +2477,6 @@
 **Variantes:** NS takeover, dangling A record, takeover de e-mail (MX/SPF).
 
 **Remediação:** Remover registros órfãos; monitorar DNS; reivindicar/retirar recursos.
-
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/
-- https://github.com/EdOverflow/can-i-take-over-xyz
 
 [↑ Índice](#indice)
 ---
@@ -2739,10 +2502,6 @@
 
 **Remediação:** Block Public Access; least-privilege policy; auditar ACLs.
 
-**Fontes:**
-- https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html
-- https://owasp.org/www-project-web-security-testing-guide/
-
 [↑ Índice](#indice)
 ---
 
@@ -2766,10 +2525,6 @@
 **Variantes:** Redirect por meta/js, por path, por parâmetro aninhado.
 
 **Remediação:** Allowlist de destinos; evitar redirect baseado em parâmetro.
-
-**Fontes:**
-- https://portswigger.net/web-security/oauth
-- https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html
 
 [↑ Índice](#indice)
 ---
@@ -2795,10 +2550,6 @@
 
 **Remediação:** strict-dynamic + nonce; remover hosts com JSONP; base-uri 'none'.
 
-**Fontes:**
-- https://portswigger.net/web-security/cross-site-scripting/content-security-policy
-- https://csp.withgoogle.com/docs/index.html
-
 [↑ Índice](#indice)
 ---
 
@@ -2822,10 +2573,6 @@
 **Variantes:** Leak por responder a mensagens, DOM XSS via dados do message.
 
 **Remediação:** Validar origin e esquema dos dados; usar MessageChannel.
-
-**Fontes:**
-- https://portswigger.net/web-security/dom-based/controlling-the-web-message-source
-- https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html
 
 [↑ Índice](#indice)
 ---
@@ -2851,10 +2598,6 @@
 
 **Remediação:** Fetch metadata (Sec-Fetch-*), COOP/COEP, SameSite, isolamento.
 
-**Fontes:**
-- https://xsleaks.dev/
-- https://portswigger.net/web-security/cross-site-scripting
-
 [↑ Índice](#indice)
 ---
 
@@ -2878,10 +2621,6 @@
 **Variantes:** Default secrets de frameworks, key reuse entre ambientes.
 
 **Remediação:** Segredos fortes/rotacionados; algoritmos robustos; não usar defaults.
-
-**Fontes:**
-- https://portswigger.net/research/introducing-signsaboteur-forge-signed-web-tokens-with-ease
-- https://portswigger.net/web-security/jwt
 
 [↑ Índice](#indice)
 ---
@@ -2907,10 +2646,6 @@
 
 **Remediação:** Isolar dado de instrução; allowlist de ferramentas; confirmação humana.
 
-**Fontes:**
-- https://owasp.org/www-project-top-10-for-large-language-model-applications/
-- https://portswigger.net/web-security/llm-attacks
-
 [↑ Índice](#indice)
 ---
 
@@ -2934,10 +2669,6 @@
 **Variantes:** Chaining de ferramentas, parâmetros injetados, SSRF via tool.
 
 **Remediação:** Menor privilégio por ferramenta; confirmação; validação de argumentos.
-
-**Fontes:**
-- https://owasp.org/www-project-top-10-for-large-language-model-applications/
-- https://portswigger.net/web-security/llm-attacks
 
 [↑ Índice](#indice)
 ---
@@ -2963,10 +2694,6 @@
 
 **Remediação:** Não colocar segredo no prompt; filtros de saída; separar dados.
 
-**Fontes:**
-- https://owasp.org/www-project-top-10-for-large-language-model-applications/
-- https://portswigger.net/web-security/llm-attacks
-
 [↑ Índice](#indice)
 ---
 
@@ -2990,10 +2717,6 @@
 **Variantes:** Task hijacking, implicit intent, pending intent mutable.
 
 **Remediação:** Não exportar; validar deep links; verificar chamador.
-
-**Fontes:**
-- https://developer.android.com/privacy-and-security/risks/intent-redirection
-- https://owasp.org/www-project-mobile-top-10/
 
 [↑ Índice](#indice)
 ---
@@ -3019,10 +2742,6 @@
 
 **Remediação:** Desabilitar file access; restringir bridge; carregar só conteúdo confiável.
 
-**Fontes:**
-- https://owasp.org/www-project-mobile-top-10/
-- https://developer.android.com/privacy-and-security/security-best-practices
-
 [↑ Índice](#indice)
 ---
 
@@ -3046,10 +2765,6 @@
 **Variantes:** XSS no renderer, local file read, JS execution.
 
 **Remediação:** Sandbox do renderer; bloquear file/intranet; sanitizar HTML.
-
-**Fontes:**
-- https://portswigger.net/web-security/ssrf
-- https://portswigger.net/research/fickle-pdfs-exploiting-browser-rendering-discrepancies
 
 [↑ Índice](#indice)
 ---
@@ -3075,10 +2790,6 @@
 
 **Remediação:** Normalizar duplicados; rejeitar ou definir precedência explícita.
 
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/07-Input_Validation_Testing/04-Testing_for_HTTP_Parameter_Pollution
-- https://portswigger.net/web-security/essential-skills
-
 [↑ Índice](#indice)
 ---
 
@@ -3102,10 +2813,6 @@
 **Variantes:** CRLF em URL de smuggling, em logs, em e-mail (SMTP).
 
 **Remediação:** Remover CR/LF de valores em headers; APIs de header seguras.
-
-**Fontes:**
-- https://owasp.org/www-community/attacks/HTTP_Response_Splitting
-- https://portswigger.net/web-security/essential-skills
 
 [↑ Índice](#indice)
 ---
@@ -3131,10 +2838,6 @@
 
 **Remediação:** Parametrizar todas as consultas, inclusive internas.
 
-**Fontes:**
-- https://portswigger.net/web-security/sql-injection
-- https://owasp.org/www-community/attacks/SQL_Injection
-
 [↑ Índice](#indice)
 ---
 
@@ -3158,10 +2861,6 @@
 **Variantes:** Argument injection (abaixo), blind via DNS, via newline.
 
 **Remediação:** Evitar shell; usar APIs com args array; allowlist.
-
-**Fontes:**
-- https://portswigger.net/web-security/os-command-injection
-- https://owasp.org/www-community/attacks/Command_Injection
 
 [↑ Índice](#indice)
 ---
@@ -3187,10 +2886,6 @@
 
 **Remediação:** Usar '--' para terminar opções; validar prefixo '-'; args array.
 
-**Fontes:**
-- https://owasp.org/www-community/attacks/Command_Injection
-- https://sonarsource.github.io/argument-injection-vectors/
-
 [↑ Índice](#indice)
 ---
 
@@ -3214,10 +2909,6 @@
 **Variantes:** ReDoS client-side, em WAF, em log parsing.
 
 **Remediação:** Regex lineares (RE2); timeouts; limitar tamanho.
-
-**Fontes:**
-- https://owasp.org/www-community/attacks/Regular_expression_Denial_of_Service_-_ReDoS
-- https://portswigger.net/web-security/essential-skills
 
 [↑ Índice](#indice)
 ---
@@ -3243,10 +2934,6 @@
 
 **Remediação:** AEAD (GCM); MAC-then... correto; erros uniformes.
 
-**Fontes:**
-- https://owasp.org/www-community/attacks/Manipulator-in-the-middle_attack
-- https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html
-
 [↑ Índice](#indice)
 ---
 
@@ -3270,10 +2957,6 @@
 **Variantes:** /.svn, /.DS_Store, /WEB-INF, swagger/actuator.
 
 **Remediação:** Bloquear dotfiles; não versionar segredos; CI limpo.
-
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/
-- https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html
 
 [↑ Índice](#indice)
 ---
@@ -3299,10 +2982,6 @@
 
 **Remediação:** Não embutir segredos no cliente; remover source maps; rotacionar.
 
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/
-- https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html
-
 [↑ Índice](#indice)
 ---
 
@@ -3326,10 +3005,6 @@
 **Variantes:** Typosquatting, namespace hijack.
 
 **Remediação:** Scoped packages; registro privado prioritário; lockfiles/pinning.
-
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/
-- https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html
 
 [↑ Índice](#indice)
 ---
@@ -3355,10 +3030,6 @@
 
 **Remediação:** Rate limit por identidade autenticada; ignorar headers de IP não confiáveis.
 
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/
-- https://portswigger.net/web-security/authentication
-
 [↑ Índice](#indice)
 ---
 
@@ -3382,10 +3053,6 @@
 **Variantes:** DDE command, WEBSERVICE(), IMPORTXML no Sheets.
 
 **Remediação:** Prefixar células com aspa simples; sanitizar =+-@.
-
-**Fontes:**
-- https://owasp.org/www-community/attacks/CSV_Injection
-- https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_Cheat_Sheet.html
 
 [↑ Índice](#indice)
 ---
@@ -3411,10 +3078,6 @@
 
 **Remediação:** Revogar sessões/tokens no evento; versão de token; expiração curta.
 
-**Fontes:**
-- https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
-- https://portswigger.net/web-security/authentication
-
 [↑ Índice](#indice)
 ---
 
@@ -3438,10 +3101,6 @@
 **Variantes:** Merge por e-mail não verificado, OAuth sem verificar email_verified.
 
 **Remediação:** Exigir verificação antes de merge; checar email_verified do IdP.
-
-**Fontes:**
-- https://portswigger.net/web-security/oauth
-- https://portswigger.net/web-security/authentication
 
 [↑ Índice](#indice)
 ---
@@ -3467,10 +3126,6 @@
 
 **Remediação:** Allowlist de jku/x5u; chaves fixas/offline.
 
-**Fontes:**
-- https://portswigger.net/web-security/jwt
-- https://datatracker.ietf.org/doc/html/rfc7515#section-4.1.2
-
 [↑ Índice](#indice)
 ---
 
@@ -3494,10 +3149,6 @@
 **Variantes:** Aliases duplicados, field duplication, batch.
 
 **Remediação:** Depth/complexity limiting; timeouts; paginação obrigatória.
-
-**Fontes:**
-- https://portswigger.net/web-security/graphql
-- https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html
 
 [↑ Índice](#indice)
 ---
@@ -3523,10 +3174,6 @@
 
 **Remediação:** Escapar caracteres de filtro; parametrizar; bind seguro.
 
-**Fontes:**
-- https://owasp.org/www-community/attacks/LDAP_Injection
-- https://cheatsheetseries.owasp.org/cheatsheets/LDAP_Injection_Prevention_Cheat_Sheet.html
-
 [↑ Índice](#indice)
 ---
 
@@ -3550,10 +3197,6 @@
 **Variantes:** ESI vars para leak de cookie, XSLT.
 
 **Remediação:** Desabilitar ESI onde não usado; não refletir input bruto.
-
-**Fontes:**
-- https://owasp.org/www-community/attacks/Server-Side_Includes_(SSI)_Injection
-- https://gosecure.net/blog/2018/04/03/beyond-xss-edge-side-include-injection/
 
 [↑ Índice](#indice)
 ---
@@ -3579,10 +3222,6 @@
 
 **Remediação:** Validar caminho de saída dentro do destino; rejeitar ../.
 
-**Fontes:**
-- https://owasp.org/www-community/attacks/Path_Traversal
-- https://security.snyk.io/research/zip-slip-vulnerability
-
 [↑ Índice](#indice)
 ---
 
@@ -3606,10 +3245,6 @@
 **Variantes:** XSS via metadados EXIF, via nome do arquivo, HTML em anexo.
 
 **Remediação:** Sanitizar SVG; servir de domínio sandbox; content-disposition attachment.
-
-**Fontes:**
-- https://portswigger.net/web-security/cross-site-scripting/stored
-- https://owasp.org/www-community/vulnerabilities/Unrestricted_File_Upload
 
 [↑ Índice](#indice)
 ---
@@ -3635,10 +3270,6 @@
 
 **Remediação:** Content-Disposition com filename fixo; nosniff; escapar reflexão.
 
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/
-- https://www.blackhat.com/docs/eu-14/materials/eu-14-Hafif-Reflected-File-Download-A-New-Web-Attack-Vector.pdf
-
 [↑ Índice](#indice)
 ---
 
@@ -3662,10 +3293,6 @@
 **Variantes:** Via window.open programático, via rel ausente.
 
 **Remediação:** rel=noopener noreferrer; abrir com noopener.
-
-**Fontes:**
-- https://owasp.org/www-community/attacks/Reverse_Tabnabbing
-- https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html
 
 [↑ Índice](#indice)
 ---
@@ -3691,10 +3318,6 @@
 
 **Remediação:** Só POST+application/json; CSRF token; checar origin.
 
-**Fontes:**
-- https://portswigger.net/web-security/graphql
-- https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html
-
 [↑ Índice](#indice)
 ---
 
@@ -3718,10 +3341,6 @@
 **Variantes:** Hidden params legados, debug endpoints, mobile API.
 
 **Remediação:** Desativar versões antigas; paridade de controles; inventário de API.
-
-**Fontes:**
-- https://owasp.org/API-Security/editions/2023/en/0xa9-improper-inventory-management/
-- https://owasp.org/www-project-web-security-testing-guide/
 
 [↑ Índice](#indice)
 ---
@@ -3747,10 +3366,6 @@
 
 **Remediação:** Proteger/expor só o necessário; auth em management; remover em prod.
 
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/
-- https://docs.spring.io/spring-boot/reference/actuator/endpoints.html
-
 [↑ Índice](#indice)
 ---
 
@@ -3774,10 +3389,6 @@
 **Variantes:** Trust-cookie sem binding, backup code sem rate limit, reset de MFA frouxo.
 
 **Remediação:** Cookie assinado e vinculado; backup codes de uso único com limite.
-
-**Fontes:**
-- https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html
-- https://portswigger.net/web-security/authentication/multi-factor
 
 [↑ Índice](#indice)
 ---
@@ -3803,10 +3414,6 @@
 
 **Remediação:** Remover CR/LF; API de e-mail segura; validar campos.
 
-**Fontes:**
-- https://owasp.org/www-community/vulnerabilities/CRLF_Injection
-- https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_Cheat_Sheet.html
-
 [↑ Índice](#indice)
 ---
 
@@ -3830,10 +3437,6 @@
 **Variantes:** HHO (oversize header), HMC (meta char), HMO (method override) CPDoS.
 
 **Remediação:** Não cachear erros; limitar/validar headers; incluir na chave.
-
-**Fontes:**
-- https://cpdos.org/
-- https://portswigger.net/web-security/web-cache-poisoning
 
 [↑ Índice](#indice)
 ---
@@ -3859,10 +3462,6 @@
 
 **Remediação:** Consumir/fechar o corpo; desabilitar keep-alive em rotas sensíveis; normalizar.
 
-**Fontes:**
-- https://portswigger.net/research/browser-powered-desync-attacks
-- https://portswigger.net/web-security/request-smuggling/browser
-
 [↑ Índice](#indice)
 ---
 
@@ -3886,10 +3485,6 @@
 **Variantes:** 0.CL, read-timeout tunnelling.
 
 **Remediação:** Timeouts consistentes; descartar requisições incompletas.
-
-**Fontes:**
-- https://portswigger.net/research/http1-must-die
-- https://portswigger.net/web-security/request-smuggling
 
 [↑ Índice](#indice)
 ---
@@ -3915,10 +3510,6 @@
 
 **Remediação:** Rotear/autorizar por requisição; revalidar Host sempre.
 
-**Fontes:**
-- https://portswigger.net/research/browser-powered-desync-attacks
-- https://portswigger.net/web-security/request-smuggling/advanced
-
 [↑ Índice](#indice)
 ---
 
@@ -3942,10 +3533,6 @@
 **Variantes:** Request smuggling clássico, desync-powered XSS.
 
 **Remediação:** HTTP/2; não reusar conexão após anomalia; delimitação estrita.
-
-**Fontes:**
-- https://portswigger.net/web-security/request-smuggling/advanced
-- https://portswigger.net/research/http-desync-attacks-request-smuggling-reborn
 
 [↑ Índice](#indice)
 ---
@@ -3971,10 +3558,6 @@
 
 **Remediação:** Allowlist de Host→backend; rejeitar Host desconhecido.
 
-**Fontes:**
-- https://portswigger.net/web-security/host-header
-- https://portswigger.net/web-security/host-header/exploiting
-
 [↑ Índice](#indice)
 ---
 
@@ -3998,10 +3581,6 @@
 **Variantes:** Parameter cloaking, body-based param override.
 
 **Remediação:** Ignorar corpo em GET; incluir inputs relevantes na chave.
-
-**Fontes:**
-- https://portswigger.net/research/web-cache-entanglement
-- https://portswigger.net/web-security/web-cache-poisoning
 
 [↑ Índice](#indice)
 ---
@@ -4027,10 +3606,6 @@
 
 **Remediação:** Parsing de query idêntico; normalização comum.
 
-**Fontes:**
-- https://portswigger.net/research/web-cache-entanglement
-- https://portswigger.net/web-security/web-cache-poisoning/exploiting-design-flaws
-
 [↑ Índice](#indice)
 ---
 
@@ -4054,10 +3629,6 @@
 **Variantes:** Content-type confusion cacheada, lang injection.
 
 **Remediação:** Vary correto e completo; normalizar.
-
-**Fontes:**
-- https://portswigger.net/web-security/web-cache-poisoning
-- https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Vary
 
 [↑ Índice](#indice)
 ---
@@ -4083,10 +3654,6 @@
 
 **Remediação:** Rejeitar folding/space-before-colon (RFC 9112); normalizar na borda.
 
-**Fontes:**
-- https://www.rfc-editor.org/rfc/rfc9112
-- https://portswigger.net/web-security/request-smuggling/advanced
-
 [↑ Índice](#indice)
 ---
 
@@ -4110,10 +3677,6 @@
 **Variantes:** WebSocket smuggling, h2c smuggling.
 
 **Remediação:** Isolar/validar upgrades; não repassar CONNECT a backends internos.
-
-**Fontes:**
-- https://portswigger.net/web-security/request-smuggling/advanced
-- https://portswigger.net/research/http-desync-attacks-request-smuggling-reborn
 
 [↑ Índice](#indice)
 ---
@@ -4139,10 +3702,6 @@
 
 **Remediação:** Remover Upgrade/Connection no proxy; não expor h2c no backend.
 
-**Fontes:**
-- https://portswigger.net/web-security/request-smuggling/advanced
-- https://bishopfox.com/blog/h2c-smuggling-request
-
 [↑ Índice](#indice)
 ---
 
@@ -4166,10 +3725,6 @@
 **Variantes:** IdP confusion via login_hint, via discovery.
 
 **Remediação:** Validar iss; registro distinto por IdP; redirect dedicado.
-
-**Fontes:**
-- https://datatracker.ietf.org/doc/html/rfc9207
-- https://portswigger.net/web-security/oauth
 
 [↑ Índice](#indice)
 ---
@@ -4195,10 +3750,6 @@
 
 **Remediação:** PKCE obrigatório (S256); rejeitar troca sem verifier.
 
-**Fontes:**
-- https://datatracker.ietf.org/doc/html/rfc7636
-- https://portswigger.net/web-security/oauth
-
 [↑ Índice](#indice)
 ---
 
@@ -4222,10 +3773,6 @@
 **Variantes:** Token substitution, audience confusion.
 
 **Remediação:** Nonce por sessão validado; checar aud/exp/iss.
-
-**Fontes:**
-- https://openid.net/specs/openid-connect-core-1_0.html#NonceNotes
-- https://portswigger.net/web-security/oauth/openid
 
 [↑ Índice](#indice)
 ---
@@ -4251,10 +3798,6 @@
 
 **Remediação:** Ignorar jwk do header; chave fixa/allowlist.
 
-**Fontes:**
-- https://portswigger.net/web-security/jwt
-- https://datatracker.ietf.org/doc/html/rfc7515#section-4.1.3
-
 [↑ Índice](#indice)
 ---
 
@@ -4278,10 +3821,6 @@
 **Variantes:** alg=none (feito), truncation.
 
 **Remediação:** Exigir assinatura válida sempre; testes negativos.
-
-**Fontes:**
-- https://portswigger.net/web-security/jwt
-- https://github.com/ticarpi/jwt_tool
 
 [↑ Índice](#indice)
 ---
@@ -4307,10 +3846,6 @@
 
 **Remediação:** Desabilitar entidades; validar schema; parser seguro.
 
-**Fontes:**
-- https://research.nccgroup.com/2021/03/29/saml-xml-injection/
-- https://portswigger.net/research/saml-roulette-the-hacker-always-wins
-
 [↑ Índice](#indice)
 ---
 
@@ -4334,10 +3869,6 @@
 **Variantes:** Assertion sem Audience check, recipient mismatch.
 
 **Remediação:** Validar InResponseTo, janelas de tempo, uso único, Audience.
-
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/
-- https://portswigger.net/research/saml-roulette-the-hacker-always-wins
 
 [↑ Índice](#indice)
 ---
@@ -4363,10 +3894,6 @@
 
 **Remediação:** Fallbacks com mesma força; validar origin/RP ID/challenge.
 
-**Fontes:**
-- https://www.w3.org/TR/webauthn-2/
-- https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html
-
 [↑ Índice](#indice)
 ---
 
@@ -4390,10 +3917,6 @@
 **Variantes:** Auth bypass por ordem de passos, variable injection.
 
 **Remediação:** Isolar estado por fluxo; não confiar em variável multiuso.
-
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/
-- https://owasp.org/www-community/attacks/Session_fixation
 
 [↑ Índice](#indice)
 ---
@@ -4419,10 +3942,6 @@
 
 **Remediação:** Decidir no servidor; não confiar em flags do cliente.
 
-**Fontes:**
-- https://portswigger.net/web-security/authentication/multi-factor
-- https://owasp.org/www-project-web-security-testing-guide/
-
 [↑ Índice](#indice)
 ---
 
@@ -4446,10 +3965,6 @@
 **Variantes:** Authz só na query raiz, mutation sem checagem.
 
 **Remediação:** Autorização por resolver/campo; deny by default.
-
-**Fontes:**
-- https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html
-- https://owasp.org/API-Security/editions/2023/en/0xa5-broken-function-level-authorization/
 
 [↑ Índice](#indice)
 ---
@@ -4475,10 +3990,6 @@
 
 **Remediação:** Derivar tenant da sessão autenticada; validar membership.
 
-**Fontes:**
-- https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/
-- https://owasp.org/www-project-web-security-testing-guide/
-
 [↑ Índice](#indice)
 ---
 
@@ -4502,10 +4013,6 @@
 **Variantes:** Sequential IDs, hashids reversíveis, ULID monotônico.
 
 **Remediação:** UUID v4/aleatório + authz por objeto; não usar ID como segredo.
-
-**Fontes:**
-- https://datatracker.ietf.org/doc/html/rfc4122#section-4.1.2
-- https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/
 
 [↑ Índice](#indice)
 ---
@@ -4531,10 +4038,6 @@
 
 **Remediação:** Validar tipo escalar; rejeitar array; checar authz por objeto.
 
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/
-- https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/
-
 [↑ Índice](#indice)
 ---
 
@@ -4558,10 +4061,6 @@
 **Variantes:** Trusted-header bypass (X-Internal), IP spoof via XFF.
 
 **Remediação:** Autorização por sessão/role; nunca por Referer.
-
-**Fontes:**
-- https://portswigger.net/web-security/access-control
-- https://owasp.org/www-project-web-security-testing-guide/
 
 [↑ Índice](#indice)
 ---
@@ -4587,10 +4086,6 @@
 
 **Remediação:** Authz por objeto; limitar aliases/custo; logging.
 
-**Fontes:**
-- https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html
-- https://portswigger.net/web-security/graphql
-
 [↑ Índice](#indice)
 ---
 
@@ -4614,10 +4109,6 @@
 **Variantes:** X-Forwarded-For para IP allowlist, X-Original-URL rewrite.
 
 **Remediação:** Edge remove headers internos da entrada; mTLS entre serviços.
-
-**Fontes:**
-- https://portswigger.net/web-security/access-control
-- https://owasp.org/www-project-web-security-testing-guide/
 
 [↑ Índice](#indice)
 ---
@@ -4643,10 +4134,6 @@
 
 **Remediação:** Desabilitar override; autorizar na origem com o path real.
 
-**Fontes:**
-- https://portswigger.net/web-security/access-control
-- https://www.acunetix.com/blog/articles/a-fresh-look-on-reverse-proxy-related-attacks/
-
 [↑ Índice](#indice)
 ---
 
@@ -4670,10 +4157,6 @@
 **Variantes:** Magic hash (0e), loose comparison auth bypass.
 
 **Remediação:** Comparação estrita de tipo; validar faixa; IDs opacos.
-
-**Fontes:**
-- https://owasp.org/www-community/vulnerabilities/PHP_Object_Injection
-- https://www.php.net/manual/en/types.comparisons.php
 
 [↑ Índice](#indice)
 ---
@@ -4699,10 +4182,6 @@
 
 **Remediação:** Regex ancorada; match exato; validar limites.
 
-**Fontes:**
-- https://portswigger.net/web-security/cors
-- https://owasp.org/www-project-web-security-testing-guide/
-
 [↑ Índice](#indice)
 ---
 
@@ -4726,10 +4205,6 @@
 **Variantes:** ${env}, ${sys}, nested lookups, outras libs de expressão.
 
 **Remediação:** Atualizar libs; desabilitar lookups; não logar entrada bruta.
-
-**Fontes:**
-- https://nvd.nist.gov/vuln/detail/CVE-2021-44228
-- https://logging.apache.org/log4j/2.x/security.html
 
 [↑ Índice](#indice)
 ---
@@ -4755,10 +4230,6 @@
 
 **Remediação:** Processador restrito; desabilitar document()/extensões.
 
-**Fontes:**
-- https://book.hacktricks.xyz/pentesting-web/xslt-server-side-injection-extensible-stylesheet-language-transformations
-- https://portswigger.net/web-security/xxe
-
 [↑ Índice](#indice)
 ---
 
@@ -4782,10 +4253,6 @@
 **Variantes:** Verificador sem binding (M0298), merkle reuse.
 
 **Remediação:** Registrar nullifier antes de pagar; mapping consumido; auditar.
-
-**Fontes:**
-- https://github.com/0xPARC/zk-bug-tracker
-- https://docs.zksync.io/
 
 [↑ Índice](#indice)
 ---
@@ -4811,10 +4278,6 @@
 
 **Remediação:** Parametrizar XPath; escapar; validar.
 
-**Fontes:**
-- https://owasp.org/www-community/attacks/XPATH_Injection
-- https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_Cheat_Sheet.html
-
 [↑ Índice](#indice)
 ---
 
@@ -4838,10 +4301,6 @@
 **Variantes:** Encoding (feito), HPP (feito), keyword splitting.
 
 **Remediação:** Consultas parametrizadas (a defesa real); WAF como camada extra.
-
-**Fontes:**
-- https://portswigger.net/web-security/sql-injection
-- https://owasp.org/www-community/attacks/SQL_Injection
 
 [↑ Índice](#indice)
 ---
@@ -4867,10 +4326,6 @@
 
 **Remediação:** Allowlist de campos/operadores; não repassar chaves cruas.
 
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/
-- https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_Cheat_Sheet.html
-
 [↑ Índice](#indice)
 ---
 
@@ -4894,10 +4349,6 @@
 **Variantes:** Pickle (feito), Marshal, Jackson polymorphic.
 
 **Remediação:** safe_load; proibir tags; schema restrito.
-
-**Fontes:**
-- https://owasp.org/www-community/vulnerabilities/Deserialization_of_untrusted_data
-- https://pyyaml.org/wiki/PyYAMLDocumentation
 
 [↑ Índice](#indice)
 ---
@@ -4923,10 +4374,6 @@
 
 **Remediação:** Parametrizar no resolver; validar argumentos.
 
-**Fontes:**
-- https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html
-- https://portswigger.net/web-security/sql-injection
-
 [↑ Índice](#indice)
 ---
 
@@ -4950,10 +4397,6 @@
 **Variantes:** Unicode in keys, comments (JSON5), big numbers.
 
 **Remediação:** Rejeitar duplicadas; schema estrito; mesma lib.
-
-**Fontes:**
-- https://bishopfox.com/blog/json-interoperability-vulnerabilities
-- https://owasp.org/www-project-web-security-testing-guide/
 
 [↑ Índice](#indice)
 ---
@@ -4979,10 +4422,6 @@
 
 **Remediação:** Content-Type correto + X-Content-Type-Options: nosniff.
 
-**Fontes:**
-- https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Content-Type-Options
-- https://portswigger.net/web-security/cross-site-scripting
-
 [↑ Índice](#indice)
 ---
 
@@ -5006,10 +4445,6 @@
 **Variantes:** Sandbox escapes por versão, Vue template injection.
 
 **Remediação:** Não interpolar input no template; versões sem sandbox frágil; CSP.
-
-**Fontes:**
-- https://portswigger.net/research/xss-without-html-client-side-template-injection-with-angularjs
-- https://portswigger.net/web-security/cross-site-scripting
 
 [↑ Índice](#indice)
 ---
@@ -5035,10 +4470,6 @@
 
 **Remediação:** Restringir onde JS é servível; CSP; Service-Worker-Allowed.
 
-**Fontes:**
-- https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API
-- https://portswigger.net/web-security/cross-site-scripting
-
 [↑ Índice](#indice)
 ---
 
@@ -5062,10 +4493,6 @@
 **Variantes:** Cookie bomb (abaixo), __Host- bypass (feito).
 
 **Remediação:** Prefixo __Host-; isolar subdomínios; não confiar em domain cookies.
-
-**Fontes:**
-- https://portswigger.net/web-security/csrf
-- https://blog.ankursundara.com/cookie-bugs/
 
 [↑ Índice](#indice)
 ---
@@ -5091,10 +4518,6 @@
 
 **Remediação:** Limitar cookies; isolar subdomínios; prefixos.
 
-**Fontes:**
-- https://blog.ankursundara.com/cookie-bugs/
-- https://owasp.org/www-community/attacks/Denial_of_Service
-
 [↑ Índice](#indice)
 ---
 
@@ -5118,10 +4541,6 @@
 **Variantes:** Scriptless CSS exfil (feito), form action hijack.
 
 **Remediação:** Sanitização que fecha contexto; CSP; mover segredos do HTML.
-
-**Fontes:**
-- https://portswigger.net/web-security/cross-site-scripting/dangling-markup
-- https://portswigger.net/web-security/cross-site-scripting
 
 [↑ Índice](#indice)
 ---
@@ -5147,10 +4566,6 @@
 
 **Remediação:** Caminhos absolutos; <base> fixo; nosniff.
 
-**Fontes:**
-- https://portswigger.net/web-security/web-cache-poisoning
-- https://portswigger.net/research/detecting-and-exploiting-path-relative-stylesheet-import-prssi-vulnerabilities
-
 [↑ Índice](#indice)
 ---
 
@@ -5174,10 +4589,6 @@
 **Variantes:** Encoding overflow (feito), content-type confusion (feito).
 
 **Remediação:** Declarar charset UTF-8; nosniff; CSP.
-
-**Fontes:**
-- https://portswigger.net/web-security/cross-site-scripting/contexts
-- https://owasp.org/www-community/attacks/xss/
 
 [↑ Índice](#indice)
 ---
@@ -5203,10 +4614,6 @@
 
 **Remediação:** Não ler window.name; limpar; validar.
 
-**Fontes:**
-- https://portswigger.net/web-security/dom-based/controlling-the-web-message-source
-- https://xsleaks.dev/
-
 [↑ Índice](#indice)
 ---
 
@@ -5230,10 +4637,6 @@
 **Variantes:** Dangling markup (feito), RPO (feito).
 
 **Remediação:** Sanitizar <base>/action; actions absolutas; CSP form-action.
-
-**Fontes:**
-- https://portswigger.net/web-security/cross-site-scripting
-- https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html
 
 [↑ Índice](#indice)
 ---
@@ -5259,10 +4662,6 @@
 
 **Remediação:** Não refletir markup; CSP; mover segredos.
 
-**Fontes:**
-- https://xsleaks.dev/
-- https://portswigger.net/research/blind-css-exfiltration
-
 [↑ Índice](#indice)
 ---
 
@@ -5286,10 +4685,6 @@
 **Variantes:** dict://, ftp://, SMTP via gopher.
 
 **Remediação:** Allowlist de esquemas (só http/https); egress filtering.
-
-**Fontes:**
-- https://portswigger.net/web-security/ssrf
-- https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Server%20Side%20Request%20Forgery
 
 [↑ Índice](#indice)
 ---
@@ -5315,10 +4710,6 @@
 
 **Remediação:** Desabilitar protocolos externos no ffmpeg; sandbox.
 
-**Fontes:**
-- https://portswigger.net/web-security/ssrf
-- https://hackerone.com/reports/115857
-
 [↑ Índice](#indice)
 ---
 
@@ -5342,10 +4733,6 @@
 **Variantes:** ext:: para RCE, submodule abuse.
 
 **Remediação:** Allowlist de esquema/host; desabilitar transports perigosos.
-
-**Fontes:**
-- https://portswigger.net/web-security/ssrf
-- https://owasp.org/www-project-web-security-testing-guide/
 
 [↑ Índice](#indice)
 ---
@@ -5371,10 +4758,6 @@
 
 **Remediação:** Bloquear metadata; não repassar headers; least privilege na SA.
 
-**Fontes:**
-- https://cloud.google.com/compute/docs/metadata/overview
-- https://portswigger.net/web-security/ssrf
-
 [↑ Índice](#indice)
 ---
 
@@ -5398,10 +4781,6 @@
 **Variantes:** GCP/AWS metadata (feitos).
 
 **Remediação:** Restringir IMDS; least privilege; egress filtering.
-
-**Fontes:**
-- https://learn.microsoft.com/en-us/azure/virtual-machines/instance-metadata-service
-- https://portswigger.net/web-security/ssrf
 
 [↑ Índice](#indice)
 ---
@@ -5427,10 +4806,6 @@
 
 **Remediação:** Desabilitar signup; atributos imutáveis; validar no backend.
 
-**Fontes:**
-- https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-attributes.html
-- https://owasp.org/www-project-web-security-testing-guide/
-
 [↑ Índice](#indice)
 ---
 
@@ -5454,10 +4829,6 @@
 **Variantes:** Storage bucket aberto, config exposta.
 
 **Remediação:** Regras restritivas por auth/owner; testar com emulador.
-
-**Fontes:**
-- https://firebase.google.com/docs/rules
-- https://owasp.org/www-project-web-security-testing-guide/
 
 [↑ Índice](#indice)
 ---
@@ -5483,10 +4854,6 @@
 
 **Remediação:** Auth obrigatória; bind interno; firewall.
 
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/
-- https://www.elastic.co/guide/en/elasticsearch/reference/current/security-minimal-setup.html
-
 [↑ Índice](#indice)
 ---
 
@@ -5510,10 +4877,6 @@
 **Variantes:** etcd exposto, cloud metadata via pod.
 
 **Remediação:** Desligar anonymous-auth; TLS/mTLS; firewall; RBAC.
-
-**Fontes:**
-- https://kubernetes.io/docs/reference/access-authn-authz/kubelet-authn-authz/
-- https://owasp.org/www-project-web-security-testing-guide/
 
 [↑ Índice](#indice)
 ---
@@ -5539,10 +4902,6 @@
 
 **Remediação:** State remoto cifrado e privado; não versionar segredos.
 
-**Fontes:**
-- https://developer.hashicorp.com/terraform/language/state/sensitive-data
-- https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html
-
 [↑ Índice](#indice)
 ---
 
@@ -5566,10 +4925,6 @@
 **Variantes:** Script injection via título/branch do PR, cache poisoning.
 
 **Remediação:** Não dar checkout/execução de código não confiável em pull_request_target; least privilege.
-
-**Fontes:**
-- https://securitylab.github.com/resources/github-actions-preventing-pwn-requests/
-- https://docs.github.com/en/actions/security-guides/security-hardening-for-github-actions
 
 [↑ Índice](#indice)
 ---
@@ -5595,10 +4950,6 @@
 
 **Remediação:** Passar valores via env e aspas; evitar interpolação em run.
 
-**Fontes:**
-- https://securitylab.github.com/resources/github-actions-untrusted-input/
-- https://docs.github.com/en/actions/security-guides/security-hardening-for-github-actions
-
 [↑ Índice](#indice)
 ---
 
@@ -5622,10 +4973,6 @@
 **Variantes:** Artifact poisoning, dependency confusion (feito).
 
 **Remediação:** Runners efêmeros; isolar forks; cache por escopo.
-
-**Fontes:**
-- https://docs.github.com/en/actions/hosting-your-own-runners/managing-self-hosted-runners/about-self-hosted-runners#self-hosted-runner-security
-- https://securitylab.github.com/resources/github-actions-preventing-pwn-requests/
 
 [↑ Índice](#indice)
 ---
@@ -5651,10 +4998,6 @@
 
 **Remediação:** Não exportar; permissões; parametrizar queries.
 
-**Fontes:**
-- https://developer.android.com/privacy-and-security/security-tips#ContentProviders
-- https://owasp.org/www-project-mobile-top-10/
-
 [↑ Índice](#indice)
 ---
 
@@ -5678,10 +5021,6 @@
 **Variantes:** Network security config, trust user CA.
 
 **Remediação:** Pinning robusto; não embutir segredos; detectar instrumentação.
-
-**Fontes:**
-- https://github.com/sensepost/objection
-- https://owasp.org/www-project-mobile-top-10/
 
 [↑ Índice](#indice)
 ---
@@ -5707,10 +5046,6 @@
 
 **Remediação:** EncryptedSharedPreferences/Keystore; flag no backup; não logar.
 
-**Fontes:**
-- https://owasp.org/www-project-mobile-top-10/
-- https://developer.android.com/privacy-and-security/security-best-practices
-
 [↑ Índice](#indice)
 ---
 
@@ -5734,10 +5069,6 @@
 **Variantes:** Secrets em strings.xml, em JS de app híbrido.
 
 **Remediação:** Não embutir segredos; proxy backend; restringir chaves.
-
-**Fontes:**
-- https://owasp.org/www-project-mobile-top-10/
-- https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html
 
 [↑ Índice](#indice)
 ---
@@ -5763,10 +5094,6 @@
 
 **Remediação:** Usar App Links/Universal Links verificados + PKCE.
 
-**Fontes:**
-- https://datatracker.ietf.org/doc/html/rfc8252
-- https://developer.android.com/training/app-links
-
 [↑ Índice](#indice)
 ---
 
@@ -5790,10 +5117,6 @@
 **Variantes:** intent:// scheme abuse, file access universal.
 
 **Remediação:** Evitar bridges; @JavascriptInterface mínimo; não carregar conteúdo não confiável.
-
-**Fontes:**
-- https://developer.android.com/reference/android/webkit/WebView#addJavascriptInterface(java.lang.Object,%20java.lang.String)
-- https://owasp.org/www-project-mobile-app-security/
 
 [↑ Índice](#indice)
 ---
@@ -5819,10 +5142,6 @@
 
 **Remediação:** Scopes reservados; lockfiles; verificação de publisher.
 
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/
-- https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html
-
 [↑ Índice](#indice)
 ---
 
@@ -5846,10 +5165,6 @@
 **Variantes:** Markdown image exfil, tool-call injection (feito).
 
 **Remediação:** Tratar saída do LLM como não confiável; sanitizar por sink.
-
-**Fontes:**
-- https://owasp.org/www-project-top-10-for-large-language-model-applications/
-- https://portswigger.net/web-security/llm-attacks
 
 [↑ Índice](#indice)
 ---
@@ -5875,10 +5190,6 @@
 
 **Remediação:** CSP; desabilitar imagens remotas; sanitizar markdown.
 
-**Fontes:**
-- https://owasp.org/www-project-top-10-for-large-language-model-applications/
-- https://portswigger.net/web-security/llm-attacks
-
 [↑ Índice](#indice)
 ---
 
@@ -5902,10 +5213,6 @@
 **Variantes:** Indirect prompt injection (feito), embedding collision.
 
 **Remediação:** Separar dado de instrução; curar fontes; filtros.
-
-**Fontes:**
-- https://owasp.org/www-project-top-10-for-large-language-model-applications/
-- https://portswigger.net/web-security/llm-attacks
 
 [↑ Índice](#indice)
 ---
@@ -5931,10 +5238,6 @@
 
 **Remediação:** Limites de tokens/iterações/custo; timeouts.
 
-**Fontes:**
-- https://owasp.org/www-project-top-10-for-large-language-model-applications/
-- https://portswigger.net/web-security/llm-attacks
-
 [↑ Índice](#indice)
 ---
 
@@ -5958,10 +5261,6 @@
 **Variantes:** Payload split, role-play, token smuggling.
 
 **Remediação:** Classificadores semânticos; defesa em profundidade; revisão de saída.
-
-**Fontes:**
-- https://owasp.org/www-project-top-10-for-large-language-model-applications/
-- https://portswigger.net/web-security/llm-attacks
 
 [↑ Índice](#indice)
 ---
@@ -5987,10 +5286,6 @@
 
 **Remediação:** Unicidade por usuário/pedido; regras de exclusividade no servidor.
 
-**Fontes:**
-- https://portswigger.net/web-security/logic-flaws/examples
-- https://owasp.org/www-project-web-security-testing-guide/
-
 [↑ Índice](#indice)
 ---
 
@@ -6014,10 +5309,6 @@
 **Variantes:** Race/limit-overrun (feito), webhook replay.
 
 **Remediação:** Idempotency key/nonce; detectar duplicatas.
-
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/
-- https://stripe.com/docs/api/idempotent_requests
 
 [↑ Índice](#indice)
 ---
@@ -6043,10 +5334,6 @@
 
 **Remediação:** Verificar HMAC/assinatura e timestamp; allowlist de IP.
 
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/
-- https://stripe.com/docs/webhooks/signatures
-
 [↑ Índice](#indice)
 ---
 
@@ -6070,10 +5357,6 @@
 **Variantes:** OTP/cupom race (feito), balance race.
 
 **Remediação:** Operações atômicas/locks; reservar no mesmo passo.
-
-**Fontes:**
-- https://portswigger.net/web-security/race-conditions
-- https://portswigger.net/research/smashing-the-state-machine
 
 [↑ Índice](#indice)
 ---
@@ -6099,10 +5382,6 @@
 
 **Remediação:** Detecção de mesmo titular/dispositivo; limites; revisão.
 
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/
-- https://portswigger.net/web-security/logic-flaws/examples
-
 [↑ Índice](#indice)
 ---
 
@@ -6126,10 +5405,6 @@
 **Variantes:** SNI-based discovery, default vhost.
 
 **Remediação:** Não expor vhosts internos; exigir auth; separar ambientes.
-
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/
-- https://portswigger.net/web-security/host-header
 
 [↑ Índice](#indice)
 ---
@@ -6155,10 +5430,6 @@
 
 **Remediação:** Favicons/erros neutros; esconder versões.
 
-**Fontes:**
-- https://www.shodan.io/search/filters
-- https://owasp.org/www-project-web-security-testing-guide/
-
 [↑ Índice](#indice)
 ---
 
@@ -6182,10 +5453,6 @@
 **Variantes:** Passive DNS, brute de subdomínio, wayback.
 
 **Remediação:** Wildcard certs; não expor nomes sensíveis.
-
-**Fontes:**
-- https://crt.sh/
-- https://certificate.transparency.dev/
 
 [↑ Índice](#indice)
 ---
@@ -6211,10 +5478,6 @@
 
 **Remediação:** Desativar legados; inventário; monitorar.
 
-**Fontes:**
-- https://web.archive.org/
-- https://owasp.org/www-project-web-security-testing-guide/
-
 [↑ Índice](#indice)
 ---
 
@@ -6238,10 +5501,6 @@
 **Variantes:** Header mining (feito p/ cache), hidden fields.
 
 **Remediação:** Rejeitar params desconhecidos; remover debug em prod.
-
-**Fontes:**
-- https://portswigger.net/web-security/web-cache-poisoning
-- https://github.com/s0md3v/Arjun
 
 [↑ Índice](#indice)
 ---
@@ -6267,10 +5526,6 @@
 
 **Remediação:** Bloquear extensões auxiliares; não deixar backups no webroot.
 
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/
-- https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html
-
 [↑ Índice](#indice)
 ---
 
@@ -6294,10 +5549,6 @@
 **Variantes:** Debug console RCE (Werkzeug pin), verbose API errors.
 
 **Remediação:** Desabilitar debug em prod; erros genéricos; logs internos.
-
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/
-- https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html
 
 [↑ Índice](#indice)
 ---
@@ -6323,10 +5574,6 @@
 
 **Remediação:** Respostas/tempos uniformes; genéricas.
 
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/
-- https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html
-
 [↑ Índice](#indice)
 ---
 
@@ -6350,10 +5597,6 @@
 **Variantes:** Actuator (feito), introspection (feito).
 
 **Remediação:** Proteger docs em prod; autorização por endpoint.
-
-**Fontes:**
-- https://owasp.org/API-Security/editions/2023/en/0xa9-improper-inventory-management/
-- https://owasp.org/www-project-web-security-testing-guide/
 
 [↑ Índice](#indice)
 ---
@@ -6379,10 +5622,6 @@
 
 **Remediação:** URL base fixa; validar campos; SPF/DKIM/DMARC.
 
-**Fontes:**
-- https://portswigger.net/web-security/host-header
-- https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_Cheat_Sheet.html
-
 [↑ Índice](#indice)
 ---
 
@@ -6406,10 +5645,6 @@
 **Variantes:** Content-type por parte, dupla filename.
 
 **Remediação:** Parser único estrito; validar após parse canônico.
-
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/
-- https://portswigger.net/web-security/file-upload
 
 [↑ Índice](#indice)
 ---
@@ -6435,10 +5670,6 @@
 
 **Remediação:** Limitar ranges; limitar razão/tamanho de descompressão.
 
-**Fontes:**
-- https://owasp.org/www-community/attacks/Denial_of_Service
-- https://datatracker.ietf.org/doc/html/rfc7233
-
 [↑ Índice](#indice)
 ---
 
@@ -6462,10 +5693,6 @@
 **Variantes:** Bit-flipping CBC (abaixo), weak secret (feito).
 
 **Remediação:** Usar HMAC; não concatenar segredo+dados.
-
-**Fontes:**
-- https://en.wikipedia.org/wiki/Length_extension_attack
-- https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html
 
 [↑ Índice](#indice)
 ---
@@ -6491,10 +5718,6 @@
 
 **Remediação:** AEAD (GCM); MAC; não expor estrutura.
 
-**Fontes:**
-- https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html
-- https://owasp.org/www-community/attacks/Manipulator-in-the-middle_attack
-
 [↑ Índice](#indice)
 ---
 
@@ -6518,10 +5741,6 @@
 **Variantes:** Bit-flipping (acima), padding oracle (feito).
 
 **Remediação:** Não usar ECB; AEAD; dados não previsíveis.
-
-**Fontes:**
-- https://cryptopals.com/sets/2/challenges/13
-- https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html
 
 [↑ Índice](#indice)
 ---
@@ -6547,10 +5766,6 @@
 
 **Remediação:** Normalização canônica única; comparar normalizado; verificar posse.
 
-**Fontes:**
-- https://labs.spotify.com/2013/06/18/creative-usernames/
-- https://owasp.org/www-project-web-security-testing-guide/
-
 [↑ Índice](#indice)
 ---
 
@@ -6574,10 +5789,6 @@
 **Variantes:** Unicode normalization (acima), URL parser (feito).
 
 **Remediação:** Normalizar IDN; exibir punycode; allowlist exata.
-
-**Fontes:**
-- https://www.unicode.org/reports/tr36/
-- https://owasp.org/www-project-web-security-testing-guide/
 
 [↑ Índice](#indice)
 ---
@@ -6603,10 +5814,6 @@
 
 **Remediação:** base-uri 'none'/'self'; caminhos absolutos; nonce.
 
-**Fontes:**
-- https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html
-- https://portswigger.net/web-security/cross-site-scripting/content-security-policy
-
 [↑ Índice](#indice)
 ---
 
@@ -6630,10 +5837,6 @@
 **Variantes:** NS takeover (feito), CT/passive DNS (feito).
 
 **Remediação:** Restringir AXFR a secundários; TSIG.
-
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/
-- https://datatracker.ietf.org/doc/html/rfc5936
 
 [↑ Índice](#indice)
 ---
@@ -6659,10 +5862,6 @@
 
 **Remediação:** Limitar resets/streams por conexão; patch do servidor.
 
-**Fontes:**
-- https://nvd.nist.gov/vuln/detail/CVE-2023-44487
-- https://blog.cloudflare.com/technical-breakdown-http2-rapid-reset-ddos-attack/
-
 [↑ Índice](#indice)
 ---
 
@@ -6686,10 +5885,6 @@
 **Variantes:** Fat GET (feito), parameter cloaking (feito), Vary (feito).
 
 **Remediação:** Incluir esses headers na chave ou normalizar; Vary correto.
-
-**Fontes:**
-- https://portswigger.net/web-security/web-cache-poisoning
-- https://portswigger.net/research/web-cache-entanglement
 
 [↑ Índice](#indice)
 ---
@@ -6715,10 +5910,6 @@
 
 **Remediação:** Firewall de origem permitindo só IPs do CDN; autenticar origin-pull.
 
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/
-- https://developers.cloudflare.com/fundamentals/security/protect-your-origin-server/
-
 [↑ Índice](#indice)
 ---
 
@@ -6742,10 +5933,6 @@
 **Variantes:** Routing-based SSRF (feito), Host override (feito).
 
 **Remediação:** Rejeitar URI absoluta não suportada; roteamento consistente.
-
-**Fontes:**
-- https://portswigger.net/web-security/request-smuggling/advanced
-- https://datatracker.ietf.org/doc/html/rfc7230#section-5.3.2
 
 [↑ Índice](#indice)
 ---
@@ -6771,10 +5958,6 @@
 
 **Remediação:** Parsing estrito de chunked; rejeitar extensões.
 
-**Fontes:**
-- https://portswigger.net/web-security/request-smuggling
-- https://datatracker.ietf.org/doc/html/rfc7230#section-4.1
-
 [↑ Índice](#indice)
 ---
 
@@ -6798,10 +5981,6 @@
 **Variantes:** SAS token Azure (abaixo), presigned PUT overwrite.
 
 **Remediação:** Assinar por objeto/método mínimos; validade curta.
-
-**Fontes:**
-- https://docs.aws.amazon.com/AmazonS3/latest/userguide/ShareObjectPreSignedURL.html
-- https://owasp.org/www-project-web-security-testing-guide/
 
 [↑ Índice](#indice)
 ---
@@ -6827,10 +6006,6 @@
 
 **Remediação:** SAS por blob, permissões mínimas, validade curta, stored access policy.
 
-**Fontes:**
-- https://learn.microsoft.com/en-us/azure/storage/common/storage-sas-overview
-- https://owasp.org/www-project-web-security-testing-guide/
-
 [↑ Índice](#indice)
 ---
 
@@ -6854,10 +6029,6 @@
 **Variantes:** Memcached injection, SSRF via gopher a Redis (feito).
 
 **Remediação:** Bibliotecas que parametrizam; sanitizar CRLF; não construir protocolo à mão.
-
-**Fontes:**
-- https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_Cheat_Sheet.html
-- https://redis.io/docs/latest/develop/reference/protocol-spec/
 
 [↑ Índice](#indice)
 ---
@@ -6883,10 +6054,6 @@
 
 **Remediação:** Validação condicional correta; chave inclui validadores.
 
-**Fontes:**
-- https://portswigger.net/web-security/web-cache-poisoning
-- https://datatracker.ietf.org/doc/html/rfc7232
-
 [↑ Índice](#indice)
 ---
 
@@ -6910,10 +6077,6 @@
 **Variantes:** XFF spoof (prior), host header (tips).
 
 **Remediação:** Reescrever/limpar Forwarded na borda; confiar só no proxy.
-
-**Fontes:**
-- https://www.rfc-editor.org/rfc/rfc7239
-- https://cwe.mitre.org/data/definitions/290.html
 
 [↑ Índice](#indice)
 ---
@@ -6939,10 +6102,6 @@
 
 **Remediação:** Não referenciar SVG externo/controlado; sanitizar; CSP.
 
-**Fontes:**
-- https://portswigger.net/web-security/cross-site-scripting
-- https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/use
-
 [↑ Índice](#indice)
 ---
 
@@ -6966,10 +6125,6 @@
 **Variantes:** Markdown link (feito como variante), vbscript legado.
 
 **Remediação:** Allowlist de esquemas (http/https/mailto); sanitizar; CSP.
-
-**Fontes:**
-- https://owasp.org/www-community/attacks/xss/
-- https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html
 
 [↑ Índice](#indice)
 ---
@@ -6995,10 +6150,6 @@
 
 **Remediação:** Nunca combinar allow-scripts+allow-same-origin para conteúdo não confiável.
 
-**Fontes:**
-- https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe#sandbox
-- https://portswigger.net/web-security/cross-site-scripting
-
 [↑ Índice](#indice)
 ---
 
@@ -7022,10 +6173,6 @@
 **Variantes:** CSP allowlist JSONP (feito), RFD (feito).
 
 **Remediação:** Validar callback (alfanumérico); content-type JSON; remover JSONP.
-
-**Fontes:**
-- https://owasp.org/www-community/attacks/xss/
-- https://portswigger.net/web-security/cross-site-scripting
 
 [↑ Índice](#indice)
 ---
@@ -7051,10 +6198,6 @@
 
 **Remediação:** Escapar saída; páginas de erro estáticas.
 
-**Fontes:**
-- https://owasp.org/www-community/attacks/xss/
-- https://portswigger.net/web-security/cross-site-scripting/reflected
-
 [↑ Índice](#indice)
 ---
 
@@ -7078,10 +6221,6 @@
 **Variantes:** EXIF/metadata XSS (feito), SVG (feito).
 
 **Remediação:** Escapar nome; nome aleatório; content-disposition seguro.
-
-**Fontes:**
-- https://portswigger.net/web-security/cross-site-scripting/stored
-- https://owasp.org/www-community/attacks/xss/
 
 [↑ Índice](#indice)
 ---
@@ -7107,10 +6246,6 @@
 
 **Remediação:** CSRF token; anti-clickjacking; escapar saída.
 
-**Fontes:**
-- https://portswigger.net/web-security/csrf
-- https://owasp.org/www-community/attacks/xss/
-
 [↑ Índice](#indice)
 ---
 
@@ -7134,10 +6269,6 @@
 **Variantes:** DOM clobbering gadget (feito), PP gadget (feito).
 
 **Remediação:** Políticas TT estritas; remover gadgets; auditar libs.
-
-**Fontes:**
-- https://web.dev/articles/trusted-types
-- https://portswigger.net/web-security/cross-site-scripting/dom-based
 
 [↑ Índice](#indice)
 ---
@@ -7163,10 +6294,6 @@
 
 **Remediação:** Referrer-Policy: no-referrer; tokens no corpo/POST; não em URL.
 
-**Fontes:**
-- https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Referrer-Policy
-- https://owasp.org/www-project-web-security-testing-guide/
-
 [↑ Índice](#indice)
 ---
 
@@ -7190,10 +6317,6 @@
 **Variantes:** Autocomplete de formulários sensíveis, back-button.
 
 **Remediação:** no-store em respostas sensíveis; tokens via POST; expirar.
-
-**Fontes:**
-- https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
-- https://owasp.org/www-project-web-security-testing-guide/
 
 [↑ Índice](#indice)
 ---
@@ -7219,10 +6342,6 @@
 
 **Remediação:** Reconsentir em mudança de scope; validar scopes por client.
 
-**Fontes:**
-- https://datatracker.ietf.org/doc/html/rfc6749#section-3.3
-- https://portswigger.net/web-security/oauth
-
 [↑ Índice](#indice)
 ---
 
@@ -7246,10 +6365,6 @@
 **Variantes:** Consent phishing, QR phishing.
 
 **Remediação:** Mostrar contexto/escopo na aprovação; binding; expirar rápido.
-
-**Fontes:**
-- https://datatracker.ietf.org/doc/html/rfc8628
-- https://portswigger.net/web-security/oauth
 
 [↑ Índice](#indice)
 ---
@@ -7275,10 +6390,6 @@
 
 **Remediação:** Rotação + detecção de reuso (revogar família); validade curta.
 
-**Fontes:**
-- https://datatracker.ietf.org/doc/html/rfc9700
-- https://portswigger.net/web-security/oauth
-
 [↑ Índice](#indice)
 ---
 
@@ -7302,10 +6413,6 @@
 **Variantes:** jku/x5u (feito), web cache poisoning (feito).
 
 **Remediação:** HTTPS + pinning; validar issuer; cache curto confiável.
-
-**Fontes:**
-- https://openid.net/specs/openid-connect-discovery-1_0.html
-- https://portswigger.net/web-security/jwt
 
 [↑ Índice](#indice)
 ---
@@ -7331,10 +6438,6 @@
 
 **Remediação:** Preferir SP-initiated; validar InResponseTo; RelayState assinado.
 
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/
-- https://portswigger.net/research/saml-roulette-the-hacker-always-wins
-
 [↑ Índice](#indice)
 ---
 
@@ -7358,10 +6461,6 @@
 **Variantes:** Password reset reuse (feito), OTP (feito).
 
 **Remediação:** Uso único, expiração curta, binding à solicitação.
-
-**Fontes:**
-- https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html
-- https://owasp.org/www-project-web-security-testing-guide/
 
 [↑ Índice](#indice)
 ---
@@ -7387,10 +6486,6 @@
 
 **Remediação:** Token aleatório + rotação + binding; selector/validator.
 
-**Fontes:**
-- https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
-- https://owasp.org/www-project-web-security-testing-guide/
-
 [↑ Índice](#indice)
 ---
 
@@ -7414,10 +6509,6 @@
 **Variantes:** Excessive data exposure (feito), BFLA (feito).
 
 **Remediação:** Restringir/auditar; token efêmero no servidor; não expor.
-
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/
-- https://owasp.org/API-Security/editions/2023/en/0xa5-broken-function-level-authorization/
 
 [↑ Índice](#indice)
 ---
@@ -7443,10 +6534,6 @@
 
 **Remediação:** Validar aud por serviço; segredos/chaves separados.
 
-**Fontes:**
-- https://datatracker.ietf.org/doc/html/rfc7519#section-4.1.3
-- https://portswigger.net/web-security/jwt
-
 [↑ Índice](#indice)
 ---
 
@@ -7470,10 +6557,6 @@
 **Variantes:** User enum em login/reset (feito).
 
 **Remediação:** Resposta uniforme; confirmar por e-mail sem revelar.
-
-**Fontes:**
-- https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html
-- https://owasp.org/www-project-web-security-testing-guide/
 
 [↑ Índice](#indice)
 ---
@@ -7499,10 +6582,6 @@
 
 **Remediação:** Allowlist estrita sem fallback; registrar queries.
 
-**Fontes:**
-- https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html
-- https://www.apollographql.com/docs/apollo-server/performance/apq/
-
 [↑ Índice](#indice)
 ---
 
@@ -7526,10 +6605,6 @@
 **Variantes:** BFLA (feito), verbo alternativo (feito).
 
 **Remediação:** Verificar escopo por endpoint; deny by default.
-
-**Fontes:**
-- https://owasp.org/API-Security/editions/2023/en/0xa5-broken-function-level-authorization/
-- https://owasp.org/www-project-web-security-testing-guide/
 
 [↑ Índice](#indice)
 ---
@@ -7555,10 +6630,6 @@
 
 **Remediação:** Authz por objeto independente do identificador usado.
 
-**Fontes:**
-- https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/
-- https://portswigger.net/web-security/access-control/idor
-
 [↑ Índice](#indice)
 ---
 
@@ -7582,10 +6653,6 @@
 **Variantes:** Mass assignment (feito), zip slip (feito).
 
 **Remediação:** Ignorar IDs/owner do import; escopar ao usuário.
-
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/
-- https://owasp.org/API-Security/editions/2023/en/0xa3-broken-object-property-level-authorization/
 
 [↑ Índice](#indice)
 ---
@@ -7611,10 +6678,6 @@
 
 **Remediação:** Validar campos/enums; rejeitar desconhecidos.
 
-**Fontes:**
-- https://protobuf.dev/programming-guides/proto3/
-- https://owasp.org/www-project-web-security-testing-guide/
-
 [↑ Índice](#indice)
 ---
 
@@ -7638,10 +6701,6 @@
 **Variantes:** CSWSH (feito), WS message injection.
 
 **Remediação:** Autorizar cada mensagem; escopar por sessão.
-
-**Fontes:**
-- https://portswigger.net/web-security/websockets
-- https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html
 
 [↑ Índice](#indice)
 ---
@@ -7667,10 +6726,6 @@
 
 **Remediação:** Auth por sessão; escopar stream; não token em URL.
 
-**Fontes:**
-- https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events
-- https://owasp.org/www-project-web-security-testing-guide/
-
 [↑ Índice](#indice)
 ---
 
@@ -7694,10 +6749,6 @@
 **Variantes:** Field authz (feito), WS authz (acima).
 
 **Remediação:** Autorizar subscription por tópico/payload.
-
-**Fontes:**
-- https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html
-- https://portswigger.net/web-security/graphql
 
 [↑ Índice](#indice)
 ---
@@ -7723,10 +6774,6 @@
 
 **Remediação:** Resposta uniforme (404) para não-autorizado e inexistente.
 
-**Fontes:**
-- https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/
-- https://owasp.org/www-project-web-security-testing-guide/
-
 [↑ Índice](#indice)
 ---
 
@@ -7750,10 +6797,6 @@
 **Variantes:** Rate limit bypass (feito), OTP brute (feito).
 
 **Remediação:** Validar/consumir token no servidor; uso único; expirar.
-
-**Fontes:**
-- https://developers.google.com/recaptcha/docs/verify
-- https://owasp.org/www-project-web-security-testing-guide/
 
 [↑ Índice](#indice)
 ---
@@ -7779,10 +6822,6 @@
 
 **Remediação:** Allowlist/deny de internos; resolver e pinar IP.
 
-**Fontes:**
-- https://portswigger.net/web-security/ssrf
-- https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html
-
 [↑ Índice](#indice)
 ---
 
@@ -7806,10 +6845,6 @@
 **Variantes:** DNS rebinding (feito), parser differential (feito).
 
 **Remediação:** Não seguir redirects para privados; revalidar cada hop.
-
-**Fontes:**
-- https://portswigger.net/web-security/ssrf
-- https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html
 
 [↑ Índice](#indice)
 ---
@@ -7835,10 +6870,6 @@
 
 **Remediação:** Allowlist de hosts; validar content-type; bloquear privados.
 
-**Fontes:**
-- https://portswigger.net/web-security/ssrf
-- https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html
-
 [↑ Índice](#indice)
 ---
 
@@ -7862,10 +6893,6 @@
 **Variantes:** XXE em metadata (feito), git URL (feito).
 
 **Remediação:** Allowlist; não buscar URL arbitrária; revisar manualmente.
-
-**Fontes:**
-- https://portswigger.net/web-security/ssrf
-- https://owasp.org/www-project-web-security-testing-guide/
 
 [↑ Índice](#indice)
 ---
@@ -7891,10 +6918,6 @@
 
 **Remediação:** Egress filtering; sem conexões arbitrárias.
 
-**Fontes:**
-- https://portswigger.net/web-security/ssrf/blind
-- https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html
-
 [↑ Índice](#indice)
 ---
 
@@ -7918,9 +6941,6 @@
 **Variantes:** Quadratic blowup, XXE (feito).
 
 **Remediação:** Desabilitar entidades; limites de expansão; parser seguro.
-
-**Fontes:**
-- https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html
 
 [↑ Índice](#indice)
 ---
@@ -7946,10 +6966,6 @@
 
 **Remediação:** Policy.xml restritivo; validar magic bytes; sandbox.
 
-**Fontes:**
-- https://imagetragick.com/
-- https://owasp.org/www-community/vulnerabilities/Unrestricted_File_Upload
-
 [↑ Índice](#indice)
 ---
 
@@ -7973,10 +6989,6 @@
 **Variantes:** HTML-to-PDF SSRF/XSS (feito), fickle PDF (feito).
 
 **Remediação:** Sanitizar/achatar PDF; servir como download; desabilitar JS.
-
-**Fontes:**
-- https://portswigger.net/research/fickle-pdfs-exploiting-browser-rendering-discrepancies
-- https://owasp.org/www-project-web-security-testing-guide/
 
 [↑ Índice](#indice)
 ---
@@ -8002,10 +7014,6 @@
 
 **Remediação:** Não seguir/criar symlinks na extração; confinar destino.
 
-**Fontes:**
-- https://security.snyk.io/research/zip-slip-vulnerability
-- https://owasp.org/www-community/attacks/Path_Traversal
-
 [↑ Índice](#indice)
 ---
 
@@ -8029,10 +7037,6 @@
 **Variantes:** XML expansion (acima), decompression bomb (feito).
 
 **Remediação:** Limites de linhas/colunas/profundidade/tamanho; streaming.
-
-**Fontes:**
-- https://owasp.org/www-community/attacks/Denial_of_Service
-- https://owasp.org/www-project-web-security-testing-guide/
 
 [↑ Índice](#indice)
 ---
@@ -8058,10 +7062,6 @@
 
 **Remediação:** Restringir PassRole por condição/role; least privilege.
 
-**Fontes:**
-- https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html
-- https://cloud.hacktricks.xyz/pentesting-cloud/aws-security
-
 [↑ Índice](#indice)
 ---
 
@@ -8085,10 +7085,6 @@
 **Variantes:** Terraform state (feito), .env (feito), source maps (feito).
 
 **Remediação:** Chaves de curta duração/OIDC; secret scanning; rotação.
-
-**Fontes:**
-- https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html
-- https://cloud.google.com/iam/docs/best-practices-for-managing-service-account-keys
 
 [↑ Índice](#indice)
 ---
@@ -8114,10 +7110,6 @@
 
 **Remediação:** Não montar o socket; usar rootless/sandbox; proxy restrito.
 
-**Fontes:**
-- https://docs.docker.com/engine/security/
-- https://owasp.org/www-project-web-security-testing-guide/
-
 [↑ Índice](#indice)
 ---
 
@@ -8141,10 +7133,6 @@
 **Variantes:** K8s API anon (feito), docker API (feito).
 
 **Remediação:** TLS/auth no etcd; RBAC; firewall; kubelet authz.
-
-**Fontes:**
-- https://kubernetes.io/docs/tasks/administer-cluster/securing-a-cluster/
-- https://owasp.org/www-project-web-security-testing-guide/
 
 [↑ Índice](#indice)
 ---
@@ -8170,10 +7158,6 @@
 
 **Remediação:** Least privilege; fine-grained tokens; rotação; revisão de apps.
 
-**Fontes:**
-- https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens
-- https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html
-
 [↑ Índice](#indice)
 ---
 
@@ -8197,10 +7181,6 @@
 **Variantes:** Firebase rules (feito), actuator (feito).
 
 **Remediação:** Admin secret forte; não expor console; RLS.
-
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/
-- https://hasura.io/docs/latest/deployment/securing-graphql-endpoint/
 
 [↑ Índice](#indice)
 ---
@@ -8226,10 +7206,6 @@
 
 **Remediação:** Auth/TLS; bind interno; firewall.
 
-**Fontes:**
-- https://redis.io/docs/latest/operate/oss_and_stack/management/security/
-- https://owasp.org/www-project-web-security-testing-guide/
-
 [↑ Índice](#indice)
 ---
 
@@ -8253,10 +7229,6 @@
 **Variantes:** Actuator (feito), debug leak (feito).
 
 **Remediação:** Auth; não expor; sanitizar labels.
-
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/
-- https://prometheus.io/docs/operating/security/
 
 [↑ Índice](#indice)
 ---
@@ -8282,10 +7254,6 @@
 
 **Remediação:** Remover delegações órfãs; monitorar NS; CAA.
 
-**Fontes:**
-- https://www.rfc-editor.org/rfc/rfc1912
-- https://github.com/indianajson/can-i-take-over-dns
-
 [↑ Índice](#indice)
 ---
 
@@ -8309,10 +7277,6 @@
 **Variantes:** Web cache deception (feito), Vary (feito).
 
 **Remediação:** Incluir identidade na chave; não cachear autenticado sem escopo.
-
-**Fontes:**
-- https://portswigger.net/web-security/web-cache-deception
-- https://owasp.org/www-project-web-security-testing-guide/
 
 [↑ Índice](#indice)
 ---
@@ -8338,10 +7302,6 @@
 
 **Remediação:** taskAffinity vazio; FLAG_ACTIVITY_NEW_TASK; singleInstance.
 
-**Fontes:**
-- https://owasp.org/www-project-mobile-top-10/
-- https://developer.android.com/guide/components/activities/tasks-and-back-stack
-
 [↑ Índice](#indice)
 ---
 
@@ -8365,10 +7325,6 @@
 **Variantes:** Intent redirection (feito), implicit intent.
 
 **Remediação:** FLAG_IMMUTABLE; componentes explícitos; validar.
-
-**Fontes:**
-- https://developer.android.com/privacy-and-security/risks/pending-intent
-- https://owasp.org/www-project-mobile-top-10/
 
 [↑ Índice](#indice)
 ---
@@ -8394,10 +7350,6 @@
 
 **Remediação:** Não exportar; permissões; validar remetente.
 
-**Fontes:**
-- https://developer.android.com/privacy-and-security/security-tips
-- https://owasp.org/www-project-mobile-top-10/
-
 [↑ Índice](#indice)
 ---
 
@@ -8421,10 +7373,6 @@
 **Variantes:** PendingIntent mutável, deep link hijack.
 
 **Remediação:** Validar destino/flags; não repassar Intents externos; exported=false.
-
-**Fontes:**
-- https://developer.android.com/privacy-and-security/risks/intent-redirection
-- https://mas.owasp.org/MASVS/
 
 [↑ Índice](#indice)
 ---
@@ -8450,10 +7398,6 @@
 
 **Remediação:** Validar is_signer/owner/discriminador; usar constraints do Anchor.
 
-**Fontes:**
-- https://github.com/coral-xyz/sealevel-attacks
-- https://neodyme.io/en/blog/solana_common_pitfalls/
-
 [↑ Índice](#indice)
 ---
 
@@ -8477,10 +7421,6 @@
 **Variantes:** Indirect prompt injection (feito), RAG poisoning (feito).
 
 **Remediação:** Isolar dado de instrução; moderar conteúdo extraído.
-
-**Fontes:**
-- https://owasp.org/www-project-top-10-for-large-language-model-applications/
-- https://portswigger.net/web-security/llm-attacks
 
 [↑ Índice](#indice)
 ---
@@ -8506,10 +7446,6 @@
 
 **Remediação:** Curar/isolar descrições; allowlist; confirmação.
 
-**Fontes:**
-- https://owasp.org/www-project-top-10-for-large-language-model-applications/
-- https://modelcontextprotocol.io/docs/concepts/architecture
-
 [↑ Índice](#indice)
 ---
 
@@ -8533,10 +7469,6 @@
 **Variantes:** SSRF (feito), excessive agency (feito).
 
 **Remediação:** Menor privilégio por ferramenta; validar destinos; isolar.
-
-**Fontes:**
-- https://owasp.org/www-project-top-10-for-large-language-model-applications/
-- https://portswigger.net/web-security/llm-attacks
 
 [↑ Índice](#indice)
 ---
@@ -8562,10 +7494,6 @@
 
 **Remediação:** Erros genéricos; não colocar segredo no contexto; filtrar saída.
 
-**Fontes:**
-- https://owasp.org/www-project-top-10-for-large-language-model-applications/
-- https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html
-
 [↑ Índice](#indice)
 ---
 
@@ -8589,10 +7517,6 @@
 **Variantes:** RAG poisoning (feito), indirect injection (feito).
 
 **Remediação:** Curar/isolar memória; separar dado de instrução.
-
-**Fontes:**
-- https://owasp.org/www-project-top-10-for-large-language-model-applications/
-- https://portswigger.net/web-security/llm-attacks
 
 [↑ Índice](#indice)
 ---
@@ -8618,10 +7542,6 @@
 
 **Remediação:** CSPRNG (crypto.randomBytes/secrets); entropia suficiente.
 
-**Fontes:**
-- https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html
-- https://owasp.org/www-community/vulnerabilities/Insecure_Randomness
-
 [↑ Índice](#indice)
 ---
 
@@ -8645,10 +7565,6 @@
 **Variantes:** Web timing (feito), length extension (feito).
 
 **Remediação:** Comparação de tempo constante (hmac.compare_digest).
-
-**Fontes:**
-- https://owasp.org/www-community/vulnerabilities/Insecure_Randomness
-- https://portswigger.net/research/listen-to-the-whispers-web-timing-attacks-that-actually-work
 
 [↑ Índice](#indice)
 ---
@@ -8674,10 +7590,6 @@
 
 **Remediação:** Validar exp/nbf/iat; clock skew mínimo.
 
-**Fontes:**
-- https://datatracker.ietf.org/doc/html/rfc7519#section-4.1.4
-- https://portswigger.net/web-security/jwt
-
 [↑ Índice](#indice)
 ---
 
@@ -8701,10 +7613,6 @@
 **Variantes:** Bit-flipping (feito), padding oracle (feito).
 
 **Remediação:** Nonce único (aleatório/contador sem reinício); AEAD correto.
-
-**Fontes:**
-- https://en.wikipedia.org/wiki/Galois/Counter_Mode
-- https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html
 
 [↑ Índice](#indice)
 ---
@@ -8730,10 +7638,6 @@
 
 **Remediação:** Verificação RSA rigorosa (bibliotecas testadas); e=65537.
 
-**Fontes:**
-- https://www.imperialviolet.org/2014/09/26/pkcs1.html
-- https://portswigger.net/web-security/jwt
-
 [↑ Índice](#indice)
 ---
 
@@ -8757,10 +7661,6 @@
 **Variantes:** Length extension (feito), timing compare (feito).
 
 **Remediação:** Comparar assinatura completa, tempo constante.
-
-**Fontes:**
-- https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html
-- https://owasp.org/www-project-web-security-testing-guide/
 
 [↑ Índice](#indice)
 ---
@@ -8786,10 +7686,6 @@
 
 **Remediação:** Segredos distintos por ambiente; gerenciados; rotação.
 
-**Fontes:**
-- https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html
-- https://owasp.org/www-project-web-security-testing-guide/
-
 [↑ Índice](#indice)
 ---
 
@@ -8813,10 +7709,6 @@
 **Variantes:** ECB cut-and-paste (feito), GCM reuse (acima).
 
 **Remediação:** Nonce/IV único; AEAD; não usar ECB.
-
-**Fontes:**
-- https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html
-- https://cryptopals.com/sets/1
 
 [↑ Índice](#indice)
 ---
@@ -8842,10 +7734,6 @@
 
 **Remediação:** Token por sessão, aleatório, verificado; SameSite.
 
-**Fontes:**
-- https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html
-- https://portswigger.net/web-security/csrf
-
 [↑ Índice](#indice)
 ---
 
@@ -8869,10 +7757,6 @@
 **Variantes:** Mixed content, cookie sem Secure.
 
 **Remediação:** HSTS + preload; Secure cookies; redirecionar cedo.
-
-**Fontes:**
-- https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Strict_Transport_Security_Cheat_Sheet.html
-- https://owasp.org/www-project-web-security-testing-guide/
 
 [↑ Índice](#indice)
 ---
@@ -8898,10 +7782,6 @@
 
 **Remediação:** Moeda/preço autoritativos no servidor; validar amount.
 
-**Fontes:**
-- https://portswigger.net/web-security/logic-flaws/examples
-- https://owasp.org/www-project-web-security-testing-guide/
-
 [↑ Índice](#indice)
 ---
 
@@ -8925,10 +7805,6 @@
 **Variantes:** Currency confusion (acima), coupon stacking (feito).
 
 **Remediação:** Arredondar no total; usar inteiros (centavos); validar.
-
-**Fontes:**
-- https://portswigger.net/web-security/logic-flaws
-- https://owasp.org/www-project-web-security-testing-guide/
 
 [↑ Índice](#indice)
 ---
@@ -8954,10 +7830,6 @@
 
 **Remediação:** Códigos fortes + rate limit; resgate atômico/uso único.
 
-**Fontes:**
-- https://portswigger.net/web-security/race-conditions
-- https://owasp.org/www-project-web-security-testing-guide/
-
 [↑ Índice](#indice)
 ---
 
@@ -8981,10 +7853,6 @@
 **Variantes:** Webhook spoof (feito), replay (feito).
 
 **Remediação:** Reembolsar à origem; verificar propriedade do destino.
-
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/
-- https://portswigger.net/web-security/logic-flaws/examples
 
 [↑ Índice](#indice)
 ---
@@ -9010,10 +7878,6 @@
 
 **Remediação:** Calcular frete/imposto no servidor; validar.
 
-**Fontes:**
-- https://portswigger.net/web-security/logic-flaws/examples
-- https://owasp.org/www-project-web-security-testing-guide/
-
 [↑ Índice](#indice)
 ---
 
@@ -9037,10 +7901,6 @@
 **Variantes:** Client-side gating (feito), step bypass (feito).
 
 **Remediação:** Revogar entitlement no servidor; checar por requisição.
-
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/
-- https://portswigger.net/web-security/logic-flaws
 
 [↑ Índice](#indice)
 ---
@@ -9066,10 +7926,6 @@
 
 **Remediação:** Fingerprint/servidor autoritativo; limites; verificação.
 
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/
-- https://portswigger.net/web-security/logic-flaws/examples
-
 [↑ Índice](#indice)
 ---
 
@@ -9093,10 +7949,6 @@
 **Variantes:** Rate limit bypass (feito), referral (feito).
 
 **Remediação:** Limite por identidade no servidor; idempotência.
-
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/
-- https://portswigger.net/web-security/logic-flaws
 
 [↑ Índice](#indice)
 ---
@@ -9122,10 +7974,6 @@
 
 **Remediação:** Derivar estado de eventos autoritativos (pagamento/KYC) no servidor.
 
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/
-- https://portswigger.net/web-security/logic-flaws/examples
-
 [↑ Índice](#indice)
 ---
 
@@ -9149,10 +7997,6 @@
 **Variantes:** Cookie bomb (feito), CPDoS (feito).
 
 **Remediação:** Validar/escapar; isolar; limites de tamanho.
-
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/
-- https://owasp.org/www-community/attacks/Denial_of_Service
 
 [↑ Índice](#indice)
 ---
@@ -9178,10 +8022,6 @@
 
 **Remediação:** Allowlist exata; regex ancorada; não refletir cegamente.
 
-**Fontes:**
-- https://portswigger.net/web-security/cors
-- https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html
-
 [↑ Índice](#indice)
 ---
 
@@ -9205,10 +8045,6 @@
 **Variantes:** strict-dynamic gadget (feito), base-uri (feito).
 
 **Remediação:** Nonce aleatório por resposta; não cachear nonce.
-
-**Fontes:**
-- https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html
-- https://content-security-policy.com/nonce/
 
 [↑ Índice](#indice)
 ---
@@ -9234,10 +8070,6 @@
 
 **Remediação:** Definir o conjunto de headers de segurança por padrão.
 
-**Fontes:**
-- https://owasp.org/www-project-secure-headers/
-- https://owasp.org/www-project-web-security-testing-guide/
-
 [↑ Índice](#indice)
 ---
 
@@ -9261,10 +8093,6 @@
 **Variantes:** OAuth redirect bypass (feito), chaining (feito).
 
 **Remediação:** Allowlist exata; comparar host resolvido; caminhos relativos.
-
-**Fontes:**
-- https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html
-- https://owasp.org/www-project-web-security-testing-guide/
 
 [↑ Índice](#indice)
 ---
@@ -9290,10 +8118,6 @@
 
 **Remediação:** autocomplete=off; no-store; limpar.
 
-**Fontes:**
-- https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
-- https://owasp.org/www-project-web-security-testing-guide/
-
 [↑ Índice](#indice)
 ---
 
@@ -9317,10 +8141,6 @@
 **Variantes:** Intent redirection (feito), URL scheme hijack (feito).
 
 **Remediação:** Validar/escapar deep links; confirmar no app.
-
-**Fontes:**
-- https://developer.chrome.com/docs/android/intents
-- https://owasp.org/www-project-mobile-top-10/
 
 [↑ Índice](#indice)
 ---
@@ -9346,10 +8166,6 @@
 
 **Remediação:** Authz por endpoint; não confiar na ocultação da UI.
 
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/
-- https://github.com/GerbenJavado/LinkFinder
-
 [↑ Índice](#indice)
 ---
 
@@ -9373,10 +8189,6 @@
 **Variantes:** Nullifier reuse, proof malleability.
 
 **Remediação:** Amarrar todos os public inputs; auditar circuito/verificador.
-
-**Fontes:**
-- https://zokrates.github.io/
-- https://github.com/0xPARC/zk-bug-tracker
 
 [↑ Índice](#indice)
 ---
@@ -9402,10 +8214,6 @@
 
 **Remediação:** Tudo HTTPS; CSP block-all-mixed-content; HSTS.
 
-**Fontes:**
-- https://developer.mozilla.org/en-US/docs/Web/Security/Mixed_content
-- https://owasp.org/www-project-web-security-testing-guide/
-
 [↑ Índice](#indice)
 ---
 
@@ -9429,10 +8237,6 @@
 **Variantes:** Session not invalidated (feito), CSRF (feito).
 
 **Remediação:** Reautenticação/MFA para ações sensíveis.
-
-**Fontes:**
-- https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html
-- https://owasp.org/www-project-web-security-testing-guide/
 
 [↑ Índice](#indice)
 ---
@@ -9458,10 +8262,6 @@
 
 **Remediação:** Chave forte/secreta; MAC habilitado; .NET atualizado.
 
-**Fontes:**
-- https://github.com/pwntester/ysoserial.net
-- https://portswigger.net/web-security/deserialization
-
 [↑ Índice](#indice)
 ---
 
@@ -9485,10 +8285,6 @@
 **Variantes:** Padding oracle genérico (feito), ViewState RCE (acima).
 
 **Remediação:** Patch; erros uniformes; AEAD.
-
-**Fontes:**
-- https://learn.microsoft.com/en-us/security-updates/securitybulletins/2010/ms10-070
-- https://owasp.org/www-community/attacks/Manipulator-in-the-middle_attack
 
 [↑ Índice](#indice)
 ---
@@ -9514,10 +8310,6 @@
 
 **Remediação:** TypeNameHandling.None; SerializationBinder allowlist.
 
-**Fontes:**
-- https://www.newtonsoft.com/json/help/html/SerializeTypeNameHandling.htm
-- https://github.com/pwntester/ysoserial.net
-
 [↑ Índice](#indice)
 ---
 
@@ -9541,10 +8333,6 @@
 **Variantes:** Expression injection (feito), binding mass assignment (feito).
 
 **Remediação:** Atualizar Spring; allowlist de campos bindáveis.
-
-**Fontes:**
-- https://nvd.nist.gov/vuln/detail/CVE-2022-22965
-- https://spring.io/security/cve-2022-22965
 
 [↑ Índice](#indice)
 ---
@@ -9570,10 +8358,6 @@
 
 **Remediação:** Desabilitar/proteger; não expor management.
 
-**Fontes:**
-- https://docs.spring.io/spring-boot/reference/actuator/endpoints.html
-- https://owasp.org/www-project-web-security-testing-guide/
-
 [↑ Índice](#indice)
 ---
 
@@ -9597,10 +8381,6 @@
 **Variantes:** Django SECRET_KEY (abaixo), Flask secret.
 
 **Remediação:** Proteger secret_key_base; serializer JSON; rotação.
-
-**Fontes:**
-- https://guides.rubyonrails.org/security.html
-- https://portswigger.net/web-security/deserialization
 
 [↑ Índice](#indice)
 ---
@@ -9626,10 +8406,6 @@
 
 **Remediação:** Proteger/rotacionar SECRET_KEY; não expor em debug.
 
-**Fontes:**
-- https://docs.djangoproject.com/en/stable/topics/signing/
-- https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html
-
 [↑ Índice](#indice)
 ---
 
@@ -9653,10 +8429,6 @@
 **Variantes:** phar:// (abaixo), type juggling (feito).
 
 **Remediação:** Não unserialize de input; JSON; allowlist.
-
-**Fontes:**
-- https://www.php.net/manual/en/function.unserialize.php
-- https://github.com/ambionics/phpggc
 
 [↑ Índice](#indice)
 ---
@@ -9682,10 +8454,6 @@
 
 **Remediação:** Validar esquema/caminho; desabilitar phar; allowlist.
 
-**Fontes:**
-- https://owasp.org/www-community/vulnerabilities/PHP_Object_Injection
-- https://www.php.net/manual/en/phar.fileformat.php
-
 [↑ Índice](#indice)
 ---
 
@@ -9709,10 +8477,6 @@
 **Variantes:** Prototype pollution gadget (feito), eval injection.
 
 **Remediação:** Não executar código do usuário; isolamento real (processo/worker).
-
-**Fontes:**
-- https://github.com/patriksimek/vm2/security
-- https://owasp.org/www-community/attacks/Code_Injection
 
 [↑ Índice](#indice)
 ---
@@ -9738,10 +8502,6 @@
 
 **Remediação:** Allowlist de includes; desabilitar wrappers; não incluir input.
 
-**Fontes:**
-- https://owasp.org/www-community/attacks/Path_Traversal
-- https://book.hacktricks.xyz/pentesting-web/file-inclusion
-
 [↑ Índice](#indice)
 ---
 
@@ -9765,10 +8525,6 @@
 **Variantes:** LFI (acima), data:// wrapper.
 
 **Remediação:** Desabilitar allow_url_include; allowlist; não incluir URL.
-
-**Fontes:**
-- https://www.php.net/manual/en/filesystem.configuration.php
-- https://owasp.org/www-community/attacks/Code_Injection
 
 [↑ Índice](#indice)
 ---
@@ -9794,10 +8550,6 @@
 
 **Remediação:** Trailing slash coerente; root em vez de alias; normalizar.
 
-**Fontes:**
-- https://book.hacktricks.xyz/network-services-pentesting/pentesting-web/nginx
-- https://owasp.org/www-community/attacks/Path_Traversal
-
 [↑ Índice](#indice)
 ---
 
@@ -9821,10 +8573,6 @@
 **Variantes:** Routing-based SSRF (feito), absolute-URI (feito).
 
 **Remediação:** Destino fixo; validar; desabilitar proxy dinâmico.
-
-**Fontes:**
-- https://httpd.apache.org/docs/2.4/mod/mod_proxy.html
-- https://portswigger.net/web-security/ssrf
 
 [↑ Índice](#indice)
 ---
@@ -9850,10 +8598,6 @@
 
 **Remediação:** Desabilitar PUT; creds fortes; remover manager.
 
-**Fontes:**
-- https://tomcat.apache.org/tomcat-9.0-doc/security-howto.html
-- https://owasp.org/www-project-web-security-testing-guide/
-
 [↑ Índice](#indice)
 ---
 
@@ -9877,10 +8621,6 @@
 **Variantes:** Ghostcat RCE via upload, file read.
 
 **Remediação:** Desabilitar/segurar AJP; secret; firewall; patch.
-
-**Fontes:**
-- https://nvd.nist.gov/vuln/detail/CVE-2020-1938
-- https://tomcat.apache.org/tomcat-9.0-doc/config/ajp.html
 
 [↑ Índice](#indice)
 ---
@@ -9906,10 +8646,6 @@
 
 **Remediação:** Desabilitar 8.3; request filtering.
 
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/
-- https://book.hacktricks.xyz/network-services-pentesting/pentesting-web/iis-internet-information-services
-
 [↑ Índice](#indice)
 ---
 
@@ -9933,10 +8669,6 @@
 **Variantes:** Gopher SSRF (feito), Redis SSRF (feito).
 
 **Remediação:** Socket interno; não expor FPM; validar.
-
-**Fontes:**
-- https://book.hacktricks.xyz/network-services-pentesting/9000-pentesting-fastcgi
-- https://portswigger.net/web-security/ssrf
 
 [↑ Índice](#indice)
 ---
@@ -9962,9 +8694,6 @@
 
 **Remediação:** Desabilitar WebDAV; restringir métodos; dir sem execução.
 
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/
-
 [↑ Índice](#indice)
 ---
 
@@ -9988,10 +8717,6 @@
 **Variantes:** Self-hosted runner (feito), actuator (feito).
 
 **Remediação:** Auth/RBAC; desabilitar anonymous; isolar.
-
-**Fontes:**
-- https://www.jenkins.io/doc/book/security/
-- https://owasp.org/www-project-web-security-testing-guide/
 
 [↑ Índice](#indice)
 ---
@@ -10017,10 +8742,6 @@
 
 **Remediação:** Desabilitar xmlrpc; limitar; 2FA.
 
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/
-- https://developer.wordpress.org/apis/xml-rpc/
-
 [↑ Índice](#indice)
 ---
 
@@ -10044,10 +8765,6 @@
 **Variantes:** Bridge message replay (prior), nonce.
 
 **Remediação:** Verificar sequência/commitment; idempotência; auditoria.
-
-**Fontes:**
-- https://ibc.cosmos.network/main/ibc/overview.html
-- https://tutorials.cosmos.network/academy/3-ibc/
 
 [↑ Índice](#indice)
 ---
@@ -10073,10 +8790,6 @@
 
 **Remediação:** Atualizar/remover plugins; authz; validar upload.
 
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/
-- https://wpscan.com/
-
 [↑ Índice](#indice)
 ---
 
@@ -10100,10 +8813,6 @@
 **Variantes:** SPF spoof, SMTP smuggling (M0325).
 
 **Remediação:** Não usar l=; DMARC alinhado; limites anti-replay; ARC.
-
-**Fontes:**
-- https://www.rfc-editor.org/rfc/rfc6376
-- https://datatracker.ietf.org/doc/draft-chuang-dkim-replay-problem/
 
 [↑ Índice](#indice)
 ---
@@ -10129,10 +8838,6 @@
 
 **Remediação:** Normalizar terminadores; conformidade estrita.
 
-**Fontes:**
-- https://sec-consult.com/blog/detail/smtp-smuggling-spoofing-e-mails-worldwide/
-- https://owasp.org/www-project-web-security-testing-guide/
-
 [↑ Índice](#indice)
 ---
 
@@ -10156,10 +8861,6 @@
 **Variantes:** Mass assignment (feito), expression injection (feito).
 
 **Remediação:** Atualizar; validar estrutura; sanitizar arrays.
-
-**Fontes:**
-- https://www.drupal.org/sa-core-2018-002
-- https://owasp.org/www-project-web-security-testing-guide/
 
 [↑ Índice](#indice)
 ---
@@ -10185,9 +8886,6 @@
 
 **Remediação:** Remover/proteger scripts de setup; checar instalação.
 
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/
-
 [↑ Índice](#indice)
 ---
 
@@ -10211,10 +8909,6 @@
 **Variantes:** Jenkins/console (feito), exposed admin (feito).
 
 **Remediação:** Forçar troca; credenciais fortes; bloquear default.
-
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/
-- https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html
 
 [↑ Índice](#indice)
 ---
@@ -10240,10 +8934,6 @@
 
 **Remediação:** Fixar siteurl; validar Host; URL canônica.
 
-**Fontes:**
-- https://portswigger.net/web-security/host-header
-- https://owasp.org/www-project-web-security-testing-guide/
-
 [↑ Índice](#indice)
 ---
 
@@ -10267,10 +8957,6 @@
 **Variantes:** .git exposure (feito), source maps (feito), key exposure (feito).
 
 **Remediação:** Rotacionar; purgar histórico; secret scanning em CI.
-
-**Fontes:**
-- https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html
-- https://github.com/gitleaks/gitleaks
 
 [↑ Índice](#indice)
 ---
@@ -10296,10 +8982,6 @@
 
 **Remediação:** Desabilitar entidades no parser de OOXML.
 
-**Fontes:**
-- https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html
-- https://portswigger.net/web-security/xxe
-
 [↑ Índice](#indice)
 ---
 
@@ -10323,10 +9005,6 @@
 **Variantes:** SVG stored XSS (feito), OOXML XXE (acima).
 
 **Remediação:** Sanitizar SVG; desabilitar entidades/recursos externos.
-
-**Fontes:**
-- https://portswigger.net/web-security/xxe
-- https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html
 
 [↑ Índice](#indice)
 ---
@@ -10352,9 +9030,6 @@
 
 **Remediação:** Desabilitar shell-escape; sandbox; restringir comandos.
 
-**Fontes:**
-- https://owasp.org/www-community/attacks/Code_Injection
-
 [↑ Índice](#indice)
 ---
 
@@ -10378,10 +9053,6 @@
 **Variantes:** ImageTragick (feito), argument injection (feito).
 
 **Remediação:** Atualizar Ghostscript; policy restritiva; não processar PS.
-
-**Fontes:**
-- https://www.kb.cert.org/vuls/id/332928
-- https://owasp.org/www-community/vulnerabilities/Unrestricted_File_Upload
 
 [↑ Índice](#indice)
 ---
@@ -10407,10 +9078,6 @@
 
 **Remediação:** Allowlist de expressões; parametrizar; validar.
 
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/
-- https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_Cheat_Sheet.html
-
 [↑ Índice](#indice)
 ---
 
@@ -10434,10 +9101,6 @@
 **Variantes:** NoSQL operators (feito), $regex (feito).
 
 **Remediação:** Desabilitar $where/JS; parametrizar; validar.
-
-**Fontes:**
-- https://www.mongodb.com/docs/manual/reference/operator/query/where/
-- https://owasp.org/www-project-web-security-testing-guide/
 
 [↑ Índice](#indice)
 ---
@@ -10463,10 +9126,6 @@
 
 **Remediação:** Parâmetros nomeados; Criteria API; validar.
 
-**Fontes:**
-- https://owasp.org/www-community/attacks/SQL_Injection
-- https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_Cheat_Sheet.html
-
 [↑ Índice](#indice)
 ---
 
@@ -10490,10 +9149,6 @@
 **Variantes:** SVG XXE, EPS via Ghostscript, PDF delegates.
 
 **Remediação:** policy.xml restritivo; atualizar; sandbox; validar tipo real.
-
-**Fontes:**
-- https://imagetragick.com/
-- https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/10-Business_Logic_Testing/09-Test_Upload_of_Malicious_Files
 
 [↑ Índice](#indice)
 ---
@@ -10519,10 +9174,6 @@
 
 **Remediação:** Object.create(null); bloquear __proto__; libs atualizadas.
 
-**Fontes:**
-- https://portswigger.net/research/widespread-prototype-pollution-gadgets
-- https://portswigger.net/web-security/prototype-pollution/server-side
-
 [↑ Índice](#indice)
 ---
 
@@ -10546,10 +9197,6 @@
 **Variantes:** ReDoS (feito), wildcard ACL (feito).
 
 **Remediação:** Não aceitar padrão do usuário; escapar; RE2.
-
-**Fontes:**
-- https://owasp.org/www-community/attacks/Regular_expression_Denial_of_Service_-_ReDoS
-- https://owasp.org/www-project-web-security-testing-guide/
 
 [↑ Índice](#indice)
 ---
@@ -10575,10 +9222,6 @@
 
 **Remediação:** Rejeitar CL duplicado/ambíguo; parsing estrito.
 
-**Fontes:**
-- https://portswigger.net/web-security/request-smuggling
-- https://datatracker.ietf.org/doc/html/rfc7230#section-3.3.3
-
 [↑ Índice](#indice)
 ---
 
@@ -10602,10 +9245,6 @@
 **Variantes:** TE.CL, chunk extensions (M0205).
 
 **Remediação:** Aceitar apenas TE: chunked válido; rejeitar o resto; normalizar.
-
-**Fontes:**
-- https://www.rfc-editor.org/rfc/rfc9112
-- https://portswigger.net/web-security/request-smuggling
 
 [↑ Índice](#indice)
 ---
@@ -10631,10 +9270,6 @@
 
 **Remediação:** Desabilitar HTTP/0.9; exigir versão.
 
-**Fontes:**
-- https://portswigger.net/web-security/request-smuggling/advanced
-- https://datatracker.ietf.org/doc/html/rfc1945
-
 [↑ Índice](#indice)
 ---
 
@@ -10658,10 +9293,6 @@
 **Variantes:** HttpOnly bypass (feito), method override (feito).
 
 **Remediação:** Desabilitar TRACE; restringir métodos.
-
-**Fontes:**
-- https://owasp.org/www-community/attacks/Cross_Site_Tracing
-- https://owasp.org/www-project-web-security-testing-guide/
 
 [↑ Índice](#indice)
 ---
@@ -10687,10 +9318,6 @@
 
 **Remediação:** Restringir métodos; autorizar por verbo.
 
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/
-- https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods/OPTIONS
-
 [↑ Índice](#indice)
 ---
 
@@ -10714,10 +9341,6 @@
 **Variantes:** Pause-based (feito), CL.TE (feito).
 
 **Remediação:** Tratamento conforme de 100-continue; parsing estrito.
-
-**Fontes:**
-- https://portswigger.net/web-security/request-smuggling/advanced
-- https://datatracker.ietf.org/doc/html/rfc7231#section-5.1.1
 
 [↑ Índice](#indice)
 ---
@@ -10743,10 +9366,6 @@
 
 **Remediação:** Parsing estrito de whitespace; rejeitar anômalo.
 
-**Fontes:**
-- https://portswigger.net/web-security/request-smuggling/advanced
-- https://datatracker.ietf.org/doc/html/rfc7230#section-3
-
 [↑ Índice](#indice)
 ---
 
@@ -10770,10 +9389,6 @@
 **Variantes:** Chunk ext (feito), CRLF H2 (feito).
 
 **Remediação:** Ignorar/validar trailers; parsing estrito.
-
-**Fontes:**
-- https://portswigger.net/web-security/request-smuggling/advanced
-- https://datatracker.ietf.org/doc/html/rfc7230#section-4.1.2
 
 [↑ Índice](#indice)
 ---
@@ -10799,10 +9414,6 @@
 
 **Remediação:** Semântica de conexão consistente; fechar quando ambíguo.
 
-**Fontes:**
-- https://portswigger.net/web-security/request-smuggling/advanced
-- https://datatracker.ietf.org/doc/html/rfc7230#section-6
-
 [↑ Índice](#indice)
 ---
 
@@ -10826,10 +9437,6 @@
 **Variantes:** IBC timeout (feito), double-spend.
 
 **Remediação:** Exigir finalidade/confirmações por cadeia; monitorar reorgs.
-
-**Fontes:**
-- https://ethereum.org/en/developers/docs/consensus-mechanisms/pos/
-- https://ethereum.org/en/developers/docs/consensus-mechanisms/pos/#finality
 
 [↑ Índice](#indice)
 ---
@@ -10855,10 +9462,6 @@
 
 **Remediação:** Block Public Access; least privilege; separar assets.
 
-**Fontes:**
-- https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html
-- https://owasp.org/www-project-web-security-testing-guide/
-
 [↑ Índice](#indice)
 ---
 
@@ -10882,10 +9485,6 @@
 **Variantes:** IAM PassRole (feito), SAS/presigned (feito).
 
 **Remediação:** Principal restrito; condições; least privilege.
-
-**Fontes:**
-- https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies.html
-- https://cloud.hacktricks.xyz/pentesting-cloud/aws-security
 
 [↑ Índice](#indice)
 ---
@@ -10911,10 +9510,6 @@
 
 **Remediação:** Auth no endpoint; least privilege; validar entrada.
 
-**Fontes:**
-- https://docs.aws.amazon.com/lambda/latest/dg/urls-auth.html
-- https://owasp.org/www-project-web-security-testing-guide/
-
 [↑ Índice](#indice)
 ---
 
@@ -10938,10 +9533,6 @@
 **Variantes:** Terraform state (feito), key exposure (feito).
 
 **Remediação:** Multi-stage build; secret mounts; scanning; registries privados.
-
-**Fontes:**
-- https://docs.docker.com/build/building/secrets/
-- https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html
 
 [↑ Índice](#indice)
 ---
@@ -10967,10 +9558,6 @@
 
 **Remediação:** Condições estritas (repo/branch); least privilege.
 
-**Fontes:**
-- https://docs.github.com/en/actions/deployment/security-hardening-your-deployments/configuring-openid-connect-in-amazon-web-services
-- https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html
-
 [↑ Índice](#indice)
 ---
 
@@ -10994,10 +9581,6 @@
 **Variantes:** Shadow API (feito), gateway authz lacuna.
 
 **Remediação:** Authorizer por padrão; revisar rotas; deny default.
-
-**Fontes:**
-- https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-control-access-to-api.html
-- https://owasp.org/API-Security/editions/2023/en/0xa9-improper-inventory-management/
 
 [↑ Índice](#indice)
 ---
@@ -11023,10 +9606,6 @@
 
 **Remediação:** Habilitar RLS; políticas por usuário; least privilege.
 
-**Fontes:**
-- https://supabase.com/docs/guides/database/postgres/row-level-security
-- https://owasp.org/www-project-web-security-testing-guide/
-
 [↑ Índice](#indice)
 ---
 
@@ -11050,10 +9629,6 @@
 **Variantes:** Actuator env (feito), stack trace (feito).
 
 **Remediação:** Não expor env; erros genéricos; segredos gerenciados.
-
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/
-- https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html
 
 [↑ Índice](#indice)
 ---
@@ -11079,10 +9654,6 @@
 
 **Remediação:** CAA, DNSSEC, lock de registro, 2FA no registrador.
 
-**Fontes:**
-- https://datatracker.ietf.org/doc/html/rfc8659
-- https://owasp.org/www-project-web-security-testing-guide/
-
 [↑ Índice](#indice)
 ---
 
@@ -11106,10 +9677,6 @@
 **Variantes:** Webhook spoof (feito), path traversal (feito).
 
 **Remediação:** Validar dados do evento; least privilege; sanitizar.
-
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/
-- https://docs.aws.amazon.com/lambda/latest/dg/security-overview.html
 
 [↑ Índice](#indice)
 ---
@@ -11135,10 +9702,6 @@
 
 **Remediação:** noopener; validar origin/estado; isolar popups.
 
-**Fontes:**
-- https://developer.mozilla.org/en-US/docs/Web/API/Window/opener
-- https://owasp.org/www-community/attacks/Reverse_Tabnabbing
-
 [↑ Índice](#indice)
 ---
 
@@ -11162,10 +9725,6 @@
 **Variantes:** XS-Leaks (feito), CSS exfil (feito).
 
 **Remediação:** Mitigações do navegador; não expor render; CSP.
-
-**Fontes:**
-- https://xsleaks.dev/
-- https://developer.mozilla.org/en-US/docs/Web/CSS/:visited
 
 [↑ Índice](#indice)
 ---
@@ -11191,10 +9750,6 @@
 
 **Remediação:** Resource Isolation Policy com Sec-Fetch; CSRF token.
 
-**Fontes:**
-- https://web.dev/articles/fetch-metadata
-- https://owasp.org/www-project-web-security-testing-guide/
-
 [↑ Índice](#indice)
 ---
 
@@ -11218,10 +9773,6 @@
 **Variantes:** CORS (feito), JSONP (feito).
 
 **Remediação:** Prefixo )]}',; content-type correto; CORB; não servir JSON como JS.
-
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/
-- https://web.dev/articles/fetch-metadata
 
 [↑ Índice](#indice)
 ---
@@ -11247,10 +9798,6 @@
 
 **Remediação:** frame-ancestors; anti-clickjacking; não exibir segredo arrastável.
 
-**Fontes:**
-- https://owasp.org/www-community/attacks/Clickjacking
-- https://cheatsheetseries.owasp.org/cheatsheets/Clickjacking_Defense_Cheat_Sheet.html
-
 [↑ Índice](#indice)
 ---
 
@@ -11274,10 +9821,6 @@
 **Variantes:** Pinning bypass (feito), insecure storage (feito).
 
 **Remediação:** Defesa em profundidade; attestation; detecção robusta.
-
-**Fontes:**
-- https://owasp.org/www-project-mobile-top-10/
-- https://github.com/sensepost/objection
 
 [↑ Índice](#indice)
 ---
@@ -11303,10 +9846,6 @@
 
 **Remediação:** filterTouchesWhenObscured; FLAG_SECURE; detectar overlay.
 
-**Fontes:**
-- https://developer.android.com/privacy-and-security/security-tips
-- https://owasp.org/www-project-mobile-top-10/
-
 [↑ Índice](#indice)
 ---
 
@@ -11330,10 +9869,6 @@
 **Variantes:** Insecure storage (feito), backup (feito).
 
 **Remediação:** Não logar segredos; redigir; desabilitar em release.
-
-**Fontes:**
-- https://owasp.org/www-project-mobile-top-10/
-- https://developer.android.com/privacy-and-security/security-best-practices
 
 [↑ Índice](#indice)
 ---
@@ -11359,10 +9894,6 @@
 
 **Remediação:** Exigir gesto/consentimento; não ler clipboard; avisar.
 
-**Fontes:**
-- https://developer.mozilla.org/en-US/docs/Web/API/Clipboard_API
-- https://owasp.org/www-project-web-security-testing-guide/
-
 [↑ Índice](#indice)
 ---
 
@@ -11386,10 +9917,6 @@
 **Variantes:** postMessage sem origin (feito), CORS suffix (feito).
 
 **Remediação:** Comparar origin exatamente; allowlist.
-
-**Fontes:**
-- https://portswigger.net/web-security/dom-based/controlling-the-web-message-source
-- https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html
 
 [↑ Índice](#indice)
 ---
@@ -11415,10 +9942,6 @@
 
 **Remediação:** Regenerar ID no login; cookies HttpOnly/Secure.
 
-**Fontes:**
-- https://owasp.org/www-community/attacks/Session_fixation
-- https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
-
 [↑ Índice](#indice)
 ---
 
@@ -11442,10 +9965,6 @@
 **Variantes:** Login CSRF (feito), session fixation (acima).
 
 **Remediação:** CSRF token no logout; POST; SameSite.
-
-**Fontes:**
-- https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html
-- https://portswigger.net/web-security/csrf
 
 [↑ Índice](#indice)
 ---
@@ -11471,10 +9990,6 @@
 
 **Remediação:** Gestão/limite de sessões; logout global; alertas.
 
-**Fontes:**
-- https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
-- https://owasp.org/www-project-web-security-testing-guide/
-
 [↑ Índice](#indice)
 ---
 
@@ -11498,10 +10013,6 @@
 **Variantes:** OTP brute (feito), rate limit bypass (feito).
 
 **Remediação:** Política forte; MFA; detecção de stuffing; senhas vazadas.
-
-**Fontes:**
-- https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html
-- https://owasp.org/www-project-web-security-testing-guide/
 
 [↑ Índice](#indice)
 ---
@@ -11527,10 +10038,6 @@
 
 **Remediação:** Exigir senha atual/MFA; invalidar outras sessões.
 
-**Fontes:**
-- https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html
-- https://owasp.org/www-project-web-security-testing-guide/
-
 [↑ Índice](#indice)
 ---
 
@@ -11554,10 +10061,6 @@
 **Variantes:** Reset poisoning (feito), pre-ATO (feito).
 
 **Remediação:** Confirmar no e-mail antigo e novo; reautenticar.
-
-**Fontes:**
-- https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html
-- https://owasp.org/www-project-web-security-testing-guide/
 
 [↑ Índice](#indice)
 ---
@@ -11583,10 +10086,6 @@
 
 **Remediação:** Recuperação forte (identidade/tempo); alertar.
 
-**Fontes:**
-- https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html
-- https://owasp.org/www-project-web-security-testing-guide/
-
 [↑ Índice](#indice)
 ---
 
@@ -11610,10 +10109,6 @@
 **Variantes:** Hardcoded keys (feito), PKCE downgrade (feito).
 
 **Remediação:** Clients públicos com PKCE; não embutir secret.
-
-**Fontes:**
-- https://datatracker.ietf.org/doc/html/rfc6749#section-2.3.1
-- https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html
 
 [↑ Índice](#indice)
 ---
@@ -11639,10 +10134,6 @@
 
 **Remediação:** Verificar permissão do concedente; limitar papéis.
 
-**Fontes:**
-- https://owasp.org/API-Security/editions/2023/en/0xa5-broken-function-level-authorization/
-- https://owasp.org/www-project-web-security-testing-guide/
-
 [↑ Índice](#indice)
 ---
 
@@ -11666,10 +10157,6 @@
 **Variantes:** User enum (feito), web timing (feito).
 
 **Remediação:** Hash dummy sempre; tempo constante.
-
-**Fontes:**
-- https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html
-- https://portswigger.net/research/listen-to-the-whispers-web-timing-attacks-that-actually-work
 
 [↑ Índice](#indice)
 ---
@@ -11695,10 +10182,6 @@
 
 **Remediação:** Complexity limiting; deduplicar; timeouts.
 
-**Fontes:**
-- https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html
-- https://portswigger.net/web-security/graphql
-
 [↑ Índice](#indice)
 ---
 
@@ -11722,10 +10205,6 @@
 **Variantes:** Excessive data exposure (feito), batching (feito).
 
 **Remediação:** Teto de page size; cursor; rate limit.
-
-**Fontes:**
-- https://owasp.org/API-Security/editions/2023/en/0xa4-unrestricted-resource-consumption/
-- https://owasp.org/www-project-web-security-testing-guide/
 
 [↑ Índice](#indice)
 ---
@@ -11751,10 +10230,6 @@
 
 **Remediação:** Rate/cost limit; quotas; timeouts.
 
-**Fontes:**
-- https://owasp.org/API-Security/editions/2023/en/0xa4-unrestricted-resource-consumption/
-- https://owasp.org/www-project-web-security-testing-guide/
-
 [↑ Índice](#indice)
 ---
 
@@ -11778,10 +10253,6 @@
 **Variantes:** HPP (feito), parameter cloaking (feito).
 
 **Remediação:** Encode/validar input; construir requisição com segurança.
-
-**Fontes:**
-- https://owasp.org/API-Security/editions/2023/en/0xa7-server-side-request-forgery/
-- https://owasp.org/www-project-web-security-testing-guide/
 
 [↑ Índice](#indice)
 ---
@@ -11807,10 +10278,6 @@
 
 **Remediação:** Allowlist de destino; bloquear interno; validar.
 
-**Fontes:**
-- https://owasp.org/API-Security/editions/2023/en/0xa7-server-side-request-forgery/
-- https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html
-
 [↑ Índice](#indice)
 ---
 
@@ -11834,10 +10301,6 @@
 **Variantes:** IDOR (feito), presigned (feito).
 
 **Remediação:** Authz por arquivo; nomes aleatórios; servir via handler.
-
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/
-- https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/
 
 [↑ Índice](#indice)
 ---
@@ -11863,10 +10326,6 @@
 
 **Remediação:** Checar e agir atomicamente; locks; revalidar.
 
-**Fontes:**
-- https://portswigger.net/web-security/race-conditions
-- https://portswigger.net/research/smashing-the-state-machine
-
 [↑ Índice](#indice)
 ---
 
@@ -11890,10 +10349,6 @@
 **Variantes:** Nonce reuse total, Minerva/timing leak.
 
 **Remediação:** Nonce determinístico (RFC 6979); RNG seguro; proteção a canal lateral.
-
-**Fontes:**
-- https://www.rfc-editor.org/rfc/rfc6979
-- https://eprint.iacr.org/2019/023
 
 [↑ Índice](#indice)
 ---
@@ -11919,10 +10374,6 @@
 
 **Remediação:** Escopar ao solicitante; authz; revisar conteúdo.
 
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/
-- https://owasp.org/API-Security/editions/2023/en/0xa3-broken-object-property-level-authorization/
-
 [↑ Índice](#indice)
 ---
 
@@ -11946,10 +10397,6 @@
 **Variantes:** Array wrapping (feito), BOLA (feito).
 
 **Remediação:** Authz por item; transação; validar todos.
-
-**Fontes:**
-- https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/
-- https://owasp.org/www-project-web-security-testing-guide/
 
 [↑ Índice](#indice)
 ---
@@ -11975,10 +10422,6 @@
 
 **Remediação:** Privar coleções; remover segredos; scanning.
 
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/
-- https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html
-
 [↑ Índice](#indice)
 ---
 
@@ -12002,10 +10445,6 @@
 **Variantes:** Wayback (feito), content discovery (feito).
 
 **Remediação:** robots/noindex onde apropriado; remover da indexação; autenticar.
-
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/
-- https://www.exploit-db.com/google-hacking-database
 
 [↑ Índice](#indice)
 ---
@@ -12031,10 +10470,6 @@
 
 **Remediação:** Reduzir exposição; segmentar; inventário.
 
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/
-- https://www.shodan.io/search/filters
-
 [↑ Índice](#indice)
 ---
 
@@ -12058,10 +10493,6 @@
 **Variantes:** Hardcoded keys (feito), JS endpoints (feito).
 
 **Remediação:** Authz por endpoint; não confiar em obscuridade.
-
-**Fontes:**
-- https://owasp.org/www-project-mobile-top-10/
-- https://owasp.org/www-project-web-security-testing-guide/
 
 [↑ Índice](#indice)
 ---
@@ -12087,10 +10518,6 @@
 
 **Remediação:** Ocultar versões; patch; headers neutros.
 
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/
-- https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html
-
 [↑ Índice](#indice)
 ---
 
@@ -12114,10 +10541,6 @@
 **Variantes:** Sequencer downtime, data withholding.
 
 **Remediação:** Forced inclusion/withdrawal via L1; descentralizar sequenciador.
-
-**Fontes:**
-- https://ethereum.org/en/developers/docs/scaling/optimistic-rollups/
-- https://l2beat.com/scaling/summary
 
 [↑ Índice](#indice)
 ---
@@ -12143,10 +10566,6 @@
 
 **Remediação:** Exigir content-type/custom header; CSRF token; validar.
 
-**Fontes:**
-- https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS
-- https://portswigger.net/web-security/cors
-
 [↑ Índice](#indice)
 ---
 
@@ -12170,10 +10589,6 @@
 **Variantes:** Enum diferencial (feito), excessive data (feito).
 
 **Remediação:** Minimizar metadados; escopar; uniformizar.
-
-**Fontes:**
-- https://owasp.org/API-Security/editions/2023/en/0xa3-broken-object-property-level-authorization/
-- https://owasp.org/www-project-web-security-testing-guide/
 
 [↑ Índice](#indice)
 ---
@@ -12199,10 +10614,6 @@
 
 **Remediação:** Assinar/validar; allowlist; estado no servidor.
 
-**Fontes:**
-- https://owasp.org/www-community/vulnerabilities/Deserialization_of_untrusted_data
-- https://portswigger.net/web-security/deserialization
-
 [↑ Índice](#indice)
 ---
 
@@ -12226,9 +10637,6 @@
 **Variantes:** CT/subdomain enum (feito), shadow API (feito).
 
 **Remediação:** Proteger não-prod; dados sintéticos; isolar.
-
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/
 
 [↑ Índice](#indice)
 ---
@@ -12254,10 +10662,6 @@
 
 **Remediação:** Checks-Effects-Interactions; nonReentrant; atualizar estado antes.
 
-**Fontes:**
-- https://swcregistry.io/docs/SWC-107/
-- https://consensysdiligence.github.io/smart-contract-best-practices/attacks/reentrancy/
-
 [↑ Índice](#indice)
 ---
 
@@ -12281,10 +10685,6 @@
 **Variantes:** Reentrância clássica (feito), cross-contract.
 
 **Remediação:** Proteger views/estado; snapshot consistente; reentrancy lock global.
-
-**Fontes:**
-- https://www.chainsecurity.com/blog/curve-lp-oracle-manipulation-post-mortem
-- https://consensysdiligence.github.io/smart-contract-best-practices/attacks/reentrancy/
 
 [↑ Índice](#indice)
 ---
@@ -12310,10 +10710,6 @@
 
 **Remediação:** Solidity >=0.8; SafeMath; validar faixas.
 
-**Fontes:**
-- https://swcregistry.io/docs/SWC-101/
-- https://docs.soliditylang.org/en/latest/080-breaking-changes.html
-
 [↑ Índice](#indice)
 ---
 
@@ -12337,10 +10733,6 @@
 **Variantes:** Reentrância (feito), gas griefing (volume seguinte).
 
 **Remediação:** Verificar retorno (require); usar padrões seguros de transferência.
-
-**Fontes:**
-- https://swcregistry.io/docs/SWC-104/
-- https://consensysdiligence.github.io/smart-contract-best-practices/development-recommendations/general/external-calls/
 
 [↑ Índice](#indice)
 ---
@@ -12366,10 +10758,6 @@
 
 **Remediação:** Alinhar storage (EIP-1967); evitar delegatecall arbitrário.
 
-**Fontes:**
-- https://swcregistry.io/docs/SWC-112/
-- https://blog.openzeppelin.com/proxy-patterns
-
 [↑ Índice](#indice)
 ---
 
@@ -12393,10 +10781,6 @@
 **Variantes:** Signature replay (abaixo), access control (abaixo).
 
 **Remediação:** Usar msg.sender; nunca tx.origin para authz.
-
-**Fontes:**
-- https://swcregistry.io/docs/SWC-115/
-- https://consensysdiligence.github.io/smart-contract-best-practices/development-recommendations/solidity-specific/tx-origin/
 
 [↑ Índice](#indice)
 ---
@@ -12422,10 +10806,6 @@
 
 **Remediação:** initializer guard; _disableInitializers no construtor.
 
-**Fontes:**
-- https://docs.openzeppelin.com/upgrades-plugins/writing-upgradeable
-- https://swcregistry.io/docs/SWC-118/
-
 [↑ Índice](#indice)
 ---
 
@@ -12449,10 +10829,6 @@
 **Variantes:** Cross-chain replay, malleability (abaixo).
 
 **Remediação:** Nonce por assinatura; EIP-712 com chainId/domain; invalidar.
-
-**Fontes:**
-- https://swcregistry.io/docs/SWC-121/
-- https://eips.ethereum.org/EIPS/eip-712
 
 [↑ Índice](#indice)
 ---
@@ -12478,10 +10854,6 @@
 
 **Remediação:** Usar OZ ECDSA (normaliza s, checa v); dedup por nonce.
 
-**Fontes:**
-- https://swcregistry.io/docs/SWC-117/
-- https://docs.openzeppelin.com/contracts/5.x/api/utils#ECDSA
-
 [↑ Índice](#indice)
 ---
 
@@ -12505,10 +10877,6 @@
 **Variantes:** Donation/first-depositor (abaixo), TWAP bypass.
 
 **Remediação:** TWAP/Chainlink; múltiplas fontes; limites de desvio.
-
-**Fontes:**
-- https://chain.link/education-hub/flash-loans
-- https://samczsun.com/so-you-want-to-use-a-price-oracle/
 
 [↑ Índice](#indice)
 ---
@@ -12534,10 +10902,6 @@
 
 **Remediação:** Virtual shares/decimals offset; depósito inicial semente.
 
-**Fontes:**
-- https://docs.openzeppelin.com/contracts/5.x/erc4626
-- https://blog.openzeppelin.com/a-novel-defense-against-erc4626-inflation-attacks
-
 [↑ Índice](#indice)
 ---
 
@@ -12561,10 +10925,6 @@
 **Variantes:** First-depositor (feito), fee-on-transfer (abaixo).
 
 **Remediação:** Arredondar sempre contra o usuário; mulDiv com rounding explícito.
-
-**Fontes:**
-- https://docs.openzeppelin.com/contracts/5.x/api/utils#Math-mulDiv-uint256-uint256-uint256-enum-Math.Rounding-
-- https://dacian.me/exploiting-developer-assumptions
 
 [↑ Índice](#indice)
 ---
@@ -12590,10 +10950,6 @@
 
 **Remediação:** Checar updatedAt/heartbeat, answeredInRound, min/max.
 
-**Fontes:**
-- https://docs.chain.link/data-feeds/api-reference
-- https://docs.chain.link/data-feeds#check-the-timestamp-of-the-latest-answer
-
 [↑ Índice](#indice)
 ---
 
@@ -12617,10 +10973,6 @@
 **Variantes:** Oracle manipulation (feito), JIT liquidity.
 
 **Remediação:** amountOutMin realista; deadline; relay privado/commit-reveal.
-
-**Fontes:**
-- https://docs.uniswap.org/contracts/v3/guides/swaps/single-swaps
-- https://ethereum.org/en/developers/docs/mev/
 
 [↑ Índice](#indice)
 ---
@@ -12646,10 +10998,6 @@
 
 **Remediação:** Medir saldo antes/depois; allowlist de tokens.
 
-**Fontes:**
-- https://github.com/d-xo/weird-erc20
-- https://docs.openzeppelin.com/contracts/5.x/erc20
-
 [↑ Índice](#indice)
 ---
 
@@ -12673,10 +11021,6 @@
 **Variantes:** Read-only reentrancy (feito), flash-loan oracle (feito).
 
 **Remediação:** Fair LP pricing (sqrt(k)); oráculos externos.
-
-**Fontes:**
-- https://blog.alphaventuredao.io/fair-lp-token-pricing/
-- https://cmichel.io/pricing-lp-tokens/
 
 [↑ Índice](#indice)
 ---
@@ -12702,10 +11046,6 @@
 
 **Remediação:** updatePool antes de alterar saldo; nonReentrant; testes.
 
-**Fontes:**
-- https://www.rareskills.io/post/staking-algorithm
-- https://docs.openzeppelin.com/contracts/5.x/api/utils#ReentrancyGuard
-
 [↑ Índice](#indice)
 ---
 
@@ -12729,10 +11069,6 @@
 **Variantes:** Gas griefing (abaixo), unchecked call (feito).
 
 **Remediação:** Pull over push; paginação; limites.
-
-**Fontes:**
-- https://swcregistry.io/docs/SWC-128/
-- https://consensysdiligence.github.io/smart-contract-best-practices/attacks/denial-of-service/
 
 [↑ Índice](#indice)
 ---
@@ -12758,10 +11094,6 @@
 
 **Remediação:** nonReentrant; CEI; cuidado com ERC777.
 
-**Fontes:**
-- https://eips.ethereum.org/EIPS/eip-777
-- https://consensysdiligence.github.io/smart-contract-best-practices/attacks/reentrancy/
-
 [↑ Índice](#indice)
 ---
 
@@ -12785,10 +11117,6 @@
 **Variantes:** ERC777 hook (feito), reentrância (feito).
 
 **Remediação:** Atualizar estado antes do safeMint; nonReentrant.
-
-**Fontes:**
-- https://eips.ethereum.org/EIPS/eip-721
-- https://docs.openzeppelin.com/contracts/5.x/api/token/erc721#IERC721Receiver
 
 [↑ Índice](#indice)
 ---
@@ -12814,10 +11142,6 @@
 
 **Remediação:** increase/decreaseAllowance; zerar antes; permit2.
 
-**Fontes:**
-- https://docs.google.com/document/d/1YLPtQxZu1UAvO9cZ1O2RPXBbT0mooh4DYKjA_jp-RLM/edit
-- https://swcregistry.io/docs/SWC-114/
-
 [↑ Índice](#indice)
 ---
 
@@ -12841,10 +11165,6 @@
 **Variantes:** Front-running approve (feito), signature replay (feito).
 
 **Remediação:** Limitar valor/spender/deadline; nonce; UX clara.
-
-**Fontes:**
-- https://eips.ethereum.org/EIPS/eip-2612
-- https://docs.uniswap.org/contracts/permit2/overview
 
 [↑ Índice](#indice)
 ---
@@ -12870,10 +11190,6 @@
 
 **Remediação:** Marcar folha consumida (bitmap); índice único.
 
-**Fontes:**
-- https://docs.openzeppelin.com/contracts/5.x/api/utils#MerkleProof
-- https://github.com/Uniswap/merkle-distributor
-
 [↑ Índice](#indice)
 ---
 
@@ -12897,10 +11213,6 @@
 **Variantes:** tx.origin (feito), uninitialized proxy (feito).
 
 **Remediação:** Ownable/AccessControl; revisão de modificadores.
-
-**Fontes:**
-- https://swcregistry.io/docs/SWC-105/
-- https://docs.openzeppelin.com/contracts/5.x/access-control
 
 [↑ Índice](#indice)
 ---
@@ -12926,10 +11238,6 @@
 
 **Remediação:** Chainlink VRF; commit-reveal; não usar vars de bloco.
 
-**Fontes:**
-- https://swcregistry.io/docs/SWC-120/
-- https://docs.chain.link/vrf
-
 [↑ Índice](#indice)
 ---
 
@@ -12953,10 +11261,6 @@
 **Variantes:** Malleability (feito), signature replay (feito).
 
 **Remediação:** Checar != address(0); usar OZ ECDSA.
-
-**Fontes:**
-- https://swcregistry.io/docs/SWC-117/
-- https://docs.soliditylang.org/en/latest/units-and-global-variables.html#mathematical-and-cryptographic-functions
 
 [↑ Índice](#indice)
 ---
@@ -12982,10 +11286,6 @@
 
 **Remediação:** Forçar tenant no servidor; allowlist de $expand/$filter.
 
-**Fontes:**
-- https://learn.microsoft.com/en-us/odata/webapi/first-odata-api
-- https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/05-Authorization_Testing/
-
 [↑ Índice](#indice)
 ---
 
@@ -13009,10 +11309,6 @@
 **Variantes:** HTTP method override (abaixo), verb tampering (tips).
 
 **Remediação:** Rotear e autorizar pela mesma operação; validar binding.
-
-**Fontes:**
-- https://capec.mitre.org/data/definitions/279.html
-- https://cwe.mitre.org/data/definitions/436.html
 
 [↑ Índice](#indice)
 ---
@@ -13038,10 +11334,6 @@
 
 **Remediação:** Desligar reflection em prod; authz por método; mTLS.
 
-**Fontes:**
-- https://github.com/grpc/grpc/blob/master/doc/server-reflection.md
-- https://github.com/fullstorydev/grpcurl
-
 [↑ Índice](#indice)
 ---
 
@@ -13065,10 +11357,6 @@
 **Variantes:** OData $expand (feito), GraphQL authz (tips).
 
 **Remediação:** Autorizar cada relação incluída; allowlist de includes.
-
-**Fontes:**
-- https://jsonapi.org/format/#fetching-includes
-- https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/05-Authorization_Testing/
 
 [↑ Índice](#indice)
 ---
@@ -13094,10 +11382,6 @@
 
 **Remediação:** Escopo mínimo; mTLS/token curto; auditoria SCIM.
 
-**Fontes:**
-- https://www.rfc-editor.org/rfc/rfc7644
-- https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/05-Authorization_Testing/
-
 [↑ Índice](#indice)
 ---
 
@@ -13121,10 +11405,6 @@
 **Variantes:** SSRF (tips), webhook SSRF (tips).
 
 **Remediação:** Fixar servers no servidor; validar host; CORS.
-
-**Fontes:**
-- https://spec.openapis.org/oas/latest.html#server-object
-- https://owasp.org/www-project-api-security/
 
 [↑ Índice](#indice)
 ---
@@ -13150,10 +11430,6 @@
 
 **Remediação:** Mesma allowlist de campos por formato; desabilitar XXE.
 
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/07-Input_Validation_Testing/07-Testing_for_XML_Injection
-- https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html
-
 [↑ Índice](#indice)
 ---
 
@@ -13177,10 +11453,6 @@
 **Variantes:** Open relay (abaixo), exposed services (tips).
 
 **Remediação:** Autenticação/ACL por tópico; TLS; não expor.
-
-**Fontes:**
-- https://owasp.org/www-project-internet-of-things/
-- https://mqtt.org/mqtt-specification/
 
 [↑ Índice](#indice)
 ---
@@ -13206,10 +11478,6 @@
 
 **Remediação:** Restringir relay; SPF/DKIM/DMARC; autenticação de envio.
 
-**Fontes:**
-- https://www.rfc-editor.org/rfc/rfc5321
-- https://www.rfc-editor.org/rfc/rfc7489
-
 [↑ Índice](#indice)
 ---
 
@@ -13233,10 +11501,6 @@
 **Variantes:** IMDSv2 hop bypass (abaixo), SSRF (tips).
 
 **Remediação:** Forçar IMDSv2; hop limit 1; egress restrito.
-
-**Fontes:**
-- https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html
-- https://owasp.org/www-community/attacks/Server_Side_Request_Forgery
 
 [↑ Índice](#indice)
 ---
@@ -13262,10 +11526,6 @@
 
 **Remediação:** Hop limit 1; bloquear 169.254.169.254; least privilege.
 
-**Fontes:**
-- https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-options.html
-- https://aws.amazon.com/blogs/security/defense-in-depth-open-firewalls-reverse-proxies-ssrf-vulnerabilities-ec2-instance-metadata-service/
-
 [↑ Índice](#indice)
 ---
 
@@ -13289,10 +11549,6 @@
 **Variantes:** IMDS (feito), IAM privesc (abaixo).
 
 **Remediação:** Exigir ExternalId; condicionar por conta/origem.
-
-**Fontes:**
-- https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-user_externalid.html
-- https://docs.aws.amazon.com/IAM/latest/UserGuide/confused-deputy.html
 
 [↑ Índice](#indice)
 ---
@@ -13318,10 +11574,6 @@
 
 **Remediação:** Workload Identity; escopos mínimos; bloquear metadata legacy.
 
-**Fontes:**
-- https://cloud.google.com/compute/docs/metadata/overview
-- https://cloud.google.com/iam/docs/service-account-overview
-
 [↑ Índice](#indice)
 ---
 
@@ -13345,10 +11597,6 @@
 **Variantes:** SCIM authz (feito), IAM privesc (feito).
 
 **Remediação:** Authorizer/IAM; resource policy; least privilege.
-
-**Fontes:**
-- https://docs.aws.amazon.com/lambda/latest/dg/urls-auth.html
-- https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-control-access-to-api.html
 
 [↑ Índice](#indice)
 ---
@@ -13374,10 +11622,6 @@
 
 **Remediação:** exported=false; allowlist de URLs; remover bridges.
 
-**Fontes:**
-- https://developer.android.com/privacy-and-security/security-best-practices
-- https://owasp.org/www-project-mobile-top-10/
-
 [↑ Índice](#indice)
 ---
 
@@ -13401,10 +11645,6 @@
 **Variantes:** Deep link WebView (feito), insecure storage (abaixo).
 
 **Remediação:** Restringir paths; exported=false; grants mínimos.
-
-**Fontes:**
-- https://developer.android.com/guide/topics/providers/content-provider-basics
-- https://developer.android.com/reference/androidx/core/content/FileProvider
 
 [↑ Índice](#indice)
 ---
@@ -13430,10 +11670,6 @@
 
 **Remediação:** Pasteboard local/expireAfter; evitar copiar segredos.
 
-**Fontes:**
-- https://developer.apple.com/documentation/uikit/uipasteboard
-- https://mas.owasp.org/MASVS/
-
 [↑ Índice](#indice)
 ---
 
@@ -13457,10 +11693,6 @@
 **Variantes:** Content provider (feito), deep link (feito).
 
 **Remediação:** FLAG_IMMUTABLE; permissões de broadcast; exported=false.
-
-**Fontes:**
-- https://developer.android.com/privacy-and-security/risks/pending-intent
-- https://developer.android.com/guide/components/broadcasts
 
 [↑ Índice](#indice)
 ---
@@ -13486,10 +11718,6 @@
 
 **Remediação:** Validar no servidor; attestation (Play Integrity/DeviceCheck).
 
-**Fontes:**
-- https://mas.owasp.org/MASVS/
-- https://developer.android.com/google/play/integrity
-
 [↑ Índice](#indice)
 ---
 
@@ -13513,10 +11741,6 @@
 **Variantes:** Nonce reuse (feito), alg confusion (feito).
 
 **Remediação:** Chaves distintas por uso; domain separation.
-
-**Fontes:**
-- https://www.rfc-editor.org/rfc/rfc8725
-- https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html
 
 [↑ Índice](#indice)
 ---
@@ -13542,10 +11766,6 @@
 
 **Remediação:** Comparar tag completa; constant-time; tamanho fixo.
 
-**Fontes:**
-- https://www.rfc-editor.org/rfc/rfc2104
-- https://cwe.mitre.org/data/definitions/347.html
-
 [↑ Índice](#indice)
 ---
 
@@ -13569,10 +11789,6 @@
 **Variantes:** HMAC (feito), padding oracle (feito).
 
 **Remediação:** TLS1.2+/1.3; ciphers fortes; desabilitar renegociação insegura.
-
-**Fontes:**
-- https://www.rfc-editor.org/rfc/rfc8446
-- https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html
 
 [↑ Índice](#indice)
 ---
@@ -13598,10 +11814,6 @@
 
 **Remediação:** Lockfile com hashes; allowlist; revisar deps.
 
-**Fontes:**
-- https://owasp.org/www-community/Component_Analysis
-- https://docs.npmjs.com/cli/v10/configuring-npm/package-json#scripts
-
 [↑ Índice](#indice)
 ---
 
@@ -13625,10 +11837,6 @@
 **Variantes:** Typosquatting (feito), dependency confusion (feito).
 
 **Remediação:** --ignore-scripts; builds isolados; pinning/hashes.
-
-**Fontes:**
-- https://docs.npmjs.com/cli/v10/commands/npm-install
-- https://owasp.org/www-project-dependency-check/
 
 [↑ Índice](#indice)
 ---
@@ -13654,10 +11862,6 @@
 
 **Remediação:** Isolar cache por confiança; chaves não controláveis; verificar.
 
-**Fontes:**
-- https://docs.github.com/en/actions/using-workflows/caching-dependencies-to-speed-up-workflows
-- https://securitylab.github.com/resources/github-actions-preventing-pwn-requests/
-
 [↑ Índice](#indice)
 ---
 
@@ -13681,10 +11885,6 @@
 **Variantes:** Cache poisoning (feito), script injection (feito).
 
 **Remediação:** Validar/assinar artefatos; não executar saídas de PR.
-
-**Fontes:**
-- https://securitylab.github.com/resources/github-actions-preventing-pwn-requests/
-- https://docs.github.com/en/actions/using-workflows/events-that-trigger-workflows#workflow_run
 
 [↑ Índice](#indice)
 ---
@@ -13710,10 +11910,6 @@
 
 **Remediação:** npm ci + integrity; revisar diffs de lockfile; hashes.
 
-**Fontes:**
-- https://docs.npmjs.com/cli/v10/configuring-npm/package-lock-json
-- https://owasp.org/www-project-dependency-check/
-
 [↑ Índice](#indice)
 ---
 
@@ -13737,10 +11933,6 @@
 **Variantes:** Insecure output (abaixo), tool confused deputy (abaixo).
 
 **Remediação:** Separar dados de instruções; allowlist de ações; revisão humana.
-
-**Fontes:**
-- https://owasp.org/www-project-top-10-for-large-language-model-applications/
-- https://genai.owasp.org/llmrisk/llm01-prompt-injection/
 
 [↑ Índice](#indice)
 ---
@@ -13766,10 +11958,6 @@
 
 **Remediação:** Confirmação para ações sensíveis; escopo mínimo; human-in-the-loop.
 
-**Fontes:**
-- https://genai.owasp.org/llmrisk/llm07-insecure-plugin-design/
-- https://owasp.org/www-project-top-10-for-large-language-model-applications/
-
 [↑ Índice](#indice)
 ---
 
@@ -13793,10 +11981,6 @@
 **Variantes:** Tool confused deputy (feito), insecure output (feito).
 
 **Remediação:** Least privilege de ferramentas; limites; aprovação humana.
-
-**Fontes:**
-- https://genai.owasp.org/llmrisk/llm08-excessive-agency/
-- https://owasp.org/www-project-top-10-for-large-language-model-applications/
 
 [↑ Índice](#indice)
 ---
@@ -13822,10 +12006,6 @@
 
 **Remediação:** Curar fontes; assinar/filtrar; isolar dados de instruções.
 
-**Fontes:**
-- https://genai.owasp.org/llmrisk/llm03-training-data-poisoning/
-- https://owasp.org/www-project-top-10-for-large-language-model-applications/
-
 [↑ Índice](#indice)
 ---
 
@@ -13849,10 +12029,6 @@
 **Variantes:** SSRF (tips), IMDS (feito).
 
 **Remediação:** Allowlist de URLs/esquemas; bloquear rede interna; sandbox.
-
-**Fontes:**
-- https://genai.owasp.org/llmrisk/llm07-insecure-plugin-design/
-- https://owasp.org/www-community/attacks/Server_Side_Request_Forgery
 
 [↑ Índice](#indice)
 ---
@@ -13878,10 +12054,6 @@
 
 **Remediação:** Defesa em camadas; classificadores; limitar capacidades.
 
-**Fontes:**
-- https://genai.owasp.org/llmrisk/llm01-prompt-injection/
-- https://owasp.org/www-project-top-10-for-large-language-model-applications/
-
 [↑ Índice](#indice)
 ---
 
@@ -13905,10 +12077,6 @@
 **Variantes:** Data poisoning (feito), sensitive disclosure (feito).
 
 **Remediação:** Privacidade diferencial; dedup/filtragem; limites de consulta.
-
-**Fontes:**
-- https://genai.owasp.org/llmrisk/llm06-sensitive-information-disclosure/
-- https://arxiv.org/abs/2012.07805
 
 [↑ Índice](#indice)
 ---
@@ -13934,10 +12102,6 @@
 
 **Remediação:** Bloquear __proto__; Map; validar chaves; congelar protótipo.
 
-**Fontes:**
-- https://portswigger.net/web-security/prototype-pollution
-- https://github.com/BlackFan/client-side-prototype-pollution
-
 [↑ Índice](#indice)
 ---
 
@@ -13961,10 +12125,6 @@
 **Variantes:** Gift card race (prior vols), currency confusion (feito).
 
 **Remediação:** Idempotência; lock de estado; conciliação.
-
-**Fontes:**
-- https://cheatsheetseries.owasp.org/cheatsheets/Business_Logic_Security_Cheat_Sheet.html
-- https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/10-Business_Logic_Testing/
 
 [↑ Índice](#indice)
 ---
@@ -13990,10 +12150,6 @@
 
 **Remediação:** Não publicar .map em prod; remover segredos do front.
 
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/01-Information_Gathering/
-- https://developer.chrome.com/docs/devtools/javascript/source-maps/
-
 [↑ Índice](#indice)
 ---
 
@@ -14017,10 +12173,6 @@
 **Variantes:** IDOR (tips), BOLA (tips).
 
 **Remediação:** Revalidar propriedade em cada etapa; escopo por sessão.
-
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/05-Authorization_Testing/04-Testing_for_Insecure_Direct_Object_References
-- https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
 
 [↑ Índice](#indice)
 ---
@@ -14046,10 +12198,6 @@
 
 **Remediação:** Snapshot em bloco anterior; timelock; quorum/delay.
 
-**Fontes:**
-- https://docs.openzeppelin.com/contracts/5.x/governance
-- https://docs.openzeppelin.com/contracts/5.x/api/governance
-
 [↑ Índice](#indice)
 ---
 
@@ -14073,10 +12221,6 @@
 **Variantes:** Flash-loan voting (feito), proxy upgrade (prior).
 
 **Remediação:** TimelockController; delay; guardião/veto.
-
-**Fontes:**
-- https://docs.openzeppelin.com/contracts/5.x/api/governance#TimelockController
-- https://consensysdiligence.github.io/smart-contract-best-practices/
 
 [↑ Índice](#indice)
 ---
@@ -14102,10 +12246,6 @@
 
 **Remediação:** Registrar nonce/hash consumido; idempotência.
 
-**Fontes:**
-- https://blog.chain.link/cross-chain-bridge-vulnerabilities/
-- https://github.com/crytic/building-secure-contracts
-
 [↑ Índice](#indice)
 ---
 
@@ -14129,10 +12269,6 @@
 **Variantes:** Message replay (feito), signature verification (prior).
 
 **Remediação:** Verificação de prova robusta; light client; auditoria.
-
-**Fontes:**
-- https://www.immunefi.com/research
-- https://github.com/crytic/building-secure-contracts/tree/master/not-so-smart-contracts
 
 [↑ Índice](#indice)
 ---
@@ -14158,10 +12294,6 @@
 
 **Remediação:** Limites por conta; assinatura/escopo; monitorar depósito.
 
-**Fontes:**
-- https://eips.ethereum.org/EIPS/eip-4337
-- https://www.erc4337.io/docs
-
 [↑ Índice](#indice)
 ---
 
@@ -14185,10 +12317,6 @@
 **Variantes:** Paymaster drain (feito), mempool DoS (prior).
 
 **Remediação:** Seguir ERC-7562; simulação; reputação/stake.
-
-**Fontes:**
-- https://eips.ethereum.org/EIPS/eip-4337
-- https://eips.ethereum.org/EIPS/eip-7562
 
 [↑ Índice](#indice)
 ---
@@ -14214,10 +12342,6 @@
 
 **Remediação:** Nonce/escopo; cuidado com 1271 dependente de estado.
 
-**Fontes:**
-- https://eips.ethereum.org/EIPS/eip-1271
-- https://docs.openzeppelin.com/contracts/5.x/api/utils#SignatureChecker
-
 [↑ Índice](#indice)
 ---
 
@@ -14241,10 +12365,6 @@
 **Variantes:** Merkle reuse (prior), signature replay (prior).
 
 **Remediação:** Nonce por voucher; marcar consumido; prazo.
-
-**Fontes:**
-- https://docs.openzeppelin.com/contracts/5.x/utilities#cryptography
-- https://eips.ethereum.org/EIPS/eip-712
 
 [↑ Índice](#indice)
 ---
@@ -14270,10 +12390,6 @@
 
 **Remediação:** Approval por token; revisar operadores; revogar.
 
-**Fontes:**
-- https://eips.ethereum.org/EIPS/eip-721
-- https://docs.openzeppelin.com/contracts/5.x/api/token/erc721#IERC721-setApprovalForAll-address-bool-
-
 [↑ Índice](#indice)
 ---
 
@@ -14297,10 +12413,6 @@
 **Variantes:** Flash-loan oracle (prior), LP pricing (prior).
 
 **Remediação:** Janela TWAP longa; liquidez; múltiplos oráculos.
-
-**Fontes:**
-- https://docs.uniswap.org/concepts/protocol/oracle
-- https://blog.uniswap.org/uniswap-v3-oracles
 
 [↑ Índice](#indice)
 ---
@@ -14326,10 +12438,6 @@
 
 **Remediação:** Checar min/maxAnswer; fallback; pausar em extremos.
 
-**Fontes:**
-- https://docs.chain.link/data-feeds
-- https://rekt.news/venus-blizz-rekt/
-
 [↑ Índice](#indice)
 ---
 
@@ -14353,10 +12461,6 @@
 **Variantes:** Rounding (prior), interest manipulation (abaixo).
 
 **Remediação:** Incentivo mínimo; liquidação parcial; dust handling.
-
-**Fontes:**
-- https://aave.com/docs/concepts/liquidations
-- https://cmichel.io/replaying-ethereum-hacks-rari-fuse-vusd-price-manipulation/
 
 [↑ Índice](#indice)
 ---
@@ -14382,10 +12486,6 @@
 
 **Remediação:** Suavizar utilização; acumular por bloco; limites.
 
-**Fontes:**
-- https://aave.com/docs/developers/smart-contracts/pool
-- https://cmichel.io/
-
 [↑ Índice](#indice)
 ---
 
@@ -14409,10 +12509,6 @@
 **Variantes:** delegatecall collision (prior), uninit proxy (prior).
 
 **Remediação:** Solidity recente; inicializar; memory explícito.
-
-**Fontes:**
-- https://swcregistry.io/docs/SWC-109/
-- https://docs.soliditylang.org/en/latest/types.html#data-location
 
 [↑ Índice](#indice)
 ---
@@ -14438,10 +12534,6 @@
 
 **Remediação:** Usar contador interno; não confiar em this.balance.
 
-**Fontes:**
-- https://scsfg.io/hackers/unexpected-ether/
-- https://swcregistry.io/docs/SWC-132/
-
 [↑ Índice](#indice)
 ---
 
@@ -14465,10 +12557,6 @@
 **Variantes:** Unbounded loop (prior), griefing (prior).
 
 **Remediação:** Pull payment; isolar falhas (try/catch); creditar.
-
-**Fontes:**
-- https://consensysdiligence.github.io/smart-contract-best-practices/attacks/denial-of-service/
-- https://scsfg.io/hackers/griefing/
 
 [↑ Índice](#indice)
 ---
@@ -14494,10 +12582,6 @@
 
 **Remediação:** Amarrar beneficiário/executor na mensagem; commit-reveal.
 
-**Fontes:**
-- https://swcregistry.io/docs/SWC-114/
-- https://consensysdiligence.github.io/smart-contract-best-practices/
-
 [↑ Índice](#indice)
 ---
 
@@ -14521,10 +12605,6 @@
 **Variantes:** Rounding (prior), reward accounting (prior).
 
 **Remediação:** Não ler msg.value em multicall; rastrear valor usado.
-
-**Fontes:**
-- https://github.com/crytic/building-secure-contracts
-- https://docs.openzeppelin.com/contracts/5.x/api/utils#Multicall
 
 [↑ Índice](#indice)
 ---
@@ -14550,10 +12630,6 @@
 
 **Remediação:** SafeERC20 (safeTransfer); testar tokens não conformes.
 
-**Fontes:**
-- https://docs.openzeppelin.com/contracts/5.x/api/token/erc20#SafeERC20
-- https://github.com/d-xo/weird-erc20
-
 [↑ Índice](#indice)
 ---
 
@@ -14577,10 +12653,6 @@
 **Variantes:** Force ether (feito), fee-on-transfer (prior).
 
 **Remediação:** Tolerar falhas de transfer; pull; evitar custódia rígida.
-
-**Fontes:**
-- https://github.com/d-xo/weird-erc20
-- https://www.immunefi.com/research
 
 [↑ Índice](#indice)
 ---
@@ -14606,10 +12678,6 @@
 
 **Remediação:** require(shares>0); mínimos; arredondar contra usuário.
 
-**Fontes:**
-- https://docs.openzeppelin.com/contracts/5.x/api/utils#Math-mulDiv-uint256-uint256-uint256-enum-Math.Rounding-
-- https://dacian.me/exploiting-developer-assumptions
-
 [↑ Índice](#indice)
 ---
 
@@ -14633,10 +12701,6 @@
 **Variantes:** Reward accounting (prior), JIT liquidity (abaixo).
 
 **Remediação:** Accrual por tempo; lock/cooldown; snapshot.
-
-**Fontes:**
-- https://www.rareskills.io/post/staking-algorithm
-- https://docs.openzeppelin.com/contracts/5.x/api/utils
 
 [↑ Índice](#indice)
 ---
@@ -14662,10 +12726,6 @@
 
 **Remediação:** Fees ponderadas por tempo; anti-JIT; design de incentivo.
 
-**Fontes:**
-- https://docs.uniswap.org/concepts/protocol/concentrated-liquidity
-- https://blog.uniswap.org/
-
 [↑ Índice](#indice)
 ---
 
@@ -14689,10 +12749,6 @@
 **Variantes:** Flash-loan voting (feito), reward sandwich (feito).
 
 **Remediação:** Snapshots robustos; suavização; penalidade de saída.
-
-**Fontes:**
-- https://curve.readthedocs.io/dao-vecrv.html
-- https://www.rareskills.io/post/staking-algorithm
 
 [↑ Índice](#indice)
 ---
@@ -14718,10 +12774,6 @@
 
 **Remediação:** DPoP (RFC 9449)/mTLS; tokens curtos; rotação.
 
-**Fontes:**
-- https://www.rfc-editor.org/rfc/rfc9449
-- https://www.rfc-editor.org/rfc/rfc6750
-
 [↑ Índice](#indice)
 ---
 
@@ -14745,10 +12797,6 @@
 **Variantes:** MFA bypass (tips), DPoP (feito).
 
 **Remediação:** Validar UV/UP; política de attestation; exigir UV.
-
-**Fontes:**
-- https://www.w3.org/TR/webauthn-2/
-- https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/04-Authentication_Testing/
 
 [↑ Índice](#indice)
 ---
@@ -14774,10 +12822,6 @@
 
 **Remediação:** Validar Host; auth; Private Network Access; DNS pinning.
 
-**Fontes:**
-- https://owasp.org/www-community/attacks/Server_Side_Request_Forgery
-- https://developer.chrome.com/blog/private-network-access-preflight/
-
 [↑ Índice](#indice)
 ---
 
@@ -14801,10 +12845,6 @@
 **Variantes:** Rapid Reset (prior?), request smuggling (prior).
 
 **Remediação:** Limitar frames/tamanho de headers; patches; timeouts.
-
-**Fontes:**
-- https://kb.cert.org/vuls/id/421644
-- https://www.rfc-editor.org/rfc/rfc9113
 
 [↑ Índice](#indice)
 ---
@@ -14830,10 +12870,6 @@
 
 **Remediação:** 0-RTT só idempotente; anti-replay; desabilitar em rotas sensíveis.
 
-**Fontes:**
-- https://www.rfc-editor.org/rfc/rfc8446
-- https://blog.cloudflare.com/introducing-0-rtt/
-
 [↑ Índice](#indice)
 ---
 
@@ -14857,10 +12893,6 @@
 **Variantes:** Cache poisoning path (prior), request smuggling (prior).
 
 **Remediação:** Normalização consistente; ACL no backend; negar ambiguidades.
-
-**Fontes:**
-- https://portswigger.net/research/http-desync-attacks-request-smuggling-reborn
-- https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/05-Authorization_Testing/
 
 [↑ Índice](#indice)
 ---
@@ -14886,10 +12918,6 @@
 
 **Remediação:** Restringir audience/actor/escopo; políticas de troca.
 
-**Fontes:**
-- https://www.rfc-editor.org/rfc/rfc8693
-- https://owasp.org/www-project-api-security/
-
 [↑ Índice](#indice)
 ---
 
@@ -14913,10 +12941,6 @@
 **Variantes:** Merkle reuse (prior), signature forgery (prior).
 
 **Remediação:** Prefixar folhas/nós distintamente; OZ MerkleProof com leaf hashing.
-
-**Fontes:**
-- https://docs.openzeppelin.com/contracts/5.x/api/utils#MerkleProof
-- https://www.rfc-editor.org/rfc/rfc6962
 
 [↑ Índice](#indice)
 ---
@@ -14942,10 +12966,6 @@
 
 **Remediação:** CEI no callback; nonReentrant; não assumir timing.
 
-**Fontes:**
-- https://docs.chain.link/vrf/v2/security
-- https://docs.chain.link/vrf
-
 [↑ Índice](#indice)
 ---
 
@@ -14969,10 +12989,6 @@
 **Variantes:** Flash-loan voting (prior), timelock (prior).
 
 **Remediação:** Allowlist de alvos/seletores; sem delegatecall; timelock+veto.
-
-**Fontes:**
-- https://docs.openzeppelin.com/contracts/5.x/api/governance#TimelockController
-- https://consensysdiligence.github.io/smart-contract-best-practices/
 
 [↑ Índice](#indice)
 ---
@@ -14998,10 +13014,6 @@
 
 **Remediação:** Semear liquidez; limites de razão; mínimos.
 
-**Fontes:**
-- https://docs.uniswap.org/concepts/protocol/concentrated-liquidity
-- https://blog.alphaventuredao.io/fair-lp-token-pricing/
-
 [↑ Índice](#indice)
 ---
 
@@ -15025,10 +13037,6 @@
 **Variantes:** Signature malleability (prior), access control (prior).
 
 **Remediação:** Assinaturas únicas/ordenadas; checagem robusta; auditoria.
-
-**Fontes:**
-- https://github.com/safe-global/safe-smart-account
-- https://github.com/crytic/building-secure-contracts
 
 [↑ Índice](#indice)
 ---
@@ -15054,10 +13062,6 @@
 
 **Remediação:** require para entradas; assert só para invariantes; validar.
 
-**Fontes:**
-- https://docs.soliditylang.org/en/latest/control-structures.html#panic-via-assert-and-error-via-require
-- https://swcregistry.io/docs/SWC-110/
-
 [↑ Índice](#indice)
 ---
 
@@ -15081,10 +13085,6 @@
 **Variantes:** Signature replay (prior), 1271 (prior).
 
 **Remediação:** Seguir EIP-712 (hash de dinâmicos); libs testadas.
-
-**Fontes:**
-- https://eips.ethereum.org/EIPS/eip-712
-- https://docs.openzeppelin.com/contracts/5.x/api/utils#EIP712
 
 [↑ Índice](#indice)
 ---
@@ -15110,10 +13110,6 @@
 
 **Remediação:** Discriminador de tipo; Anchor; checar antes de usar.
 
-**Fontes:**
-- https://github.com/coral-xyz/sealevel-attacks
-- https://neodyme.io/en/blog/solana_common_pitfalls/
-
 [↑ Índice](#indice)
 ---
 
@@ -15137,10 +13133,6 @@
 **Variantes:** Owner check (feito), PDA bump (abaixo).
 
 **Remediação:** Fixar/validar program id da CPI; checar contas.
-
-**Fontes:**
-- https://github.com/coral-xyz/sealevel-attacks
-- https://neodyme.io/en/blog/solana_common_pitfalls/
 
 [↑ Índice](#indice)
 ---
@@ -15166,10 +13158,6 @@
 
 **Remediação:** Checar is_initialized; Anchor init; guard.
 
-**Fontes:**
-- https://github.com/coral-xyz/sealevel-attacks
-- https://www.anchor-lang.com/docs/account-constraints
-
 [↑ Índice](#indice)
 ---
 
@@ -15193,10 +13181,6 @@
 **Variantes:** Reinit (feito), owner (feito).
 
 **Remediação:** Zerar dados; discriminador CLOSED; realocar.
-
-**Fontes:**
-- https://github.com/coral-xyz/sealevel-attacks
-- https://www.anchor-lang.com/docs/account-constraints
 
 [↑ Índice](#indice)
 ---
@@ -15222,10 +13206,6 @@
 
 **Remediação:** Usar/forçar bump canônico; armazenar e checar bump.
 
-**Fontes:**
-- https://neodyme.io/en/blog/solana_common_pitfalls/
-- https://github.com/coral-xyz/sealevel-attacks
-
 [↑ Índice](#indice)
 ---
 
@@ -15249,10 +13229,6 @@
 **Variantes:** PDA bump (feito), signer (M0265).
 
 **Remediação:** Usar Sysvar::get(); validar endereço do sysvar.
-
-**Fontes:**
-- https://github.com/coral-xyz/sealevel-attacks
-- https://neodyme.io/en/blog/solana_common_pitfalls/
 
 [↑ Índice](#indice)
 ---
@@ -15278,10 +13254,6 @@
 
 **Remediação:** Checar unicidade das contas; constraints.
 
-**Fontes:**
-- https://github.com/coral-xyz/sealevel-attacks
-- https://www.anchor-lang.com/docs/account-constraints
-
 [↑ Índice](#indice)
 ---
 
@@ -15305,10 +13277,6 @@
 **Variantes:** Duplicate accounts (feito), EVM overflow (prior).
 
 **Remediação:** checked_add/sub/mul; overflow-checks no Cargo; saturating.
-
-**Fontes:**
-- https://neodyme.io/en/blog/solana_common_pitfalls/
-- https://github.com/coral-xyz/sealevel-attacks
 
 [↑ Índice](#indice)
 ---
@@ -15334,10 +13302,6 @@
 
 **Remediação:** Desmontar token; RBAC mínimo; NetworkPolicy.
 
-**Fontes:**
-- https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/
-- https://kubernetes.io/docs/concepts/security/rbac-good-practices/
-
 [↑ Índice](#indice)
 ---
 
@@ -15361,10 +13325,6 @@
 **Variantes:** Docker socket (prior), SA token (feito).
 
 **Remediação:** Pod Security 'restricted'; OPA/Gatekeeper; sem hostPath.
-
-**Fontes:**
-- https://kubernetes.io/docs/concepts/security/pod-security-standards/
-- https://kubernetes.io/docs/concepts/security/pod-security-admission/
 
 [↑ Índice](#indice)
 ---
@@ -15390,10 +13350,6 @@
 
 **Remediação:** Cifrar/restringir state; marcar sensitive; mascarar CI.
 
-**Fontes:**
-- https://developer.hashicorp.com/terraform/language/state/sensitive-data
-- https://developer.hashicorp.com/terraform/language/backend
-
 [↑ Índice](#indice)
 ---
 
@@ -15417,10 +13373,6 @@
 **Variantes:** OIDC CI (prior), dependency confusion (prior).
 
 **Remediação:** Secret forte (HMAC); escopos mínimos; revisar integrações.
-
-**Fontes:**
-- https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries
-- https://docs.github.com/en/apps/creating-github-apps/about-creating-github-apps/best-practices-for-creating-a-github-app
 
 [↑ Índice](#indice)
 ---
@@ -15446,10 +13398,6 @@
 
 **Remediação:** Autenticação; tags imutáveis; scan; não embutir segredos.
 
-**Fontes:**
-- https://docs.docker.com/engine/security/
-- https://owasp.org/www-project-docker-top-10/
-
 [↑ Índice](#indice)
 ---
 
@@ -15473,10 +13421,6 @@
 **Variantes:** S3 público (prior), SAS (feito).
 
 **Remediação:** Uniform access; remover allUsers; Signed URL curto.
-
-**Fontes:**
-- https://cloud.google.com/storage/docs/access-control
-- https://cloud.google.com/storage/docs/uniform-bucket-level-access
 
 [↑ Índice](#indice)
 ---
@@ -15502,10 +13446,6 @@
 
 **Remediação:** Restringir todos os sinais; testes negativos; auditoria formal.
 
-**Fontes:**
-- https://github.com/0xPARC/zk-bug-tracker
-- https://zokrates.github.io/
-
 [↑ Índice](#indice)
 ---
 
@@ -15529,10 +13469,6 @@
 **Variantes:** Under-constrained (feito), nullifier (M0134).
 
 **Remediação:** Dedup por nullifier/afirmação, não por bytes da prova.
-
-**Fontes:**
-- https://github.com/0xPARC/zk-bug-tracker
-- https://zokrates.github.io/
 
 [↑ Índice](#indice)
 ---
@@ -15558,10 +13494,6 @@
 
 **Remediação:** Transcript completo no desafio; libs auditadas.
 
-**Fontes:**
-- https://blog.trailofbits.com/2022/04/13/part-1-coordinated-disclosure-of-vulnerabilities-affecting-girault-bulletproofs-and-plonk/
-- https://github.com/0xPARC/zk-bug-tracker
-
 [↑ Índice](#indice)
 ---
 
@@ -15585,10 +13517,6 @@
 **Variantes:** Under-constrained (feito), EVM overflow (prior).
 
 **Remediação:** Range checks explícitos; bibliotecas de comparação seguras.
-
-**Fontes:**
-- https://github.com/0xPARC/zk-bug-tracker
-- https://github.com/iden3/circom
 
 [↑ Índice](#indice)
 ---
@@ -15614,10 +13542,6 @@
 
 **Remediação:** Fraud proofs permissionless; incentivos; janela adequada.
 
-**Fontes:**
-- https://ethereum.org/en/developers/docs/scaling/optimistic-rollups/
-- https://l2beat.com/scaling/summary
-
 [↑ Índice](#indice)
 ---
 
@@ -15641,10 +13565,6 @@
 **Variantes:** Bridge replay (prior), escape hatch (M0396).
 
 **Remediação:** Validar remetente cross-domain; marcar relayed; auditar.
-
-**Fontes:**
-- https://docs.optimism.io/
-- https://ethereum.org/en/developers/docs/bridges/
 
 [↑ Índice](#indice)
 ---
@@ -15670,10 +13590,6 @@
 
 **Remediação:** Fair ordering; mempool cifrado; descentralização.
 
-**Fontes:**
-- https://ethereum.org/en/developers/docs/mev/
-- https://l2beat.com/scaling/summary
-
 [↑ Índice](#indice)
 ---
 
@@ -15697,10 +13613,6 @@
 **Variantes:** Field overflow (feito), EVM overflow (prior).
 
 **Remediação:** Usar tipos inteiros corretos; asserts de faixa.
-
-**Fontes:**
-- https://book.cairo-lang.org/
-- https://docs.starknet.io/
 
 [↑ Índice](#indice)
 ---
@@ -15726,10 +13638,6 @@
 
 **Remediação:** Abilities mínimas; revisão do modelo de recursos.
 
-**Fontes:**
-- https://move-language.github.io/move/
-- https://aptos.dev/en/build/smart-contracts
-
 [↑ Índice](#indice)
 ---
 
@@ -15753,10 +13661,6 @@
 **Variantes:** EIP-712 colisão (prior), signature replay (prior).
 
 **Remediação:** Usar abi.encode; separadores; prefixar comprimento.
-
-**Fontes:**
-- https://docs.soliditylang.org/en/latest/abi-spec.html#non-standard-packed-mode
-- https://swcregistry.io/docs/SWC-133/
 
 [↑ Índice](#indice)
 ---
@@ -15782,10 +13686,6 @@
 
 **Remediação:** Limpar bits altos; evitar assembly; validar.
 
-**Fontes:**
-- https://docs.soliditylang.org/en/latest/assembly.html
-- https://docs.soliditylang.org/en/latest/security-considerations.html
-
 [↑ Índice](#indice)
 ---
 
@@ -15809,10 +13709,6 @@
 **Variantes:** delegatecall collision (prior), diamond (abaixo).
 
 **Remediação:** Transparent proxy; evitar funções no proxy; checar clashes.
-
-**Fontes:**
-- https://docs.openzeppelin.com/contracts/5.x/api/proxy
-- https://blog.openzeppelin.com/the-transparent-proxy-pattern
 
 [↑ Índice](#indice)
 ---
@@ -15838,10 +13734,6 @@
 
 **Remediação:** Diamond storage namespaced; auditar slots.
 
-**Fontes:**
-- https://eips.ethereum.org/EIPS/eip-2535
-- https://dev.to/mudgen/how-diamond-storage-works-90e
-
 [↑ Índice](#indice)
 ---
 
@@ -15865,10 +13757,6 @@
 **Variantes:** tx.origin (prior), CREATE2 (abaixo).
 
 **Remediação:** Não confiar em extcodesize; repensar o requisito.
-
-**Fontes:**
-- https://swcregistry.io/docs/SWC-126/
-- https://docs.soliditylang.org/en/latest/security-considerations.html
 
 [↑ Índice](#indice)
 ---
@@ -15894,10 +13782,6 @@
 
 **Remediação:** Checar codehash esperado; evitar padrões metamórficos.
 
-**Fontes:**
-- https://eips.ethereum.org/EIPS/eip-1014
-- https://a16zcrypto.com/posts/article/metamorphic-smart-contract-detector-tool/
-
 [↑ Índice](#indice)
 ---
 
@@ -15921,10 +13805,6 @@
 **Variantes:** Gas griefing (prior), unbounded loop (prior).
 
 **Remediação:** Limitar returndatacopy; call com cópia controlada.
-
-**Fontes:**
-- https://github.com/crytic/building-secure-contracts
-- https://consensysdiligence.github.io/smart-contract-best-practices/attacks/griefing/
 
 [↑ Índice](#indice)
 ---
@@ -15950,10 +13830,6 @@
 
 **Remediação:** Limpar transient em todos os caminhos; padrões auditados.
 
-**Fontes:**
-- https://eips.ethereum.org/EIPS/eip-1153
-- https://soliditylang.org/blog/2024/01/26/transient-storage/
-
 [↑ Índice](#indice)
 ---
 
@@ -15977,10 +13853,6 @@
 **Variantes:** Flash-loan voting (prior), oracle manip (prior).
 
 **Remediação:** Limitar flash mint; métricas resistentes; snapshots.
-
-**Fontes:**
-- https://eips.ethereum.org/EIPS/eip-3156
-- https://docs.openzeppelin.com/contracts/5.x/api/token/erc20#ERC20FlashMint
 
 [↑ Índice](#indice)
 ---
@@ -16006,10 +13878,6 @@
 
 **Remediação:** Reentrancy lock em views; precificação robusta.
 
-**Fontes:**
-- https://curve.readthedocs.io/factory-pools.html
-- https://www.chainsecurity.com/blog/curve-lp-oracle-manipulation-post-mortem
-
 [↑ Índice](#indice)
 ---
 
@@ -16033,10 +13901,6 @@
 **Variantes:** First-depositor (prior), rounding (prior).
 
 **Remediação:** Contabilizar rewards/slashing com cuidado; suavizar; limites.
-
-**Fontes:**
-- https://docs.lido.fi/
-- https://blog.openzeppelin.com/a-novel-defense-against-erc4626-inflation-attacks
 
 [↑ Índice](#indice)
 ---
@@ -16062,10 +13926,6 @@
 
 **Remediação:** TWAP de funding; índice robusto; limites.
 
-**Fontes:**
-- https://docs.gmx.io/
-- https://ethereum.org/en/developers/docs/mev/
-
 [↑ Índice](#indice)
 ---
 
@@ -16089,10 +13949,6 @@
 **Variantes:** Funding (feito), oracle staleness (prior).
 
 **Remediação:** TWAP/janela no settlement; oráculo robusto.
-
-**Fontes:**
-- https://chain.link/education-hub/flash-loans
-- https://samczsun.com/so-you-want-to-use-a-price-oracle/
 
 [↑ Índice](#indice)
 ---
@@ -16118,10 +13974,6 @@
 
 **Remediação:** Impedir self-liquidation lucrativa; limitar bônus.
 
-**Fontes:**
-- https://aave.com/docs/concepts/liquidations
-- https://docs.makerdao.com/
-
 [↑ Índice](#indice)
 ---
 
@@ -16145,10 +13997,6 @@
 **Variantes:** ve-lock (prior), flash-loan voting (prior).
 
 **Remediação:** Lock longo; limites; resistência a compra de voto.
-
-**Fontes:**
-- https://curve.readthedocs.io/dao-gauges.html
-- https://docs.convexfinance.com/
 
 [↑ Índice](#indice)
 ---
@@ -16174,10 +14022,6 @@
 
 **Remediação:** Preview consistente com execução; testes de conformidade.
 
-**Fontes:**
-- https://eips.ethereum.org/EIPS/eip-4626
-- https://docs.openzeppelin.com/contracts/5.x/erc4626
-
 [↑ Índice](#indice)
 ---
 
@@ -16201,10 +14045,6 @@
 **Variantes:** Approve race (prior), permit abuse (prior).
 
 **Remediação:** try/catch no permit; checar allowance; Permit2.
-
-**Fontes:**
-- https://eips.ethereum.org/EIPS/eip-2612
-- https://consensysdiligence.github.io/smart-contract-best-practices/
 
 [↑ Índice](#indice)
 ---
@@ -16230,10 +14070,6 @@
 
 **Remediação:** Escopo mínimo (alvo/seletor/valor/prazo); revogação.
 
-**Fontes:**
-- https://eips.ethereum.org/EIPS/eip-4337
-- https://docs.zerodev.app/sdk/permissions/intro
-
 [↑ Índice](#indice)
 ---
 
@@ -16257,10 +14093,6 @@
 **Variantes:** Multisig threshold (prior), signature replay (prior).
 
 **Remediação:** Signatários únicos/ordenados; limiar correto; auditoria.
-
-**Fontes:**
-- https://www.immunefi.com/research
-- https://github.com/crytic/building-secure-contracts
 
 [↑ Índice](#indice)
 ---
@@ -16286,10 +14118,6 @@
 
 **Remediação:** Separar/endurecer oráculo e relayer; verificação robusta.
 
-**Fontes:**
-- https://ethereum.org/en/developers/docs/bridges/
-- https://www.immunefi.com/research
-
 [↑ Índice](#indice)
 ---
 
@@ -16313,10 +14141,6 @@
 **Variantes:** Fee-on-transfer (prior), mint-without-lock (prior).
 
 **Remediação:** Normalizar decimais/fee; conciliar supply travado vs. cunhado.
-
-**Fontes:**
-- https://ethereum.org/en/developers/docs/bridges/
-- https://github.com/d-xo/weird-erc20
 
 [↑ Índice](#indice)
 ---
@@ -16342,10 +14166,6 @@
 
 **Remediação:** Validar publishTime/confidence; limites de desvio.
 
-**Fontes:**
-- https://docs.pyth.network/price-feeds/best-practices
-- https://docs.api3.org/
-
 [↑ Índice](#indice)
 ---
 
@@ -16369,10 +14189,6 @@
 **Variantes:** Pull oracle (feito), staleness (prior).
 
 **Remediação:** Usar banda de confiança; conservar pior caso; pausar.
-
-**Fontes:**
-- https://docs.pyth.network/price-feeds/best-practices
-- https://chain.link/education-hub/flash-loans
 
 [↑ Índice](#indice)
 ---
@@ -16398,10 +14214,6 @@
 
 **Remediação:** Limiar/depósito para propor; limites por ciclo; curadoria.
 
-**Fontes:**
-- https://docs.openzeppelin.com/contracts/5.x/governance
-- https://docs.compound.finance/governance/
-
 [↑ Índice](#indice)
 ---
 
@@ -16425,10 +14237,6 @@
 **Variantes:** Proposal spam (feito), multicall value (prior).
 
 **Remediação:** Marcar executed atômico; idempotência; timelock.
-
-**Fontes:**
-- https://docs.openzeppelin.com/contracts/5.x/api/governance#Governor
-- https://docs.openzeppelin.com/contracts/5.x/api/governance#TimelockController
 
 [↑ Índice](#indice)
 ---
@@ -16454,10 +14262,6 @@
 
 **Remediação:** Transfer hooks (ERC-721C); allowlist de operadores.
 
-**Fontes:**
-- https://eips.ethereum.org/EIPS/eip-2981
-- https://github.com/limitbreakinc/creator-token-standards
-
 [↑ Índice](#indice)
 ---
 
@@ -16481,10 +14285,6 @@
 **Variantes:** MEV/sequencer (prior), reorg (M0350).
 
 **Remediação:** Batch auctions; commit-reveal; mitigar MEV.
-
-**Fontes:**
-- https://ethereum.org/en/developers/docs/mev/
-- https://www.paradigm.xyz/2022/04/gda
 
 [↑ Índice](#indice)
 ---
@@ -16510,10 +14310,6 @@
 
 **Remediação:** ALPN estrito; SNI obrigatório; certificados separados.
 
-**Fontes:**
-- https://alpaca-attack.com/
-- https://datatracker.ietf.org/doc/html/rfc7301
-
 [↑ Índice](#indice)
 ---
 
@@ -16537,10 +14333,6 @@
 **Variantes:** ALPACA (feito), SMTP smuggling (prior).
 
 **Remediação:** Descartar buffer plaintext no STARTTLS; patches.
-
-**Fontes:**
-- https://nostarttls.secvuln.info/
-- https://www.rfc-editor.org/rfc/rfc3207
 
 [↑ Índice](#indice)
 ---
@@ -16566,10 +14358,6 @@
 
 **Remediação:** Exigir coerência SNI/Host; validar vhost.
 
-**Fontes:**
-- https://www.rfc-editor.org/rfc/rfc6066
-- https://www.bamsoftware.com/papers/fronting/
-
 [↑ Índice](#indice)
 ---
 
@@ -16593,10 +14381,6 @@
 **Variantes:** Cookie tossing (feito), set-cookie parsing (abaixo).
 
 **Remediação:** Validar regras de prefixo; não strippar; navegadores atuais.
-
-**Fontes:**
-- https://developer.mozilla.org/en-US/docs/Web/HTTP/Cookies
-- https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie
 
 [↑ Índice](#indice)
 ---
@@ -16622,10 +14406,6 @@
 
 **Remediação:** Serialização estrita; validar atributos; evitar reescrita.
 
-**Fontes:**
-- https://datatracker.ietf.org/doc/html/rfc6265
-- https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
-
 [↑ Índice](#indice)
 ---
 
@@ -16649,10 +14429,6 @@
 **Variantes:** SNI/Host (feito), H2 desync (prior).
 
 **Remediação:** Coerência :authority/Host; validar na borda.
-
-**Fontes:**
-- https://www.rfc-editor.org/rfc/rfc9113
-- https://portswigger.net/research/http2
 
 [↑ Índice](#indice)
 ---
@@ -16678,10 +14454,6 @@
 
 **Remediação:** Path validation estrita; limites de amplificação.
 
-**Fontes:**
-- https://www.rfc-editor.org/rfc/rfc9000
-- https://www.rfc-editor.org/rfc/rfc9114
-
 [↑ Índice](#indice)
 ---
 
@@ -16705,10 +14477,6 @@
 **Variantes:** XFF spoof (prior), SCIM (prior).
 
 **Remediação:** Autorizar por token/mTLS; sanitizar metadata na borda.
-
-**Fontes:**
-- https://grpc.io/docs/guides/auth/
-- https://owasp.org/www-project-api-security/
 
 [↑ Índice](#indice)
 ---
@@ -16734,10 +14502,6 @@
 
 **Remediação:** Parsing canônico; rejeitar duplicatas; validar tipos.
 
-**Fontes:**
-- https://www.rfc-editor.org/rfc/rfc8725
-- https://www.rfc-editor.org/rfc/rfc7519
-
 [↑ Índice](#indice)
 ---
 
@@ -16761,10 +14525,6 @@
 **Variantes:** XSW (prior), OIDC (feito).
 
 **Remediação:** Bibliotecas atualizadas; canonicalização consistente.
-
-**Fontes:**
-- https://duo.com/blog/duo-finds-saml-vulnerabilities-affecting-multiple-implementations
-- https://www.w3.org/TR/xml-c14n11/
 
 [↑ Índice](#indice)
 ---
@@ -16790,10 +14550,6 @@
 
 **Remediação:** Invalidar step após uso; janela mínima; rate limit.
 
-**Fontes:**
-- https://www.rfc-editor.org/rfc/rfc6238
-- https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html
-
 [↑ Índice](#indice)
 ---
 
@@ -16817,10 +14573,6 @@
 **Variantes:** PRNG token (prior), session fixation (prior).
 
 **Remediação:** Token único/curto; invalidar sessões; one-time.
-
-**Fontes:**
-- https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html
-- https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/04-Authentication_Testing/
 
 [↑ Índice](#indice)
 ---
@@ -16846,10 +14598,6 @@
 
 **Remediação:** Normalizar consistentemente; validar; impedir homóglifos.
 
-**Fontes:**
-- https://www.unicode.org/reports/tr36/
-- https://www.unicode.org/reports/tr15/
-
 [↑ Índice](#indice)
 ---
 
@@ -16873,10 +14621,6 @@
 **Variantes:** ReDoS (feito), zip slip (feito).
 
 **Remediação:** Limitar tamanho/razão/profundidade; streaming com corte.
-
-**Fontes:**
-- https://owasp.org/www-community/attacks/Denial_of_Service
-- https://cwe.mitre.org/data/definitions/409.html
 
 [↑ Índice](#indice)
 ---
@@ -16902,10 +14646,6 @@
 
 **Remediação:** Separar com '--'; allowlist de flags; execFile sem shell.
 
-**Fontes:**
-- https://owasp.org/www-community/attacks/Command_Injection
-- https://cwe.mitre.org/data/definitions/88.html
-
 [↑ Índice](#indice)
 ---
 
@@ -16929,10 +14669,6 @@
 **Variantes:** Rounding (prior), reward accounting (prior).
 
 **Remediação:** Rastrear released; arredondar contra o beneficiário; testar cliff.
-
-**Fontes:**
-- https://docs.openzeppelin.com/contracts/5.x/api/finance#VestingWallet
-- https://swcregistry.io/docs/SWC-101/
 
 [↑ Índice](#indice)
 ---
@@ -16958,10 +14694,6 @@
 
 **Remediação:** Snapshots imprevisíveis/temporais; anti-sybil; TWAB.
 
-**Fontes:**
-- https://docs.openzeppelin.com/contracts/5.x/api/governance#Votes
-- https://docs.openzeppelin.com/contracts/5.x/governance
-
 [↑ Índice](#indice)
 ---
 
@@ -16985,10 +14717,6 @@
 **Variantes:** Fee-on-transfer (prior), ERC4626 (prior).
 
 **Remediação:** Usar shares/wrapped (wstETH); medir saldo real.
-
-**Fontes:**
-- https://github.com/d-xo/weird-erc20
-- https://docs.lido.fi/guides/lido-tokens-integration-guide
 
 [↑ Índice](#indice)
 ---
@@ -17014,10 +14742,6 @@
 
 **Remediação:** CEI; nonReentrant; allowlist de tokens.
 
-**Fontes:**
-- https://eips.ethereum.org/EIPS/eip-1363
-- https://consensysdiligence.github.io/smart-contract-best-practices/attacks/reentrancy/
-
 [↑ Índice](#indice)
 ---
 
@@ -17041,10 +14765,6 @@
 **Variantes:** Permit abuse (prior), proxy upgrade (prior).
 
 **Remediação:** Allowance limitada; spender imutável/timelock; revogar.
-
-**Fontes:**
-- https://docs.openzeppelin.com/contracts/5.x/api/token/erc20#IERC20-approve-address-uint256-
-- https://kalis.me/unlimited-erc20-allowances/
 
 [↑ Índice](#indice)
 ---
@@ -17070,10 +14790,6 @@
 
 **Remediação:** Timelock/escopo; limites; transparência; descentralizar.
 
-**Fontes:**
-- https://consensysdiligence.github.io/smart-contract-best-practices/
-- https://docs.openzeppelin.com/contracts/5.x/api/utils#Pausable
-
 [↑ Índice](#indice)
 ---
 
@@ -17097,10 +14813,6 @@
 **Variantes:** Reentrância (prior), unchecked call (prior).
 
 **Remediação:** Zerar crédito antes de enviar; nonReentrant; CEI.
-
-**Fontes:**
-- https://docs.soliditylang.org/en/latest/common-patterns.html#withdrawal-from-contracts
-- https://consensysdiligence.github.io/smart-contract-best-practices/attacks/reentrancy/
 
 [↑ Índice](#indice)
 ---
@@ -17126,10 +14838,6 @@
 
 **Remediação:** Usar ERC20Votes/checkpoints auditados; testar invariantes.
 
-**Fontes:**
-- https://docs.openzeppelin.com/contracts/5.x/api/token/erc20#ERC20Votes
-- https://docs.openzeppelin.com/contracts/5.x/governance
-
 [↑ Índice](#indice)
 ---
 
@@ -17153,10 +14861,6 @@
 **Variantes:** Pause griefing (feito), sandwich (prior).
 
 **Remediação:** Timelock; limites de variação; aviso; imutabilidade parcial.
-
-**Fontes:**
-- https://consensysdiligence.github.io/smart-contract-best-practices/
-- https://docs.openzeppelin.com/contracts/5.x/api/governance#TimelockController
 
 [↑ Índice](#indice)
 ---
@@ -17182,10 +14886,6 @@
 
 **Remediação:** Simular venda antes de comprar; análise de bytecode; honeypot detectors.
 
-**Fontes:**
-- https://github.com/d-xo/weird-erc20
-- https://consensysdiligence.github.io/smart-contract-best-practices/
-
 [↑ Índice](#indice)
 ---
 
@@ -17209,10 +14909,6 @@
 **Variantes:** Proxy upgrade (prior), honeypot (feito).
 
 **Remediação:** Supply fixo; renúncia de owner; imutabilidade; timelock.
-
-**Fontes:**
-- https://blog.openzeppelin.com/proxy-patterns
-- https://docs.openzeppelin.com/contracts/5.x/api/proxy
 
 [↑ Índice](#indice)
 ---
@@ -17238,10 +14934,6 @@
 
 **Remediação:** Relay privado (Flashbots); commit-reveal; batch.
 
-**Fontes:**
-- https://ethereum.org/en/developers/docs/mev/
-- https://docs.flashbots.net/
-
 [↑ Índice](#indice)
 ---
 
@@ -17265,10 +14957,6 @@
 **Variantes:** Oracle manip (prior), funding (prior).
 
 **Remediação:** Updates privados/atômicos; limites; aleatorizar.
-
-**Fontes:**
-- https://ethereum.org/en/developers/docs/mev/
-- https://docs.flashbots.net/
 
 [↑ Índice](#indice)
 ---
@@ -17294,10 +14982,6 @@
 
 **Remediação:** Fees simétricas; validar colateral; limites.
 
-**Fontes:**
-- https://docs.makerdao.com/smart-contract-modules/peg-stability-module
-- https://cmichel.io/
-
 [↑ Índice](#indice)
 ---
 
@@ -17321,10 +15005,6 @@
 **Variantes:** Access control (prior), oracle (prior).
 
 **Remediação:** Revalidar condições on-chain; restringir chamador; checks.
-
-**Fontes:**
-- https://docs.chain.link/chainlink-automation
-- https://docs.chain.link/chainlink-automation/guides/compatible-contracts
 
 [↑ Índice](#indice)
 ---
@@ -17350,10 +15030,6 @@
 
 **Remediação:** Checar sucesso por chamada; requireSuccess; validar.
 
-**Fontes:**
-- https://github.com/mds1/multicall
-- https://consensysdiligence.github.io/smart-contract-best-practices/development-recommendations/general/external-calls/
-
 [↑ Índice](#indice)
 ---
 
@@ -17377,10 +15053,6 @@
 **Variantes:** Liquidation griefing (prior), oracle (prior).
 
 **Remediação:** Parâmetros conservadores; caps; monitorar correlação.
-
-**Fontes:**
-- https://aave.com/docs/developers/smart-contracts/pool
-- https://aave.com/docs/concepts/liquidations
 
 [↑ Índice](#indice)
 ---
@@ -17406,10 +15078,6 @@
 
 **Remediação:** Processamento justo/pro-rata; anti-gaming; limites.
 
-**Fontes:**
-- https://docs.lido.fi/
-- https://ethereum.org/en/developers/docs/mev/
-
 [↑ Índice](#indice)
 ---
 
@@ -17433,10 +15101,6 @@
 **Variantes:** delegatecall collision (prior), session key (prior).
 
 **Remediação:** Allowlist/validação de módulos; auditoria; limites.
-
-**Fontes:**
-- https://docs.safe.global/advanced/smart-account-modules
-- https://eips.ethereum.org/EIPS/eip-6900
 
 [↑ Índice](#indice)
 ---
@@ -17462,10 +15126,6 @@
 
 **Remediação:** Init atômico (constructor/factory); restringir initialize.
 
-**Fontes:**
-- https://docs.openzeppelin.com/upgrades-plugins/writing-upgradeable
-- https://swcregistry.io/docs/SWC-118/
-
 [↑ Índice](#indice)
 ---
 
@@ -17489,10 +15149,6 @@
 **Variantes:** PSM arbitrage (feito), oracle (prior).
 
 **Remediação:** Oráculo de mercado; limites de desvio; pausar em depeg.
-
-**Fontes:**
-- https://rekt.news/
-- https://samczsun.com/so-you-want-to-use-a-price-oracle/
 
 [↑ Índice](#indice)
 ---
@@ -17518,10 +15174,6 @@
 
 **Remediação:** Cast de tipos; validar schema; sanitizar operadores.
 
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/07-Input_Validation_Testing/05.6-Testing_for_NoSQL_Injection
-- https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_Cheat_Sheet.html
-
 [↑ Índice](#indice)
 ---
 
@@ -17545,10 +15197,6 @@
 **Variantes:** Second-order SQLi (feito), SQLi (tips).
 
 **Remediação:** Allowlist de colunas/direção; mapear por enum.
-
-**Fontes:**
-- https://portswigger.net/web-security/sql-injection
-- https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html
 
 [↑ Índice](#indice)
 ---
@@ -17574,10 +15222,6 @@
 
 **Remediação:** Validar AudienceRestriction e janelas temporais.
 
-**Fontes:**
-- https://docs.oasis-open.org/security/saml/v2.0/saml-core-2.0-os.pdf
-- https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/06-Session_Management_Testing/
-
 [↑ Índice](#indice)
 ---
 
@@ -17601,10 +15245,6 @@
 **Variantes:** gRPC metadata (prior), reflection (prior).
 
 **Remediação:** Validar/normalizar trailers; não confiar no cliente.
-
-**Fontes:**
-- https://connectrpc.com/docs/protocol/
-- https://grpc.io/docs/guides/
 
 [↑ Índice](#indice)
 ---
@@ -17630,10 +15270,6 @@
 
 **Remediação:** Grants específicos; expiração; limites; revogação.
 
-**Fontes:**
-- https://docs.cosmos.network/
-- https://github.com/cosmos/cosmos-sdk
-
 [↑ Índice](#indice)
 ---
 
@@ -17657,10 +15293,6 @@
 **Variantes:** Account revival (prior), owner check (prior).
 
 **Remediação:** Garantir rent-exemption; validar realloc; limites.
-
-**Fontes:**
-- https://github.com/coral-xyz/sealevel-attacks
-- https://neodyme.io/en/blog/solana_common_pitfalls/
 
 [↑ Índice](#indice)
 ---
@@ -17686,10 +15318,6 @@
 
 **Remediação:** Exigir signer correspondente; validar address.
 
-**Fontes:**
-- https://move-language.github.io/move/global-storage-operators.html
-- https://aptos.dev/en/build/smart-contracts
-
 [↑ Índice](#indice)
 ---
 
@@ -17713,10 +15341,6 @@
 **Variantes:** Cross-domain messenger (prior), bridge replay (prior).
 
 **Remediação:** Consumo único; validar payload/remetente; auditar.
-
-**Fontes:**
-- https://docs.starknet.io/architecture/messaging/
-- https://book.cairo-lang.org/
 
 [↑ Índice](#indice)
 ---
@@ -17742,10 +15366,6 @@
 
 **Remediação:** Exigir is_writable/mut; validar permissões de conta.
 
-**Fontes:**
-- https://github.com/coral-xyz/sealevel-attacks
-- https://www.anchor-lang.com/docs/account-constraints
-
 [↑ Índice](#indice)
 ---
 
@@ -17769,10 +15389,6 @@
 **Variantes:** Type cosplay (prior), ATA (abaixo).
 
 **Remediação:** Validar .mint; Anchor token constraints.
-
-**Fontes:**
-- https://github.com/coral-xyz/sealevel-attacks
-- https://spl.solana.com/token
 
 [↑ Índice](#indice)
 ---
@@ -17798,10 +15414,6 @@
 
 **Remediação:** Validar authority interna; não confundir com account owner.
 
-**Fontes:**
-- https://github.com/coral-xyz/sealevel-attacks
-- https://spl.solana.com/token
-
 [↑ Índice](#indice)
 ---
 
@@ -17825,10 +15437,6 @@
 **Variantes:** Mint check (feito), PDA bump (prior).
 
 **Remediação:** Derivar/validar ATA canônica; constraints.
-
-**Fontes:**
-- https://github.com/coral-xyz/sealevel-attacks
-- https://spl.solana.com/associated-token-account
 
 [↑ Índice](#indice)
 ---
@@ -17854,10 +15462,6 @@
 
 **Remediação:** Validar endereço/owner do feed; checar staleness/confidence.
 
-**Fontes:**
-- https://docs.pyth.network/price-feeds/best-practices
-- https://github.com/coral-xyz/sealevel-attacks
-
 [↑ Índice](#indice)
 ---
 
@@ -17881,10 +15485,6 @@
 **Variantes:** Under-constrained (prior), input binding (prior).
 
 **Remediação:** Cerimônia MPC; esquemas sem setup/transparentes; auditoria.
-
-**Fontes:**
-- https://github.com/0xPARC/zk-bug-tracker
-- https://zokrates.github.io/
 
 [↑ Índice](#indice)
 ---
@@ -17910,10 +15510,6 @@
 
 **Remediação:** Exigir forma canônica; subgroup check; validar < p.
 
-**Fontes:**
-- https://github.com/0xPARC/zk-bug-tracker
-- https://blog.trailofbits.com/2022/04/13/part-1-coordinated-disclosure-of-vulnerabilities-affecting-girault-bulletproofs-and-plonk/
-
 [↑ Índice](#indice)
 ---
 
@@ -17937,10 +15533,6 @@
 **Variantes:** Under-constrained (prior), toxic waste (feito).
 
 **Remediação:** Restringir a verificação recursiva; VK fixa; auditoria.
-
-**Fontes:**
-- https://github.com/0xPARC/zk-bug-tracker
-- https://zokrates.github.io/
 
 [↑ Índice](#indice)
 ---
@@ -17966,10 +15558,6 @@
 
 **Remediação:** Exigir prova + janela; marcar finalizado; auditar.
 
-**Fontes:**
-- https://docs.optimism.io/
-- https://l2beat.com/scaling/summary
-
 [↑ Índice](#indice)
 ---
 
@@ -17993,10 +15581,6 @@
 **Variantes:** Data withholding (prior), escape hatch (prior).
 
 **Remediação:** DA garantida/fallback; arquivar dados; monitorar janela.
-
-**Fontes:**
-- https://www.eip4844.com/
-- https://ethereum.org/en/developers/docs/scaling/
 
 [↑ Índice](#indice)
 ---
@@ -18022,10 +15606,6 @@
 
 **Remediação:** Ordenar iteração; evitar float/wall-clock; testes de determinismo.
 
-**Fontes:**
-- https://docs.cosmos.network/
-- https://docs.cosmwasm.com/docs/smart-contracts/security
-
 [↑ Índice](#indice)
 ---
 
@@ -18049,10 +15629,6 @@
 **Variantes:** Unbounded loop (prior), non-determinism (feito).
 
 **Remediação:** Limitar/paginar hooks; caps; metering explícito.
-
-**Fontes:**
-- https://github.com/cosmos/cosmos-sdk
-- https://docs.cosmwasm.com/docs/smart-contracts/security
 
 [↑ Índice](#indice)
 ---
@@ -18078,10 +15654,6 @@
 
 **Remediação:** Comparar denom trace completo; allowlist de canais.
 
-**Fontes:**
-- https://tutorials.cosmos.network/academy/3-ibc/
-- https://ibc.cosmos.network/main/ibc/overview.html
-
 [↑ Índice](#indice)
 ---
 
@@ -18105,10 +15677,6 @@
 **Variantes:** Move global storage (prior), reentrância (prior).
 
 **Remediação:** Usar owned objects/versões; controle de concorrência.
-
-**Fontes:**
-- https://docs.sui.io/concepts/object-ownership
-- https://move-language.github.io/move/
 
 [↑ Índice](#indice)
 ---
@@ -18134,10 +15702,6 @@
 
 **Remediação:** Guardar capability em storage privado; não expor; auditar.
 
-**Fontes:**
-- https://aptos.dev/en/build/smart-contracts/resource-accounts
-- https://move-language.github.io/move/
-
 [↑ Índice](#indice)
 ---
 
@@ -18161,10 +15725,6 @@
 **Variantes:** 63/64 OOG (abaixo), return bomb (prior).
 
 **Remediação:** Não ramificar por gasleft(); lógica determinística.
-
-**Fontes:**
-- https://www.evm.codes/
-- https://consensys.github.io/smart-contract-best-practices/
 
 [↑ Índice](#indice)
 ---
@@ -18190,10 +15750,6 @@
 
 **Remediação:** Exigir sucesso; checar gas mínimo; cuidado com try/catch.
 
-**Fontes:**
-- https://eips.ethereum.org/EIPS/eip-150
-- https://www.evm.codes/
-
 [↑ Índice](#indice)
 ---
 
@@ -18217,10 +15773,6 @@
 **Variantes:** Diamond storage (prior), packed struct (abaixo).
 
 **Remediação:** Namespacing de storage; evitar slots derivados de input.
-
-**Fontes:**
-- https://docs.soliditylang.org/en/latest/internals/layout_in_storage.html
-- https://consensys.github.io/smart-contract-best-practices/
 
 [↑ Índice](#indice)
 ---
@@ -18246,10 +15798,6 @@
 
 **Remediação:** Limitar unchecked a casos provadamente seguros; revisar.
 
-**Fontes:**
-- https://docs.soliditylang.org/en/latest/control-structures.html#checked-or-unchecked-arithmetic
-- https://swcregistry.io/docs/SWC-101/
-
 [↑ Índice](#indice)
 ---
 
@@ -18273,10 +15821,6 @@
 **Variantes:** Slot collision (feito), dirty bits (prior).
 
 **Remediação:** Evitar assembly em slots empacotados; testar layout.
-
-**Fontes:**
-- https://docs.soliditylang.org/en/latest/internals/layout_in_storage.html
-- https://www.evm.codes/
 
 [↑ Índice](#indice)
 ---
@@ -18302,10 +15846,6 @@
 
 **Remediação:** Seed inicial do mercado; mint morto; virtual offset.
 
-**Fontes:**
-- https://docs.openzeppelin.com/contracts/5.x/erc4626#inflation-attack
-- https://docs.compound.finance/
-
 [↑ Índice](#indice)
 ---
 
@@ -18329,10 +15869,6 @@
 **Variantes:** Reentrancy (prior), oracle manip (prior).
 
 **Remediação:** Checar lock do pool antes de ler; usar leituras seguras.
-
-**Fontes:**
-- https://chain.link/education-hub/market-manipulation-vs-oracle-exploits
-- https://consensys.github.io/smart-contract-best-practices/
 
 [↑ Índice](#indice)
 ---
@@ -18358,10 +15894,6 @@
 
 **Remediação:** CEI; guard correto; wrap WETH; auditar versão do compilador.
 
-**Fontes:**
-- https://github.com/pcaversaccio/reentrancy-attacks
-- https://swcregistry.io/docs/SWC-107/
-
 [↑ Índice](#indice)
 ---
 
@@ -18385,10 +15917,6 @@
 **Variantes:** Borrow cap (prior), reentrancy (prior).
 
 **Remediação:** Checagem atômica pós-efeitos; invariantes; testes.
-
-**Fontes:**
-- https://aave.com/docs/developers/smart-contracts/pool
-- https://consensys.github.io/smart-contract-best-practices/
 
 [↑ Índice](#indice)
 ---
@@ -18414,10 +15942,6 @@
 
 **Remediação:** Staleness checks; oráculos frescos; bandas.
 
-**Fontes:**
-- https://docs.chain.link/data-feeds/price-feeds/historical-data
-- https://chain.link/education-hub/market-manipulation-vs-oracle-exploits
-
 [↑ Índice](#indice)
 ---
 
@@ -18441,10 +15965,6 @@
 **Variantes:** ERC-4626 preview (prior), accounting (prior).
 
 **Remediação:** Separar contabilidade de principal e reward.
-
-**Fontes:**
-- https://docs.yearn.fi/developers/v3/overview
-- https://consensys.github.io/smart-contract-best-practices/
 
 [↑ Índice](#indice)
 ---
@@ -18470,10 +15990,6 @@
 
 **Remediação:** Monitorar paridade; circuit breakers; limites.
 
-**Fontes:**
-- https://resources.curve.finance/
-- https://chain.link/education-hub/market-manipulation-vs-oracle-exploits
-
 [↑ Índice](#indice)
 ---
 
@@ -18497,10 +16013,6 @@
 **Variantes:** m-of-n threshold (prior), merkle root (abaixo).
 
 **Remediação:** Verificar validator set/quorum; finalidade; auditar.
-
-**Fontes:**
-- https://ethereum.org/en/developers/docs/bridges/
-- https://github.com/sigp/solidity-security-blog
 
 [↑ Índice](#indice)
 ---
@@ -18526,10 +16038,6 @@
 
 **Remediação:** Validar raiz canônica; confirmar finalidade; anti-replay.
 
-**Fontes:**
-- https://ethereum.org/en/developers/docs/bridges/
-- https://github.com/sigp/solidity-security-blog
-
 [↑ Índice](#indice)
 ---
 
@@ -18553,10 +16061,6 @@
 **Variantes:** Session key scope (prior), paymaster drain (prior).
 
 **Remediação:** Codificar/validar janela corretamente; testes.
-
-**Fontes:**
-- https://eips.ethereum.org/EIPS/eip-4337
-- https://docs.stackup.sh/docs
 
 [↑ Índice](#indice)
 ---
@@ -18582,10 +16086,6 @@
 
 **Remediação:** Validar key/seq do nonce; invariantes de ordem.
 
-**Fontes:**
-- https://eips.ethereum.org/EIPS/eip-4337
-- https://docs.erc4337.io/
-
 [↑ Índice](#indice)
 ---
 
@@ -18609,10 +16109,6 @@
 **Variantes:** Weak PRNG (prior), lazy mint (prior).
 
 **Remediação:** Chainlink VRF; commit-reveal; reveal pós-mint atômico.
-
-**Fontes:**
-- https://docs.chain.link/vrf
-- https://consensys.github.io/smart-contract-best-practices/
 
 [↑ Índice](#indice)
 ---
@@ -18638,10 +16134,6 @@
 
 **Remediação:** Validar expires no acesso; limpar user ao expirar.
 
-**Fontes:**
-- https://eips.ethereum.org/EIPS/eip-4907
-- https://consensys.github.io/smart-contract-best-practices/
-
 [↑ Índice](#indice)
 ---
 
@@ -18665,10 +16157,6 @@
 **Variantes:** Reorg (prior), sandwich (prior).
 
 **Remediação:** Esperar finalidade; confirmações; design resiliente a reorg.
-
-**Fontes:**
-- https://ethereum.org/en/developers/docs/mev/
-- https://www.flashbots.net/
 
 [↑ Índice](#indice)
 ---
@@ -18694,10 +16182,6 @@
 
 **Remediação:** Allowlist/merkle claim; leilão; anti-bot.
 
-**Fontes:**
-- https://ethereum.org/en/developers/docs/mev/
-- https://www.flashbots.net/
-
 [↑ Índice](#indice)
 ---
 
@@ -18721,10 +16205,6 @@
 **Variantes:** GraphQL batching (prior), introspection (prior).
 
 **Remediação:** Authz no resolver do campo; cobrir aliases/fragmentos.
-
-**Fontes:**
-- https://graphql.org/learn/authorization/
-- https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html
 
 [↑ Índice](#indice)
 ---
@@ -18750,10 +16230,6 @@
 
 **Remediação:** Projetar para paralelismo; minimizar estado global quente.
 
-**Fontes:**
-- https://aptos.dev/en/network/blockchain/execution
-- https://github.com/aptos-labs/aptos-core
-
 [↑ Índice](#indice)
 ---
 
@@ -18777,10 +16253,6 @@
 **Variantes:** IBC timeout (prior), ICA scope (prior-h9).
 
 **Remediação:** Preferir UNORDERED; timeouts; monitorar canais presos.
-
-**Fontes:**
-- https://ibc.cosmos.network/main/ibc/overview.html
-- https://tutorials.cosmos.network/academy/3-ibc/
 
 [↑ Índice](#indice)
 ---
@@ -18806,10 +16278,6 @@
 
 **Remediação:** Leaf vinculado ao sender; proteger init; nonce.
 
-**Fontes:**
-- https://github.com/Uniswap/merkle-distributor
-- https://consensys.github.io/smart-contract-best-practices/
-
 [↑ Índice](#indice)
 ---
 
@@ -18833,10 +16301,6 @@
 **Variantes:** LRT exchange rate (prior), slashing (prior).
 
 **Remediação:** Reservar stake por obrigação; limites; contabilidade.
-
-**Fontes:**
-- https://github.com/Layr-Labs/eigenlayer-contracts
-- https://www.blog.eigenlayer.xyz/
 
 [↑ Índice](#indice)
 ---
@@ -18862,10 +16326,6 @@
 
 **Remediação:** Usar hooks auditados; permissões mínimas; validar.
 
-**Fontes:**
-- https://docs.uniswap.org/contracts/v4/overview
-- https://github.com/Uniswap/v4-core
-
 [↑ Índice](#indice)
 ---
 
@@ -18889,10 +16349,6 @@
 **Variantes:** Unchecked overflow (prior), rounding (prior).
 
 **Remediação:** Usar FullMath.mulDiv; ordem de operações; limites.
-
-**Fontes:**
-- https://xn--2-umb.com/21/muldiv/
-- https://docs.uniswap.org/contracts/v3/reference/core/libraries/FullMath
 
 [↑ Índice](#indice)
 ---
@@ -18918,10 +16374,6 @@
 
 **Remediação:** Vincular ordem/posição; hashing de inputs; auditar.
 
-**Fontes:**
-- https://github.com/0xPARC/zk-bug-tracker
-- https://github.com/iden3/circom
-
 [↑ Índice](#indice)
 ---
 
@@ -18945,10 +16397,6 @@
 **Variantes:** Deposit replay (prior-h1), DoS (prior).
 
 **Remediação:** Precificar/limitar inclusão forçada; validar.
-
-**Fontes:**
-- https://docs.arbitrum.io/how-arbitrum-works/sequencer
-- https://l2beat.com/scaling/summary
 
 [↑ Índice](#indice)
 ---
@@ -18974,10 +16422,6 @@
 
 **Remediação:** Invalidar/reconciliar mensagens em voo; versionar.
 
-**Fontes:**
-- https://ethereum.org/en/developers/docs/bridges/
-- https://docs.openzeppelin.com/contracts/5.x/api/utils#Pausable
-
 [↑ Índice](#indice)
 ---
 
@@ -19001,10 +16445,6 @@
 **Variantes:** ERC-4626 preview (prior), rounding abuse (prior).
 
 **Remediação:** Arredondar contra o usuário; testes de invariância.
-
-**Fontes:**
-- https://eips.ethereum.org/EIPS/eip-4626
-- https://docs.openzeppelin.com/contracts/5.x/erc4626
 
 [↑ Índice](#indice)
 ---
@@ -19030,10 +16470,6 @@
 
 **Remediação:** Tratar resto; atribuir dust; invariância de soma.
 
-**Fontes:**
-- https://aptos.dev/en/build/smart-contracts
-- https://move-language.github.io/move/
-
 [↑ Índice](#indice)
 ---
 
@@ -19057,10 +16493,6 @@
 **Variantes:** Liquid staking rate (prior), donation (prior).
 
 **Remediação:** Rate robusto/oráculo; limites; monitorar.
-
-**Fontes:**
-- https://docs.lido.fi/
-- https://chain.link/education-hub/market-manipulation-vs-oracle-exploits
 
 [↑ Índice](#indice)
 ---
@@ -19086,10 +16518,6 @@
 
 **Remediação:** minOut; TWAP; private mempool; limites.
 
-**Fontes:**
-- https://docs.yearn.fi/
-- https://www.flashbots.net/
-
 [↑ Índice](#indice)
 ---
 
@@ -19113,10 +16541,6 @@
 **Variantes:** Pool 1:1 assumption (prior), metapool contagion (prior-h2).
 
 **Remediação:** Cotar por get_dy/oráculo; não assumir paridade.
-
-**Fontes:**
-- https://resources.curve.finance/
-- https://chain.link/education-hub/market-manipulation-vs-oracle-exploits
 
 [↑ Índice](#indice)
 ---
@@ -19142,10 +16566,6 @@
 
 **Remediação:** Seeds validadas/fixas; checar PDA esperada.
 
-**Fontes:**
-- https://www.anchor-lang.com/docs/cross-program-invocations
-- https://github.com/coral-xyz/sealevel-attacks
-
 [↑ Índice](#indice)
 ---
 
@@ -19169,10 +16589,6 @@
 **Variantes:** Honeypot token (prior), mint check (prior-h1).
 
 **Remediação:** Checar authorities; allowlist de mints; avaliar risco.
-
-**Fontes:**
-- https://spl.solana.com/token
-- https://github.com/coral-xyz/sealevel-attacks
 
 [↑ Índice](#indice)
 ---
@@ -19198,10 +16614,6 @@
 
 **Remediação:** Timelock; veto; limites de parâmetro.
 
-**Fontes:**
-- https://github.com/cosmos/cosmos-sdk/tree/main/x/gov
-- https://tutorials.cosmos.network/
-
 [↑ Índice](#indice)
 ---
 
@@ -19225,10 +16637,6 @@
 **Variantes:** Flash loan oracle (prior), liquidation lag (prior-h2).
 
 **Remediação:** TWAP; oráculo resistente; limites por bloco.
-
-**Fontes:**
-- https://chain.link/education-hub/market-manipulation-vs-oracle-exploits
-- https://docs.aave.com/
 
 [↑ Índice](#indice)
 ---
@@ -19254,10 +16662,6 @@
 
 **Remediação:** Calibrar taxas; limites de volume; monitorar reserva.
 
-**Fontes:**
-- https://docs.makerdao.com/smart-contract-modules/peg-stability-module
-- https://chain.link/education-hub/stablecoins
-
 [↑ Índice](#indice)
 ---
 
@@ -19281,10 +16685,6 @@
 **Variantes:** Return bomb (prior), uninitialized proxy (prior).
 
 **Remediação:** Validar returndata; restringir alvos; decodificar com cuidado.
-
-**Fontes:**
-- https://docs.soliditylang.org/en/latest/introduction-to-smart-contracts.html#delegatecall-and-libraries
-- https://swcregistry.io/docs/SWC-112/
 
 [↑ Índice](#indice)
 ---
@@ -19310,10 +16710,6 @@
 
 **Remediação:** Não depender de selfdestruct; redesenhar ciclo de vida.
 
-**Fontes:**
-- https://eips.ethereum.org/EIPS/eip-6780
-- https://www.evm.codes/
-
 [↑ Índice](#indice)
 ---
 
@@ -19337,10 +16733,6 @@
 **Variantes:** 63/64 OOG (prior-h2), ecrecover (prior-h2).
 
 **Remediação:** Limitar tamanhos; validar entradas; medir gás.
-
-**Fontes:**
-- https://eips.ethereum.org/EIPS/eip-198
-- https://www.evm.codes/precompiled
 
 [↑ Índice](#indice)
 ---
@@ -19366,10 +16758,6 @@
 
 **Remediação:** Timelock; limiar robusto; atraso para mudar guardiões.
 
-**Fontes:**
-- https://eips.ethereum.org/EIPS/eip-4337
-- https://vitalik.eth.limo/general/2021/01/11/recovery.html
-
 [↑ Índice](#indice)
 ---
 
@@ -19393,9 +16781,6 @@
 **Variantes:** Reveal sniping (prior-h3), batch reentrancy (prior).
 
 **Remediação:** Usar _ownershipOf; testar lotes/gaps; auditar extensões.
-
-**Fontes:**
-- https://chiru-labs.github.io/ERC721A/
 
 [↑ Índice](#indice)
 ---
@@ -19421,10 +16806,6 @@
 
 **Remediação:** Sincronizar oráculos; janelas; mitigar latência.
 
-**Fontes:**
-- https://ethereum.org/en/developers/docs/mev/
-- https://l2beat.com/scaling/summary
-
 [↑ Índice](#indice)
 ---
 
@@ -19448,10 +16829,6 @@
 **Variantes:** SSTI engines (prior), XSS (prior).
 
 **Remediação:** Nunca concatenar input ao template; sandbox; dados como variáveis.
-
-**Fontes:**
-- https://portswigger.net/web-security/server-side-template-injection
-- https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/07-Input_Validation_Testing/18-Testing_for_Server_Side_Template_Injection
 
 [↑ Índice](#indice)
 ---
@@ -19477,10 +16854,6 @@
 
 **Remediação:** Parametrizar todas as queries; tratar dados persistidos como não confiáveis.
 
-**Fontes:**
-- https://owasp.org/www-community/attacks/SQL_Injection
-- https://portswigger.net/web-security/sql-injection
-
 [↑ Índice](#indice)
 ---
 
@@ -19504,10 +16877,6 @@
 **Variantes:** ERC-4626 rounding (prior-h5), rounding abuse (prior).
 
 **Remediação:** Arredondar contra o usuário; mínimos; invariância de contabilidade.
-
-**Fontes:**
-- https://aave.com/docs/developers/smart-contracts/pool
-- https://docs.openzeppelin.com/contracts/5.x/erc4626#inflation-attack
 
 [↑ Índice](#indice)
 ---
@@ -19533,10 +16902,6 @@
 
 **Remediação:** Binding de chainId; nonces por cadeia; validar domínio.
 
-**Fontes:**
-- https://eips.ethereum.org/EIPS/eip-3009
-- https://eips.ethereum.org/EIPS/eip-712
-
 [↑ Índice](#indice)
 ---
 
@@ -19560,10 +16925,6 @@
 **Variantes:** Signature replay (prior), 1271 (prior).
 
 **Remediação:** Allowlist de forwarder; ERC2771Context; validar.
-
-**Fontes:**
-- https://eips.ethereum.org/EIPS/eip-2771
-- https://docs.openzeppelin.com/contracts/5.x/api/metatx
 
 [↑ Índice](#indice)
 ---
@@ -19589,10 +16950,6 @@
 
 **Remediação:** Allowances mínimas; expiração curta; revogar.
 
-**Fontes:**
-- https://github.com/Uniswap/permit2
-- https://blog.uniswap.org/permit2-and-universal-router
-
 [↑ Índice](#indice)
 ---
 
@@ -19616,10 +16973,6 @@
 **Variantes:** Selector clash (prior), diamond storage (prior).
 
 **Remediação:** Controlar DiamondCut; checar colisões; governança.
-
-**Fontes:**
-- https://eips.ethereum.org/EIPS/eip-2535
-- https://github.com/mudgen/diamond-3-hardhat
 
 [↑ Índice](#indice)
 ---
@@ -19645,10 +16998,6 @@
 
 **Remediação:** Restringir _authorizeUpgrade; _disableInitializers; auditar.
 
-**Fontes:**
-- https://docs.openzeppelin.com/contracts/5.x/api/proxy#UUPSUpgradeable
-- https://eips.ethereum.org/EIPS/eip-1822
-
 [↑ Índice](#indice)
 ---
 
@@ -19672,10 +17021,6 @@
 **Variantes:** Diamond storage (prior), slot collision (prior-h2).
 
 **Remediação:** Reservar __gap; validar layout entre versões.
-
-**Fontes:**
-- https://docs.openzeppelin.com/upgrades-plugins/writing-upgradeable#storage-gaps
-- https://docs.openzeppelin.com/contracts/5.x/upgradeable
 
 [↑ Índice](#indice)
 ---
@@ -19701,10 +17046,6 @@
 
 **Remediação:** Paginação; pull; limites por chamada; caps.
 
-**Fontes:**
-- https://consensys.github.io/smart-contract-best-practices/
-- https://swcregistry.io/docs/SWC-128/
-
 [↑ Índice](#indice)
 ---
 
@@ -19728,10 +17069,6 @@
 **Variantes:** prevrandao bias (abaixo), weak PRNG (prior).
 
 **Remediação:** Usar block.number/janelas amplas; não depender de segundos.
-
-**Fontes:**
-- https://swcregistry.io/docs/SWC-116/
-- https://consensys.github.io/smart-contract-best-practices/
 
 [↑ Índice](#indice)
 ---
@@ -19757,10 +17094,6 @@
 
 **Remediação:** Chainlink VRF; commit-reveal; não usar prevrandao.
 
-**Fontes:**
-- https://eips.ethereum.org/EIPS/eip-4399
-- https://docs.chain.link/vrf
-
 [↑ Índice](#indice)
 ---
 
@@ -19784,10 +17117,6 @@
 **Variantes:** Borrow cap (prior), accounting (prior).
 
 **Remediação:** Usar API correta; separar papéis; invariantes.
-
-**Fontes:**
-- https://docs.compound.finance/
-- https://github.com/compound-finance/comet
 
 [↑ Índice](#indice)
 ---
@@ -19813,10 +17142,6 @@
 
 **Remediação:** Garantir checks finais robustos; invariantes; auditar.
 
-**Fontes:**
-- https://evc.wtf/
-- https://github.com/euler-xyz/ethereum-vault-connector
-
 [↑ Índice](#indice)
 ---
 
@@ -19840,10 +17165,6 @@
 **Variantes:** Oracle manip (prior), liquid staking rate (prior-h5).
 
 **Remediação:** Oráculos robustos; limites; TWAP; caps.
-
-**Fontes:**
-- https://github.com/gmx-io/gmx-synthetics
-- https://chain.link/education-hub/market-manipulation-vs-oracle-exploits
 
 [↑ Índice](#indice)
 ---
@@ -19869,10 +17190,6 @@
 
 **Remediação:** Validar event.origin; allowlist; não confiar no conteúdo.
 
-**Fontes:**
-- https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html
-- https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage
-
 [↑ Índice](#indice)
 ---
 
@@ -19896,10 +17213,6 @@
 **Variantes:** HTTP request smuggling (prior), parameter pollution (prior).
 
 **Remediação:** Rejeitar duplicatas; parser único; normalizar antes.
-
-**Fontes:**
-- https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html
-- https://bishopfox.com/blog/json-interoperability-vulnerabilities
 
 [↑ Índice](#indice)
 ---
@@ -19925,10 +17238,6 @@
 
 **Remediação:** Uso único; invalidar em troca de senha/e-mail; TTL curto.
 
-**Fontes:**
-- https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html
-- https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/06-Session_Management_Testing/09-Testing_for_Weak_Password_Change_or_Reset_Functionalities
-
 [↑ Índice](#indice)
 ---
 
@@ -19952,10 +17261,6 @@
 **Variantes:** Web cache poisoning (prior), cache key normalization (prior).
 
 **Remediação:** no-store em rotas privadas; normalizar caminho; keying correto.
-
-**Fontes:**
-- https://portswigger.net/web-security/web-cache-deception
-- https://portswigger.net/web-security/web-cache-poisoning
 
 [↑ Índice](#indice)
 ---
@@ -19981,10 +17286,6 @@
 
 **Remediação:** Normalizar para punycode; comparar canonicamente; allowlist estrita.
 
-**Fontes:**
-- https://en.wikipedia.org/wiki/IDN_homograph_attack
-- https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html
-
 [↑ Índice](#indice)
 ---
 
@@ -20008,10 +17309,6 @@
 **Variantes:** m-of-n threshold (prior), light client spoof (prior-h3).
 
 **Remediação:** Checar quorum/conjunto atual; rejeitar duplicatas; auditar.
-
-**Fontes:**
-- https://docs.wormhole.com/wormhole/explore-wormhole/vaa
-- https://github.com/wormhole-foundation/wormhole
 
 [↑ Índice](#indice)
 ---
@@ -20037,10 +17334,6 @@
 
 **Remediação:** Calibrar bond/janela; escalonamento; incentivos.
 
-**Fontes:**
-- https://docs.uma.xyz/developers/optimistic-oracle
-- https://github.com/UMAprotocol/protocol
-
 [↑ Índice](#indice)
 ---
 
@@ -20064,10 +17357,6 @@
 **Variantes:** UUPS takeover (prior-h7), program id falso (prior).
 
 **Remediação:** Verificar authority renunciada/timelock; avaliar risco.
-
-**Fontes:**
-- https://docs.anza.xyz/cli/examples/deploy-a-program
-- https://github.com/coral-xyz/sealevel-attacks
 
 [↑ Índice](#indice)
 ---
@@ -20093,10 +17382,6 @@
 
 **Remediação:** Restringir AllowMessages; allowlist; revisar host params.
 
-**Fontes:**
-- https://tutorials.cosmos.network/academy/3-ibc/
-- https://ibc.cosmos.network/main/apps/interchain-accounts/overview.html
-
 [↑ Índice](#indice)
 ---
 
@@ -20120,10 +17405,6 @@
 **Variantes:** ERC-4626 rounding (prior-h5), fee switch (prior).
 
 **Remediação:** High-water mark; cobrar só sobre ganho líquido; testes.
-
-**Fontes:**
-- https://eips.ethereum.org/EIPS/eip-4626
-- https://docs.openzeppelin.com/contracts/5.x/erc4626
 
 [↑ Índice](#indice)
 ---
@@ -20149,10 +17430,6 @@
 
 **Remediação:** Restringir transferência/posse da cap; auditar fluxo.
 
-**Fontes:**
-- https://docs.sui.io/concepts/sui-move-concepts
-- https://move-language.github.io/move/
-
 [↑ Índice](#indice)
 ---
 
@@ -20176,10 +17453,6 @@
 **Variantes:** EIP-712 replay (prior-h7), vote delegation (prior).
 
 **Remediação:** Binding de proposta/space/chain; validar poder no snapshot.
-
-**Fontes:**
-- https://docs.snapshot.box/
-- https://eips.ethereum.org/EIPS/eip-712
 
 [↑ Índice](#indice)
 ---
@@ -20205,10 +17478,6 @@
 
 **Remediação:** Curva/oráculo robustos; limites perto da maturidade; auditar.
 
-**Fontes:**
-- https://docs.pendle.finance/
-- https://github.com/pendle-finance/pendle-core-v2-public
-
 [↑ Índice](#indice)
 ---
 
@@ -20232,10 +17501,6 @@
 **Variantes:** Argument injection (prior), delegatecall returndata (prior-h6).
 
 **Remediação:** Allowlist de alvos; não repassar calldata bruta; auditar.
-
-**Fontes:**
-- https://consensys.github.io/smart-contract-best-practices/
-- https://blog.openzeppelin.com/reentrancy-after-istanbul
 
 [↑ Índice](#indice)
 ---
@@ -20261,10 +17526,6 @@
 
 **Remediação:** Validar pool e initiator; guard; ERC-3156 corretamente.
 
-**Fontes:**
-- https://eips.ethereum.org/EIPS/eip-3156
-- https://aave.com/docs
-
 [↑ Índice](#indice)
 ---
 
@@ -20288,10 +17549,6 @@
 **Variantes:** Social recovery (prior-h6), delegatecall (prior-h6).
 
 **Remediação:** Revisar módulos/guards; mínimos privilégios; auditar.
-
-**Fontes:**
-- https://docs.safe.global/advanced/smart-account-modules
-- https://github.com/safe-global/safe-smart-account
 
 [↑ Índice](#indice)
 ---
@@ -20317,10 +17574,6 @@
 
 **Remediação:** Validar router+chain selector+sender; allowlist.
 
-**Fontes:**
-- https://docs.chain.link/ccip/concepts
-- https://github.com/smartcontractkit/ccip
-
 [↑ Índice](#indice)
 ---
 
@@ -20344,10 +17597,6 @@
 **Variantes:** CCIP source (feito), oracle+relayer collusion (prior).
 
 **Remediação:** Validar endpoint + peer; setPeer; allowlist.
-
-**Fontes:**
-- https://docs.layerzero.network/v2/developers/evm/oapp/overview
-- https://github.com/LayerZero-Labs/LayerZero-v2
 
 [↑ Índice](#indice)
 ---
@@ -20373,10 +17622,6 @@
 
 **Remediação:** Janelas amplas; usar épocas; não depender de granularidade fina.
 
-**Fontes:**
-- https://docs.sui.io/concepts/object-model
-- https://move-language.github.io/move/
-
 [↑ Índice](#indice)
 ---
 
@@ -20400,10 +17645,6 @@
 **Variantes:** Governance flash (prior-h4), timelock grace (prior).
 
 **Remediação:** Revalidar condições na execução; cancelar; grace window.
-
-**Fontes:**
-- https://docs.openzeppelin.com/contracts/5.x/api/governance#TimelockController
-- https://docs.openzeppelin.com/contracts/5.x/governance
 
 [↑ Índice](#indice)
 ---
@@ -20429,10 +17670,6 @@
 
 **Remediação:** Rastrear redelegações; aplicar slashing retroativo; janelas.
 
-**Fontes:**
-- https://github.com/cosmos/cosmos-sdk/tree/main/x/staking
-- https://github.com/cosmos/cosmos-sdk/tree/main/x/slashing
-
 [↑ Índice](#indice)
 ---
 
@@ -20456,10 +17693,6 @@
 **Variantes:** Owner check (prior), ATA não validada (prior-h1).
 
 **Remediação:** Usar has_one/constraints; validar relações.
-
-**Fontes:**
-- https://www.anchor-lang.com/docs/account-constraints
-- https://github.com/coral-xyz/sealevel-attacks
 
 [↑ Índice](#indice)
 ---
@@ -20485,10 +17718,6 @@
 
 **Remediação:** zero_init correto; limpar novos bytes; validar.
 
-**Fontes:**
-- https://www.anchor-lang.com/docs/account-constraints
-- https://github.com/coral-xyz/sealevel-attacks
-
 [↑ Índice](#indice)
 ---
 
@@ -20512,10 +17741,6 @@
 **Variantes:** EIP-712 replay (prior-h7), signature replay (prior).
 
 **Remediação:** Binding de chain/zone/conduit; nonce/counter; validar.
-
-**Fontes:**
-- https://docs.opensea.io/docs/seaport
-- https://github.com/ProjectOpenSea/seaport
 
 [↑ Índice](#indice)
 ---
@@ -20541,10 +17766,6 @@
 
 **Remediação:** Autorizar só código auditado; não assumir EOA sem code; avisar.
 
-**Fontes:**
-- https://eips.ethereum.org/EIPS/eip-7702
-- https://eip7702.io/
-
 [↑ Índice](#indice)
 ---
 
@@ -20568,10 +17789,6 @@
 **Variantes:** Non-determinism (prior-h1), reentrancy (prior).
 
 **Remediação:** Tratar Err no reply; evitar commit precoce; testes.
-
-**Fontes:**
-- https://docs.cosmwasm.com/docs/smart-contracts/message/submessage
-- https://docs.cosmwasm.com/docs/smart-contracts/security
 
 [↑ Índice](#indice)
 ---
@@ -20597,10 +17814,6 @@
 
 **Remediação:** TWAP longo; checar liquidez/profundidade; múltiplas fontes.
 
-**Fontes:**
-- https://docs.uniswap.org/concepts/protocol/oracle
-- https://blog.uniswap.org/uniswap-v3-oracles
-
 [↑ Índice](#indice)
 ---
 
@@ -20624,10 +17837,6 @@
 **Variantes:** Cosmos gas DoS (prior-h1), unbounded loop (prior).
 
 **Remediação:** Paginar; limitar contas; ComputeBudget; design incremental.
-
-**Fontes:**
-- https://docs.anza.xyz/
-- https://github.com/coral-xyz/sealevel-attacks
 
 [↑ Índice](#indice)
 ---
@@ -20653,10 +17862,6 @@
 
 **Remediação:** Exigir proof-of-possession; mensagens distintas; auditar.
 
-**Fontes:**
-- https://eprint.iacr.org/2018/483
-- https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-bls-signature-05
-
 [↑ Índice](#indice)
 ---
 
@@ -20680,10 +17885,6 @@
 **Variantes:** Rogue key (feito), non-canonical encoding (prior).
 
 **Remediação:** Subgroup check; validar pontos; usar libs auditadas.
-
-**Fontes:**
-- https://eips.ethereum.org/EIPS/eip-2537
-- https://hackmd.io/@benjaminion/bls12-381
 
 [↑ Índice](#indice)
 ---
@@ -20709,10 +17910,6 @@
 
 **Remediação:** Vincular z (transcript/FS); validar; auditar.
 
-**Fontes:**
-- https://dankradfeist.de/ethereum/2020/06/16/kate-polynomial-commitments.html
-- https://eprint.iacr.org/2019/953
-
 [↑ Índice](#indice)
 ---
 
@@ -20736,10 +17933,6 @@
 **Variantes:** Under-constrained (prior), KZG ponto (feito).
 
 **Remediação:** Comprometer tabela; vincular no transcript; auditar.
-
-**Fontes:**
-- https://eprint.iacr.org/2020/315
-- https://zcash.github.io/halo2/design/proving-system/lookup.html
 
 [↑ Índice](#indice)
 ---
@@ -20765,10 +17958,6 @@
 
 **Remediação:** Usar <== /adicionar constraints; ferramentas de análise (circomspect).
 
-**Fontes:**
-- https://github.com/iden3/circom
-- https://github.com/trailofbits/circomspect
-
 [↑ Índice](#indice)
 ---
 
@@ -20792,10 +17981,6 @@
 **Variantes:** zk recursion (prior), under-constrained (prior).
 
 **Remediação:** Dimensionar queries/blowup; auditar parâmetros; margem.
-
-**Fontes:**
-- https://eprint.iacr.org/2018/046
-- https://aszepieniec.github.io/stark-anatomy/
 
 [↑ Índice](#indice)
 ---
@@ -20821,10 +18006,6 @@
 
 **Remediação:** VSS verificável; abortar em inconsistência; auditar MPC.
 
-**Fontes:**
-- https://eprint.iacr.org/2020/540
-- https://eprint.iacr.org/2019/114
-
 [↑ Índice](#indice)
 ---
 
@@ -20848,10 +18029,6 @@
 **Variantes:** zk field overflow (prior), nullifier binding (prior).
 
 **Remediação:** Usar parâmetros de referência; auditar implementação.
-
-**Fontes:**
-- https://eprint.iacr.org/2019/458
-- https://www.poseidon-hash.info/
 
 [↑ Índice](#indice)
 ---
@@ -20877,10 +18054,6 @@
 
 **Remediação:** Geradores NUMS/independentes; verificar derivação.
 
-**Fontes:**
-- https://eprint.iacr.org/2017/1066
-- https://en.wikipedia.org/wiki/Commitment_scheme#A_perfectly_binding_scheme_based_on_the_discrete_log_problem
-
 [↑ Índice](#indice)
 ---
 
@@ -20904,10 +18077,6 @@
 **Variantes:** Proof malleability (prior), nullifier (prior).
 
 **Remediação:** Deduplicar por nullifier/inputs; não pela prova.
-
-**Fontes:**
-- https://eprint.iacr.org/2016/260
-- https://github.com/0xPARC/zk-bug-tracker
 
 [↑ Índice](#indice)
 ---
@@ -20933,10 +18102,6 @@
 
 **Remediação:** Validar ponto on-curve/subgrupo; chaves efêmeras.
 
-**Fontes:**
-- https://eprint.iacr.org/2015/1018
-- https://safecurves.cr.yp.to/
-
 [↑ Índice](#indice)
 ---
 
@@ -20960,10 +18125,6 @@
 **Variantes:** Merkle proof reuse (prior), nullifier (prior).
 
 **Remediação:** Limitar janela de raízes; validar frescura; nullifiers.
-
-**Fontes:**
-- https://github.com/0xPARC/zk-bug-tracker
-- https://docs.semaphore.pse.dev/
 
 [↑ Índice](#indice)
 ---
@@ -20989,10 +18150,6 @@
 
 **Remediação:** Parametrizar bandas; limitar oscilação; monitorar.
 
-**Fontes:**
-- https://github.com/curvefi/curve-stablecoin
-- https://resources.curve.finance/
-
 [↑ Índice](#indice)
 ---
 
@@ -21016,10 +18173,6 @@
 **Variantes:** Funding rate (prior-h5), PSM arbitrage (prior).
 
 **Remediação:** Repassar custo de hedge; limites; circuit breakers.
-
-**Fontes:**
-- https://docs.ethena.fi/
-- https://chain.link/education-hub/stablecoins
 
 [↑ Índice](#indice)
 ---
@@ -21045,10 +18198,6 @@
 
 **Remediação:** Usar/allowlistar mercados auditados; validar parâmetros.
 
-**Fontes:**
-- https://docs.morpho.org/
-- https://github.com/morpho-org/morpho-blue
-
 [↑ Índice](#indice)
 ---
 
@@ -21072,10 +18221,6 @@
 **Variantes:** Oracle manip (prior), Morpho Blue (feito).
 
 **Remediação:** Entender mecânica de buckets; limites; monitorar.
-
-**Fontes:**
-- https://www.ajna.finance/pdf/Ajna_Protocol_Whitepaper_01-11-2024.pdf
-- https://github.com/ajna-finance/contracts
 
 [↑ Índice](#indice)
 ---
@@ -21101,10 +18246,6 @@
 
 **Remediação:** Taxas dinâmicas; oráculos robustos; limites de skew.
 
-**Fontes:**
-- https://docs.synthetix.io/
-- https://blog.synthetix.io/
-
 [↑ Índice](#indice)
 ---
 
@@ -21128,10 +18269,6 @@
 **Variantes:** Gauge last-minute (prior), liquidation lag (prior).
 
 **Remediação:** Período mínimo; snapshot; incentivos.
-
-**Fontes:**
-- https://docs.liquity.org/
-- https://github.com/liquity/dev
 
 [↑ Índice](#indice)
 ---
@@ -21157,10 +18294,6 @@
 
 **Remediação:** Taxas/filas; limites de resgate; monitorar peg.
 
-**Fontes:**
-- https://alchemix-finance.gitbook.io/user-docs/
-- https://github.com/alchemix-finance/v2-foundry
-
 [↑ Índice](#indice)
 ---
 
@@ -21184,10 +18317,6 @@
 **Variantes:** DEX router arbitrary call (prior-h10), argument injection (prior).
 
 **Remediação:** Allowlist estrita; validar seletores/alvos; auditar adapters.
-
-**Fontes:**
-- https://docs.gearbox.finance/
-- https://github.com/Gearbox-protocol/core-v3
 
 [↑ Índice](#indice)
 ---
@@ -21213,10 +18342,6 @@
 
 **Remediação:** Liquidez mínima; oráculo; limites perto do vencimento.
 
-**Fontes:**
-- https://docs.notional.finance/
-- https://github.com/notional-finance/contracts-v3
-
 [↑ Índice](#indice)
 ---
 
@@ -21240,10 +18365,6 @@
 **Variantes:** Options settlement (prior-h5), oracle manip (prior).
 
 **Remediação:** TWAP/oráculo robusto; janelas; limites.
-
-**Fontes:**
-- https://docs.ribbon.finance/
-- https://chain.link/education-hub/market-manipulation-vs-oracle-exploits
 
 [↑ Índice](#indice)
 ---
@@ -21269,10 +18390,6 @@
 
 **Remediação:** Limites; suavização; anti-concentração; monitorar.
 
-**Fontes:**
-- https://docs.tokemak.xyz/
-- https://resources.curve.finance/
-
 [↑ Índice](#indice)
 ---
 
@@ -21296,10 +18413,6 @@
 **Variantes:** Withdrawal queue (prior), accounting (prior).
 
 **Remediação:** Marcar a mercado; lockups; filas justas.
-
-**Fontes:**
-- https://maplefinance.gitbook.io/maple/
-- https://github.com/maple-labs/maple-core-v2
 
 [↑ Índice](#indice)
 ---
@@ -21325,10 +18438,6 @@
 
 **Remediação:** Vesting adequado; desconto dinâmico; limites.
 
-**Fontes:**
-- https://docs.olympusdao.finance/
-- https://consensys.github.io/smart-contract-best-practices/
-
 [↑ Índice](#indice)
 ---
 
@@ -21352,10 +18461,6 @@
 **Variantes:** Rebasing accounting (prior), fee-on-transfer (prior-h2).
 
 **Remediação:** Usar wrapper não-rebasing; medir saldo real; allowlist.
-
-**Fontes:**
-- https://docs.openzeppelin.com/contracts/5.x/erc20
-- https://github.com/d-xo/weird-erc20
 
 [↑ Índice](#indice)
 ---
@@ -21381,10 +18486,6 @@
 
 **Remediação:** Accrual contínuo; por tempo; checkpoints robustos.
 
-**Fontes:**
-- https://docs.convexfinance.com/
-- https://github.com/aurafinance/aura-contracts
-
 [↑ Índice](#indice)
 ---
 
@@ -21408,10 +18509,6 @@
 **Variantes:** Perp funding (prior-h5), options settlement (prior-h5).
 
 **Remediação:** Oráculo de índice; limites; bandas de preço.
-
-**Fontes:**
-- https://github.com/perpetual-protocol/perp-curie-contract
-- https://chain.link/education-hub/market-manipulation-vs-oracle-exploits
 
 [↑ Índice](#indice)
 ---
@@ -21437,10 +18534,6 @@
 
 **Remediação:** Permit por transação; minShares; vincular receiver.
 
-**Fontes:**
-- https://eips.ethereum.org/EIPS/eip-4626
-- https://docs.openzeppelin.com/contracts/5.x/erc4626
-
 [↑ Índice](#indice)
 ---
 
@@ -21464,10 +18557,6 @@
 **Variantes:** Honeypot token (prior), freeze authority (prior-h5).
 
 **Remediação:** Allowlist de extensões/mints; validar hook; auditar.
-
-**Fontes:**
-- https://spl.solana.com/token-2022/extensions#transfer-hook
-- https://github.com/coral-xyz/sealevel-attacks
 
 [↑ Índice](#indice)
 ---
@@ -21493,10 +18582,6 @@
 
 **Remediação:** Medir saldo efetivo; validar extensões/estado; allowlist.
 
-**Fontes:**
-- https://spl.solana.com/token-2022/extensions
-- https://github.com/coral-xyz/sealevel-attacks
-
 [↑ Índice](#indice)
 ---
 
@@ -21520,10 +18605,6 @@
 **Variantes:** Signature replay (prior), nonce 2D (prior-h3).
 
 **Remediação:** Validar estado on-chain; idempotência; invalidar nonce.
-
-**Fontes:**
-- https://docs.anza.xyz/
-- https://github.com/coral-xyz/sealevel-attacks
 
 [↑ Índice](#indice)
 ---
@@ -21549,10 +18630,6 @@
 
 **Remediação:** Validar contas resolvidas; ALTs confiáveis; constraints.
 
-**Fontes:**
-- https://docs.anza.xyz/
-- https://github.com/coral-xyz/sealevel-attacks
-
 [↑ Índice](#indice)
 ---
 
@@ -21576,10 +18653,6 @@
 **Variantes:** Sui capability leak (prior-h9), OTW (new).
 
 **Remediação:** Seguir padrão OTW; não expor construtores; auditar.
-
-**Fontes:**
-- https://move-book.com/programmability/one-time-witness.html
-- https://move-language.github.io/move/
 
 [↑ Índice](#indice)
 ---
@@ -21605,10 +18678,6 @@
 
 **Remediação:** Consumir só mediante cumprimento; auditar rotas.
 
-**Fontes:**
-- https://move-book.com/programmability/hot-potato-pattern.html
-- https://move-language.github.io/move/
-
 [↑ Índice](#indice)
 ---
 
@@ -21632,10 +18701,6 @@
 **Variantes:** PDA seeds collision (feito), slot collision (prior-h2).
 
 **Remediação:** Chaves tipadas; namespacing; validar.
-
-**Fontes:**
-- https://docs.sui.io/concepts/dynamic-fields
-- https://move-language.github.io/move/
 
 [↑ Índice](#indice)
 ---
@@ -21661,10 +18726,6 @@
 
 **Remediação:** Padrões não-abortáveis; seguir guia de randomness; auditar.
 
-**Fontes:**
-- https://aptos.dev/en/build/smart-contracts/randomness
-- https://github.com/aptos-labs/aptos-core
-
 [↑ Índice](#indice)
 ---
 
@@ -21688,10 +18749,6 @@
 **Variantes:** Coin rounding (prior-h4), accounting (prior).
 
 **Remediação:** Ler saldo agregado correto; tratar migração; auditar.
-
-**Fontes:**
-- https://aptos.dev/en/build/smart-contracts/fungible-asset
-- https://github.com/aptos-labs/aptos-core
 
 [↑ Índice](#indice)
 ---
@@ -21717,10 +18774,6 @@
 
 **Remediação:** Guardar/descartar refs; princípio do menor poder; auditar.
 
-**Fontes:**
-- https://aptos.dev/en/build/smart-contracts/objects
-- https://github.com/aptos-labs/aptos-core
-
 [↑ Índice](#indice)
 ---
 
@@ -21744,10 +18797,6 @@
 **Variantes:** Type cosplay (prior), Move abilities (prior).
 
 **Remediação:** Phantom types/witness; restringir T; auditar.
-
-**Fontes:**
-- https://move-language.github.io/move/generics.html
-- https://move-language.github.io/move/abilities.html
 
 [↑ Índice](#indice)
 ---
@@ -21773,10 +18822,6 @@
 
 **Remediação:** CEI; finalizar estado antes de CPI; guards.
 
-**Fontes:**
-- https://www.anchor-lang.com/docs/cross-program-invocations
-- https://github.com/coral-xyz/sealevel-attacks
-
 [↑ Índice](#indice)
 ---
 
@@ -21800,10 +18845,6 @@
 **Variantes:** Coin rounding (prior-h4), dynamic field (feito).
 
 **Remediação:** Basear em valor agregado; não contar objetos; auditar.
-
-**Fontes:**
-- https://docs.sui.io/standards/coin
-- https://docs.sui.io/concepts/tokenomics/gas-in-sui
 
 [↑ Índice](#indice)
 ---
@@ -21829,10 +18870,6 @@
 
 **Remediação:** Checar feed de uptime + grace period; staleness.
 
-**Fontes:**
-- https://docs.chain.link/data-feeds/l2-sequencer-feeds
-- https://chain.link/education-hub/market-manipulation-vs-oracle-exploits
-
 [↑ Índice](#indice)
 ---
 
@@ -21856,10 +18893,6 @@
 **Variantes:** Oracle staleness (prior), uptime (feito).
 
 **Remediação:** Usar latestRoundData; validar updatedAt/round; staleness.
-
-**Fontes:**
-- https://docs.chain.link/data-feeds/api-reference
-- https://chain.link/education-hub/market-manipulation-vs-oracle-exploits
 
 [↑ Índice](#indice)
 ---
@@ -21885,10 +18918,6 @@
 
 **Remediação:** Normalizar por decimals(); testes de unidade; revisão.
 
-**Fontes:**
-- https://docs.chain.link/data-feeds/api-reference
-- https://consensys.github.io/smart-contract-best-practices/
-
 [↑ Índice](#indice)
 ---
 
@@ -21912,10 +18941,6 @@
 **Variantes:** Tick oracle (prior-h11), flash loan oracle (prior).
 
 **Remediação:** Exigir cardinalidade; janela ampla; múltiplas fontes.
-
-**Fontes:**
-- https://docs.uniswap.org/concepts/protocol/oracle
-- https://blog.uniswap.org/uniswap-v3-oracles
 
 [↑ Índice](#indice)
 ---
@@ -21941,10 +18966,6 @@
 
 **Remediação:** Ordenar/idempotência de mensagens; reconciliar; auditar.
 
-**Fontes:**
-- https://stargateprotocol.gitbook.io/stargate/
-- https://ethereum.org/en/developers/docs/bridges/
-
 [↑ Índice](#indice)
 ---
 
@@ -21968,10 +18989,6 @@
 **Variantes:** Stargate credits (feito), message replay (prior).
 
 **Remediação:** Ordem estrita; sequência contígua; validar dependências.
-
-**Fontes:**
-- https://ethereum.org/en/developers/docs/bridges/
-- https://github.com/sigp/solidity-security-blog
 
 [↑ Índice](#indice)
 ---
@@ -21997,10 +19014,6 @@
 
 **Remediação:** ISM robusto; threshold adequado; revisar config.
 
-**Fontes:**
-- https://docs.hyperlane.xyz/docs/protocol/ISM/modular-security
-- https://github.com/hyperlane-xyz/hyperlane-monorepo
-
 [↑ Índice](#indice)
 ---
 
@@ -22024,10 +19037,6 @@
 **Variantes:** L2 deposit replay (prior-h1), forced inclusion (prior-h4).
 
 **Remediação:** Tratar falha de redeem; idempotência; monitorar tickets.
-
-**Fontes:**
-- https://docs.arbitrum.io/how-arbitrum-works/l1-to-l2-messaging
-- https://docs.arbitrum.io/
 
 [↑ Índice](#indice)
 ---
@@ -22053,10 +19062,6 @@
 
 **Remediação:** Bandas/limites; não repassar L1 fee cru; auditar.
 
-**Fontes:**
-- https://docs.optimism.io/stack/transactions/fees
-- https://docs.optimism.io/
-
 [↑ Índice](#indice)
 ---
 
@@ -22080,10 +19085,6 @@
 **Variantes:** Forced inclusion (prior-h4), DoS (prior).
 
 **Remediação:** Precificar/limitar a fila; priorização justa.
-
-**Fontes:**
-- https://docs.zksync.io/zksync-protocol
-- https://docs.zksync.io/
 
 [↑ Índice](#indice)
 ---
@@ -22109,10 +19110,6 @@
 
 **Remediação:** Preferir DA on-chain; fallback; incentivos ao DAC.
 
-**Fontes:**
-- https://ethereum.org/en/developers/docs/scaling/validium/
-- https://l2beat.com/scaling/summary
-
 [↑ Índice](#indice)
 ---
 
@@ -22136,10 +19133,6 @@
 **Variantes:** Decimais mismatch (feito), new listing (prior-h11).
 
 **Remediação:** Verificar description/par; testes; revisão de config.
-
-**Fontes:**
-- https://docs.chain.link/data-feeds
-- https://chain.link/education-hub/market-manipulation-vs-oracle-exploits
 
 [↑ Índice](#indice)
 ---
@@ -22165,10 +19158,6 @@
 
 **Remediação:** Medir delta real; allowlist de tokens; auditar.
 
-**Fontes:**
-- https://github.com/d-xo/weird-erc20
-- https://ethereum.org/en/developers/docs/bridges/
-
 [↑ Índice](#indice)
 ---
 
@@ -22192,10 +19181,6 @@
 **Variantes:** VAA quorum (prior-h9), ISM (feito).
 
 **Remediação:** Threshold robusto; anti-replay; comandos únicos; auditar.
-
-**Fontes:**
-- https://docs.axelar.dev/learn/network/flow
-- https://github.com/axelarnetwork/axelar-cgp-solidity
 
 [↑ Índice](#indice)
 ---
@@ -22221,10 +19206,6 @@
 
 **Remediação:** DOMPurify atualizado; evitar innerHTML; Trusted Types.
 
-**Fontes:**
-- https://cure53.de/fp170.pdf
-- https://github.com/cure53/DOMPurify
-
 [↑ Índice](#indice)
 ---
 
@@ -22248,10 +19229,6 @@
 **Variantes:** CT logs recon (prior), DNS rebinding (prior).
 
 **Remediação:** Remover registros pendentes; monitorar DNS; claim de recursos.
-
-**Fontes:**
-- https://book.hacktricks.xyz/pentesting-web/domain-subdomain-takeover
-- https://github.com/EdOverflow/can-i-take-over-xyz
 
 [↑ Índice](#indice)
 ---
@@ -22277,10 +19254,6 @@
 
 **Remediação:** Não avaliar input como SpEL; SimpleEvaluationContext; validar.
 
-**Fontes:**
-- https://docs.spring.io/spring-framework/reference/core/expressions.html
-- https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_Cheat_Sheet.html
-
 [↑ Índice](#indice)
 ---
 
@@ -22304,10 +19277,6 @@
 **Variantes:** SpEL (feito), EL injection (prior).
 
 **Remediação:** Atualizar framework; sandbox; validar parâmetros.
-
-**Fontes:**
-- https://cwe.mitre.org/data/definitions/917.html
-- https://owasp.org/www-community/vulnerabilities/Expression_Language_Injection
 
 [↑ Índice](#indice)
 ---
@@ -22333,10 +19302,6 @@
 
 **Remediação:** Evitar BinaryFormatter; allowlist de tipos; serializadores seguros.
 
-**Fontes:**
-- https://learn.microsoft.com/en-us/dotnet/standard/serialization/binaryformatter-security-guide
-- https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html
-
 [↑ Índice](#indice)
 ---
 
@@ -22360,10 +19325,6 @@
 **Variantes:** BOLA/IDOR (prior), excessive data exposure (prior).
 
 **Remediação:** Allowlist de campos; DTOs; strong params; validar.
-
-**Fontes:**
-- https://cheatsheetseries.owasp.org/cheatsheets/Mass_Assignment_Cheat_Sheet.html
-- https://owasp.org/API-Security/editions/2023/en/0xa3-broken-object-property-level-authorization/
 
 [↑ Índice](#indice)
 ---
@@ -22389,10 +19350,6 @@
 
 **Remediação:** Validar alvo; não exportar; checar permissões.
 
-**Fontes:**
-- https://developer.android.com/privacy-and-security/risks/intent-redirection
-- https://developer.android.com/guide/components/intents-filters
-
 [↑ Índice](#indice)
 ---
 
@@ -22416,10 +19373,6 @@
 **Variantes:** UUPS takeover (prior-h7), program upgrade authority (prior-h9).
 
 **Remediação:** Remover/limitar admin; multisig/timelock; proteger migrate.
-
-**Fontes:**
-- https://docs.cosmwasm.com/docs/smart-contracts/migration
-- https://docs.cosmwasm.com/docs/smart-contracts/security
 
 [↑ Índice](#indice)
 ---
@@ -22445,10 +19398,6 @@
 
 **Remediação:** IDs únicos por contexto; mapear estado pendente; auditar.
 
-**Fontes:**
-- https://docs.cosmwasm.com/docs/smart-contracts/message/submessage
-- https://docs.cosmwasm.com/docs/smart-contracts/security
-
 [↑ Índice](#indice)
 ---
 
@@ -22472,10 +19421,6 @@
 **Variantes:** Cosmos gas DoS (prior-h1), GraphQL depth (prior-i5).
 
 **Remediação:** Paginar; limitar; timeouts no RPC; design incremental.
-
-**Fontes:**
-- https://docs.cosmwasm.com/docs/smart-contracts/query
-- https://docs.cosmwasm.com/docs/smart-contracts/security
 
 [↑ Índice](#indice)
 ---
@@ -22501,10 +19446,6 @@
 
 **Remediação:** Padrão pull; isolar falha; validar destinos.
 
-**Fontes:**
-- https://github.com/cosmos/cosmos-sdk/tree/main/x/bank
-- https://docs.cosmwasm.com/docs/smart-contracts/security
-
 [↑ Índice](#indice)
 ---
 
@@ -22528,10 +19469,6 @@
 **Variantes:** IBC timeout (prior), IBC ordered channel (prior-h12).
 
 **Remediação:** Roteamento de refund robusto; timeouts; testes multi-hop.
-
-**Fontes:**
-- https://github.com/cosmos/ibc-apps/tree/main/middleware/packet-forward-middleware
-- https://ibc.cosmos.network/main/apps/transfer/overview.html
 
 [↑ Índice](#indice)
 ---
@@ -22557,10 +19494,6 @@
 
 **Remediação:** Limiares robustos; períodos de decisão; revisar política.
 
-**Fontes:**
-- https://github.com/cosmos/cosmos-sdk
-- https://tutorials.cosmos.network/academy/2-cosmos-concepts/
-
 [↑ Índice](#indice)
 ---
 
@@ -22584,10 +19517,6 @@
 **Variantes:** Aptos SignerCapability (prior-h1), ICA scope (prior-h9).
 
 **Remediação:** Escopar claims corretamente; revisar inicialização de módulos.
-
-**Fontes:**
-- https://github.com/cosmos/ibc-go
-- https://ibc.cosmos.network/main/ibc/overview.html
 
 [↑ Índice](#indice)
 ---
@@ -22613,10 +19542,6 @@
 
 **Remediação:** Verificar assinaturas/quórum das extensions; validar.
 
-**Fontes:**
-- https://github.com/cosmos/cosmos-sdk
-- https://github.com/cosmos/cosmos-sdk/blob/main/docs/architecture/adr-064-abci-2.0.md
-
 [↑ Índice](#indice)
 ---
 
@@ -22640,10 +19565,6 @@
 **Variantes:** Redelegation slashing (prior-h10), feegrant abuse (prior).
 
 **Remediação:** Cobrir todos os fluxos; travar saídas; auditar vesting.
-
-**Fontes:**
-- https://github.com/cosmos/cosmos-sdk
-- https://github.com/cosmos/cosmos-sdk/tree/main/x/auth/vesting
 
 [↑ Índice](#indice)
 ---
@@ -22669,10 +19590,6 @@
 
 **Remediação:** Usar try_into; checar limites; tipos adequados.
 
-**Fontes:**
-- https://docs.cosmwasm.com/docs/smart-contracts/math
-- https://docs.cosmwasm.com/docs/smart-contracts/security
-
 [↑ Índice](#indice)
 ---
 
@@ -22696,10 +19613,6 @@
 **Variantes:** Liquid staking rate (prior-h5), gauge (prior).
 
 **Remediação:** Monitorar comissão; limites; diversificar validadores.
-
-**Fontes:**
-- https://github.com/cosmos/cosmos-sdk
-- https://github.com/cosmos/cosmos-sdk/tree/main/x/staking
 
 [↑ Índice](#indice)
 ---
@@ -22725,10 +19638,6 @@
 
 **Remediação:** Timeouts coerentes; margens; testar ambos os relógios.
 
-**Fontes:**
-- https://ibc.cosmos.network/main/ibc/overview.html
-- https://tutorials.cosmos.network/academy/3-ibc/
-
 [↑ Índice](#indice)
 ---
 
@@ -22752,10 +19661,6 @@
 **Variantes:** Safe module (prior-h10), session key (prior).
 
 **Remediação:** Allowlist/verificar módulos; limitar instalação; auditar.
-
-**Fontes:**
-- https://erc7579.com/
-- https://eips.ethereum.org/EIPS/eip-7579
 
 [↑ Índice](#indice)
 ---
@@ -22781,10 +19686,6 @@
 
 **Remediação:** Exigir low-s; dedup por nonce; libs corretas.
 
-**Fontes:**
-- https://github.com/ethereum/RIPs/blob/master/RIPS/rip-7212.md
-- https://datatracker.ietf.org/doc/html/rfc6979
-
 [↑ Índice](#indice)
 ---
 
@@ -22808,10 +19709,6 @@
 **Variantes:** Paymaster drain (prior), 63/64 OOG (prior-h2).
 
 **Remediação:** postOp robusto; limites; validar; monitorar depósito.
-
-**Fontes:**
-- https://eips.ethereum.org/EIPS/eip-4337
-- https://docs.stackup.sh/docs
 
 [↑ Índice](#indice)
 ---
@@ -22837,10 +19734,6 @@
 
 **Remediação:** Verificação sem efeitos; CEI; guard no consumidor.
 
-**Fontes:**
-- https://eips.ethereum.org/EIPS/eip-1271
-- https://consensys.github.io/smart-contract-best-practices/
-
 [↑ Índice](#indice)
 ---
 
@@ -22864,10 +19757,6 @@
 **Variantes:** CowSwap settlement (abaixo), sandwich (prior).
 
 **Remediação:** Regras de surplus; competição verificável; auditoria de solvers.
-
-**Fontes:**
-- https://docs.cow.fi/
-- https://www.flashbots.net/
 
 [↑ Índice](#indice)
 ---
@@ -22893,10 +19782,6 @@
 
 **Remediação:** Clearing verificável; fontes robustas; auditar solvers.
 
-**Fontes:**
-- https://docs.cow.fi/cow-protocol/concepts/introduction/batch-auctions
-- https://www.flashbots.net/
-
 [↑ Índice](#indice)
 ---
 
@@ -22920,10 +19805,6 @@
 **Variantes:** Oracle update sandwich (prior), backrun liquidation (prior).
 
 **Remediação:** Leilão de OEV; distribuir valor; atualização permissionless.
-
-**Fontes:**
-- https://github.com/api3dao/oev-litepaper
-- https://chain.link/education-hub/market-manipulation-vs-oracle-exploits
 
 [↑ Índice](#indice)
 ---
@@ -22949,10 +19830,6 @@
 
 **Remediação:** TWAP; confirmações; design resiliente a blocos consecutivos.
 
-**Fontes:**
-- https://ethereum.org/en/developers/docs/mev/
-- https://www.flashbots.net/
-
 [↑ Índice](#indice)
 ---
 
@@ -22976,10 +19853,6 @@
 **Variantes:** UUPS takeover (prior-h7), social recovery (prior-h6).
 
 **Remediação:** Timelock/guardians para upgrade; confirmação extra; avisar.
-
-**Fontes:**
-- https://eips.ethereum.org/EIPS/eip-4337
-- https://docs.openzeppelin.com/contracts/5.x/api/proxy
 
 [↑ Índice](#indice)
 ---
@@ -23005,10 +19878,6 @@
 
 **Remediação:** Rate providers robustos; limites; monitorar.
 
-**Fontes:**
-- https://docs.balancer.fi/concepts/explore-available-balancer-pools/boosted-pool.html
-- https://chain.link/education-hub/market-manipulation-vs-oracle-exploits
-
 [↑ Índice](#indice)
 ---
 
@@ -23032,10 +19901,6 @@
 **Variantes:** Convex checkpoint (prior-i2), report (new).
 
 **Remediação:** Unlock linear adequado; limites; proteger report.
-
-**Fontes:**
-- https://docs.yearn.fi/developers/v3/strategy_writing_guide
-- https://github.com/yearn/tokenized-strategy
 
 [↑ Índice](#indice)
 ---
@@ -23061,10 +19926,6 @@
 
 **Remediação:** Contabilidade atômica; invariantes; auditar transições.
 
-**Fontes:**
-- https://docs.morpho.org/
-- https://github.com/morpho-org/morpho-optimizers
-
 [↑ Índice](#indice)
 ---
 
@@ -23088,10 +19949,6 @@
 **Variantes:** Metapool contagion (prior-h2), Morpho Blue (prior-i2).
 
 **Remediação:** Isolamento real; oráculos independentes; limites.
-
-**Fontes:**
-- https://docs.silo.finance/
-- https://chain.link/education-hub/market-manipulation-vs-oracle-exploits
 
 [↑ Índice](#indice)
 ---
@@ -23117,10 +19974,6 @@
 
 **Remediação:** Accrual contínuo; arredondar contra o usuário; limites.
 
-**Fontes:**
-- https://docs.spark.fi/
-- https://docs.makerdao.com/smart-contract-modules/rates-module
-
 [↑ Índice](#indice)
 ---
 
@@ -23144,10 +19997,6 @@
 **Variantes:** Interest index rounding (prior-h12), liquidation lag (prior-h2).
 
 **Remediação:** Accrue antes de checagens; invariantes; auditar.
-
-**Fontes:**
-- https://docs.abracadabra.money/
-- https://consensys.github.io/smart-contract-best-practices/
 
 [↑ Índice](#indice)
 ---
@@ -23173,10 +20022,6 @@
 
 **Remediação:** Parametrizar impacto; limites; monitorar OI.
 
-**Fontes:**
-- https://github.com/gmx-io/gmx-synthetics
-- https://chain.link/education-hub/market-manipulation-vs-oracle-exploits
-
 [↑ Índice](#indice)
 ---
 
@@ -23200,10 +20045,6 @@
 **Variantes:** Governance timelock (prior-h10), merkle second-preimage (prior-h10).
 
 **Remediação:** descriptionHash único; nonce; validar unicidade.
-
-**Fontes:**
-- https://docs.openzeppelin.com/contracts/5.x/api/governance#Governor
-- https://docs.openzeppelin.com/contracts/5.x/governance
 
 [↑ Índice](#indice)
 ---
@@ -23229,10 +20070,6 @@
 
 **Remediação:** Índice robusto; múltiplas fontes; limites/bandas.
 
-**Fontes:**
-- https://chain.link/education-hub/market-manipulation-vs-oracle-exploits
-- https://docs.ethena.fi/
-
 [↑ Índice](#indice)
 ---
 
@@ -23256,10 +20093,6 @@
 **Variantes:** EIP-712 replay (prior-h7), merkle claim (prior-h4).
 
 **Remediação:** Nonce+expiração+binding; consumir resultado; auditar.
-
-**Fontes:**
-- https://eips.ethereum.org/EIPS/eip-712
-- https://consensys.github.io/smart-contract-best-practices/
 
 [↑ Índice](#indice)
 ---
@@ -23285,10 +20118,6 @@
 
 **Remediação:** Prova de critério estrita; validar item; limites.
 
-**Fontes:**
-- https://docs.opensea.io/docs/seaport
-- https://github.com/ProjectOpenSea/seaport
-
 [↑ Índice](#indice)
 ---
 
@@ -23312,10 +20141,6 @@
 **Variantes:** Rebasing accounting (prior), lybra rebasing (prior-i2).
 
 **Remediação:** Configurar modo de yield; gerir claim; medir saldo real.
-
-**Fontes:**
-- https://github.com/blast-io/blast
-- https://github.com/d-xo/weird-erc20
 
 [↑ Índice](#indice)
 ---
@@ -23341,10 +20166,6 @@
 
 **Remediação:** Encodar/validar segmentos; montar URLs com segurança.
 
-**Fontes:**
-- https://portswigger.net/web-security/file-path-traversal
-- https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html
-
 [↑ Índice](#indice)
 ---
 
@@ -23368,10 +20189,6 @@
 **Variantes:** CSRF (prior), CSWSH (prior-h8).
 
 **Remediação:** Exigir application/json; token anti-CSRF; SameSite.
-
-**Fontes:**
-- https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html
-- https://owasp.org/www-community/attacks/csrf
 
 [↑ Índice](#indice)
 ---
@@ -23397,10 +20214,6 @@
 
 **Remediação:** Validar conteúdo real; Content-Type seguro; sandbox de servir.
 
-**Fontes:**
-- https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html
-- https://owasp.org/www-community/vulnerabilities/Unrestricted_File_Upload
-
 [↑ Índice](#indice)
 ---
 
@@ -23424,10 +20237,6 @@
 **Variantes:** VRF consumer (prior-h11), weak PRNG (prior).
 
 **Remediação:** Binding estrito requestId->pedido; estado final; auditar.
-
-**Fontes:**
-- https://docs.chain.link/vrf/v2-5/security
-- https://docs.chain.link/vrf
 
 [↑ Índice](#indice)
 ---
@@ -23453,10 +20262,6 @@
 
 **Remediação:** Bond/penalidade por não revelar; incluir no cálculo.
 
-**Fontes:**
-- https://docs.chain.link/vrf
-- https://consensys.github.io/smart-contract-best-practices/
-
 [↑ Índice](#indice)
 ---
 
@@ -23480,10 +20285,6 @@
 **Variantes:** Honeypot token (prior), IDN homograph (prior-h8).
 
 **Remediação:** Verificar endereço completo; allowlist de contatos; avisos na UI.
-
-**Fontes:**
-- https://support.metamask.io/privacy-and-security/staying-safe-in-web3/address-poisoning-scams/
-- https://consensys.github.io/smart-contract-best-practices/
 
 [↑ Índice](#indice)
 ---
@@ -23509,10 +20310,6 @@
 
 **Remediação:** Derivação endurecida para sensíveis; não expor xpub.
 
-**Fontes:**
-- https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki
-- https://en.bitcoin.it/wiki/BIP_0032
-
 [↑ Índice](#indice)
 ---
 
@@ -23536,10 +20333,6 @@
 **Variantes:** EIP-712 replay (prior-h7), EIP-3009 replay (prior-h7).
 
 **Remediação:** Exigir chainId (EIP-155); validar; não aceitar legadas.
-
-**Fontes:**
-- https://eips.ethereum.org/EIPS/eip-155
-- https://github.com/ethereum/EIPs/blob/master/EIPS/eip-155.md
 
 [↑ Índice](#indice)
 ---
@@ -23565,10 +20358,6 @@
 
 **Remediação:** VRF; reveal dentro da janela; não depender de blockhash.
 
-**Fontes:**
-- https://www.evm.codes/#40
-- https://docs.soliditylang.org/en/latest/units-and-global-variables.html#block-and-transaction-properties
-
 [↑ Índice](#indice)
 ---
 
@@ -23592,10 +20381,6 @@
 **Variantes:** BIP-32 (feito), weak PRNG (prior).
 
 **Remediação:** CSPRNG; entropia adequada; BIP-39 corretamente.
-
-**Fontes:**
-- https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki
-- https://cwe.mitre.org/data/definitions/331.html
 
 [↑ Índice](#indice)
 ---
@@ -23621,10 +20406,6 @@
 
 **Remediação:** Verificação estrita (RFC 8032); dedup por mensagem/nonce.
 
-**Fontes:**
-- https://datatracker.ietf.org/doc/html/rfc8032
-- https://hdevalence.ca/blog/2020-10-04-its-25519am
-
 [↑ Índice](#indice)
 ---
 
@@ -23648,10 +20429,6 @@
 **Variantes:** Fraud proof window (prior), forced inclusion (prior-h4).
 
 **Remediação:** Calibrar bonds/timeouts; incentivos ao honesto; auditar.
-
-**Fontes:**
-- https://docs.optimism.io/stack/fault-proofs/fp-components
-- https://l2beat.com/scaling/summary
 
 [↑ Índice](#indice)
 ---
@@ -23677,10 +20454,6 @@
 
 **Remediação:** Testes diferenciais; emulador fiel; auditar opcodes.
 
-**Fontes:**
-- https://docs.arbitrum.io/how-arbitrum-works/fraud-proofs/challenge-manager
-- https://docs.optimism.io/stack/fault-proofs/fp-components
-
 [↑ Índice](#indice)
 ---
 
@@ -23704,10 +20477,6 @@
 **Variantes:** consume_message replay (prior-h10), reentrancy (prior).
 
 **Remediação:** Consumir antes dos efeitos; CEI; anti-replay.
-
-**Fontes:**
-- https://docs.starknet.io/architecture/messaging/
-- https://book.cairo-lang.org/
 
 [↑ Índice](#indice)
 ---
@@ -23733,10 +20502,6 @@
 
 **Remediação:** Revalidar em L2; testes cross-layer; evitar edge opcodes.
 
-**Fontes:**
-- https://docs.scroll.io/en/technology/
-- https://docs.linea.build/
-
 [↑ Índice](#indice)
 ---
 
@@ -23760,10 +20525,6 @@
 **Variantes:** Forced inclusion (prior-h4), zkRollup priority queue (prior-i4).
 
 **Remediação:** Calibrar janela/custo; priorização justa; monitorar.
-
-**Fontes:**
-- https://docs.polygon.technology/zkEVM/
-- https://l2beat.com/scaling/summary
 
 [↑ Índice](#indice)
 ---
@@ -23789,10 +20550,6 @@
 
 **Remediação:** Proteções de ordenação; TWAP; confirmações.
 
-**Fontes:**
-- https://docs.taiko.xyz/
-- https://ethresear.ch/t/based-rollups-superpowers-from-l1-sequencing/15016
-
 [↑ Índice](#indice)
 ---
 
@@ -23816,10 +20573,6 @@
 **Variantes:** Escape hatch (prior), DAC withholding (prior-i4).
 
 **Remediação:** Condição robusta; progresso real; garantir saída.
-
-**Fontes:**
-- https://ethereum.org/en/developers/docs/scaling/validium/
-- https://l2beat.com/scaling/summary
 
 [↑ Índice](#indice)
 ---
@@ -23845,10 +20598,6 @@
 
 **Remediação:** Usar timestamp; entender cadência L2; testar.
 
-**Fontes:**
-- https://docs.arbitrum.io/build-decentralized-apps/arbitrum-vs-ethereum/block-numbers-and-time
-- https://docs.arbitrum.io/
-
 [↑ Índice](#indice)
 ---
 
@@ -23872,10 +20621,6 @@
 **Variantes:** Owner check (prior), token authority (prior-i3).
 
 **Remediação:** Validar stake/withdraw authority; constraints.
-
-**Fontes:**
-- https://docs.anza.xyz/
-- https://github.com/coral-xyz/sealevel-attacks
 
 [↑ Índice](#indice)
 ---
@@ -23901,10 +20646,6 @@
 
 **Remediação:** Allowlist de extensões; validar; medir saldo corretamente.
 
-**Fontes:**
-- https://spl.solana.com/token-2022/extensions
-- https://github.com/coral-xyz/sealevel-attacks
-
 [↑ Índice](#indice)
 ---
 
@@ -23928,10 +20669,6 @@
 **Variantes:** Sysvar spoof (prior), durable nonce (prior-i3).
 
 **Remediação:** Validar programId/índice/dados; não confiar só na presença.
-
-**Fontes:**
-- https://docs.anza.xyz/
-- https://github.com/coral-xyz/sealevel-attacks
 
 [↑ Índice](#indice)
 ---
@@ -23957,10 +20694,6 @@
 
 **Remediação:** Destino fixo; validar beneficiário; limitar realloc.
 
-**Fontes:**
-- https://docs.anza.xyz/
-- https://github.com/coral-xyz/sealevel-attacks
-
 [↑ Índice](#indice)
 ---
 
@@ -23984,10 +20717,6 @@
 **Variantes:** Governance timelock (prior-h10), x/group (prior-j1).
 
 **Remediação:** Invalidar propostas ao mudar composição; revalidar.
-
-**Fontes:**
-- https://aptos.dev/en/build/smart-contracts
-- https://github.com/aptos-labs/aptos-core
 
 [↑ Índice](#indice)
 ---
@@ -24013,10 +20742,6 @@
 
 **Remediação:** Visibilidade mínima; checar signer; auditar superfície.
 
-**Fontes:**
-- https://move-language.github.io/move/functions.html
-- https://aptos.dev/en/build/smart-contracts
-
 [↑ Índice](#indice)
 ---
 
@@ -24040,10 +20765,6 @@
 **Variantes:** Hot potato (prior-i3), dynamic field (prior-i3).
 
 **Remediação:** Reaplicar invariantes no unwrap; validar estado.
-
-**Fontes:**
-- https://docs.sui.io/concepts/object-ownership
-- https://move-book.com/
 
 [↑ Índice](#indice)
 ---
@@ -24069,10 +20790,6 @@
 
 **Remediação:** Validar mint nas contas da CPI; constraints; auditar.
 
-**Fontes:**
-- https://www.anchor-lang.com/docs/cross-program-invocations
-- https://github.com/coral-xyz/sealevel-attacks
-
 [↑ Índice](#indice)
 ---
 
@@ -24096,10 +20813,6 @@
 **Variantes:** Liquity stability pool (prior-i2), redemption ordering (new).
 
 **Remediação:** Ordenação robusta; limites; monitorar.
-
-**Fontes:**
-- https://docs.liquity.org/v2-documentation/
-- https://github.com/liquity/bold
 
 [↑ Índice](#indice)
 ---
@@ -24125,10 +20838,6 @@
 
 **Remediação:** Parâmetros robustos; limites; dificultar antecipação.
 
-**Fontes:**
-- https://docs.reflexer.finance/
-- https://github.com/reflexer-labs/geb
-
 [↑ Índice](#indice)
 ---
 
@@ -24152,10 +20861,6 @@
 **Variantes:** CowSwap clearing (prior-j2), options auction (prior-i2).
 
 **Remediação:** Anti-concentração; validação; transparência do leilão.
-
-**Fontes:**
-- https://docs.term.finance/
-- https://consensys.github.io/smart-contract-best-practices/
 
 [↑ Índice](#indice)
 ---
@@ -24181,10 +20886,6 @@
 
 **Remediação:** Refletir slashing; câmbio no resgate; invariantes.
 
-**Fontes:**
-- https://github.com/Layr-Labs/eigenlayer-contracts
-- https://www.blog.eigenlayer.xyz/
-
 [↑ Índice](#indice)
 ---
 
@@ -24208,10 +20909,6 @@
 **Variantes:** Liquidation lag (prior-h2), decimals mismatch (prior-i4).
 
 **Remediação:** Grupos conservadores; oráculos robustos; limites.
-
-**Fontes:**
-- https://aave.com/docs/developers/smart-contracts/pool
-- https://aave.com/docs
 
 [↑ Índice](#indice)
 ---
@@ -24237,10 +20934,6 @@
 
 **Remediação:** TWAP robusto; limites; múltiplas fontes.
 
-**Fontes:**
-- https://docs.pendle.finance/
-- https://github.com/pendle-finance/pendle-core-v2-public
-
 [↑ Índice](#indice)
 ---
 
@@ -24264,10 +20957,6 @@
 **Variantes:** veToken boost (prior-h10), vote delegation (prior).
 
 **Remediação:** Exigir lock; suavização; limites de delegação.
-
-**Fontes:**
-- https://curve.readthedocs.io/dao-vecrv.html
-- https://resources.curve.finance/
 
 [↑ Índice](#indice)
 ---
@@ -24293,10 +20982,6 @@
 
 **Remediação:** Socializar perda em tempo real; pausas; filas justas.
 
-**Fontes:**
-- https://consensys.github.io/smart-contract-best-practices/
-- https://docs.aave.com/
-
 [↑ Índice](#indice)
 ---
 
@@ -24320,10 +21005,6 @@
 **Variantes:** StableSwap virtual_price (prior), read-only reentrancy (prior-h2).
 
 **Remediação:** Oráculo robusto; checar lock; limites de remoção.
-
-**Fontes:**
-- https://github.com/curvefi/curve-contract
-- https://chain.link/education-hub/market-manipulation-vs-oracle-exploits
 
 [↑ Índice](#indice)
 ---
@@ -24349,10 +21030,6 @@
 
 **Remediação:** Fixar escopo/registro; lockfiles; verificar integridade.
 
-**Fontes:**
-- https://github.com/visma-prodsec/confused
-- https://owasp.org/www-project-dependency-check/
-
 [↑ Índice](#indice)
 ---
 
@@ -24376,10 +21053,6 @@
 **Variantes:** Dependency confusion (feito), supply-chain (prior).
 
 **Remediação:** Lockfiles; allowlist; verificar publisher; --ignore-scripts.
-
-**Fontes:**
-- https://en.wikipedia.org/wiki/Typosquatting
-- https://docs.npmjs.com/cli/v10/commands/npm-audit
 
 [↑ Índice](#indice)
 ---
@@ -24405,10 +21078,6 @@
 
 **Remediação:** Não comprimir segredos; separar contextos; mascarar.
 
-**Fontes:**
-- https://datatracker.ietf.org/doc/html/rfc7692
-- https://en.wikipedia.org/wiki/CRIME
-
 [↑ Índice](#indice)
 ---
 
@@ -24432,10 +21101,6 @@
 **Variantes:** OAuth PKCE downgrade (prior-h8), reset host poisoning (prior-h3).
 
 **Remediação:** Usar code+PKCE; Referrer-Policy; não pôr token em URL.
-
-**Fontes:**
-- https://datatracker.ietf.org/doc/html/rfc6749#section-10.3
-- https://oauth.net/2/grant-types/implicit/
 
 [↑ Índice](#indice)
 ---
@@ -24461,10 +21126,6 @@
 
 **Remediação:** p=reject; alinhamento estrito; política de subdomínio (sp).
 
-**Fontes:**
-- https://datatracker.ietf.org/doc/html/rfc7489
-- https://dmarc.org/overview/
-
 [↑ Índice](#indice)
 ---
 
@@ -24488,10 +21149,6 @@
 **Variantes:** Request smuggling (prior), web cache poisoning (prior).
 
 **Remediação:** Sanitizar CR/LF; frameworks seguros; não refletir em headers.
-
-**Fontes:**
-- https://owasp.org/www-community/attacks/HTTP_Response_Splitting
-- https://portswigger.net/web-security/request-smuggling/advanced#response-queue-poisoning
 
 [↑ Índice](#indice)
 ---
@@ -24517,10 +21174,6 @@
 
 **Remediação:** Authz por tenant/recurso; validar escopo; testes.
 
-**Fontes:**
-- https://datatracker.ietf.org/doc/html/rfc7644
-- https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/
-
 [↑ Índice](#indice)
 ---
 
@@ -24544,10 +21197,6 @@
 **Variantes:** Tick oracle (prior-h11), Pyth feed (prior-h1).
 
 **Remediação:** TWAP; exigir liquidez; múltiplas fontes.
-
-**Fontes:**
-- https://docs.kamino.finance/
-- https://github.com/coral-xyz/sealevel-attacks
 
 [↑ Índice](#indice)
 ---
@@ -24573,10 +21222,6 @@
 
 **Remediação:** Referência por oráculo robusto; exigir profundidade mínima; limites; circuit breakers.
 
-**Fontes:**
-- https://docs.drift.trade/
-- https://chain.link/education-hub/market-manipulation-vs-oracle-exploits
-
 [↑ Índice](#indice)
 ---
 
@@ -24600,10 +21245,6 @@
 **Variantes:** mulDiv overflow (prior-h4), interest index rounding (prior-h12).
 
 **Remediação:** Arredondar contra o swapper; testar boundaries; auditar.
-
-**Fontes:**
-- https://docs.raydium.io/
-- https://github.com/coral-xyz/sealevel-attacks
 
 [↑ Índice](#indice)
 ---
@@ -24629,10 +21270,6 @@
 
 **Remediação:** Validar contas da rota; derivação; constraints.
 
-**Fontes:**
-- https://station.jup.ag/docs/
-- https://github.com/coral-xyz/sealevel-attacks
-
 [↑ Índice](#indice)
 ---
 
@@ -24656,10 +21293,6 @@
 **Variantes:** Flash loan oracle (prior), cross-margin (new).
 
 **Remediação:** Oráculos robustos; limites por ativo; haircuts de liquidez.
-
-**Fontes:**
-- https://github.com/blockworks-foundation/mango-v4
-- https://chain.link/education-hub/market-manipulation-vs-oracle-exploits
 
 [↑ Índice](#indice)
 ---
@@ -24685,10 +21318,6 @@
 
 **Remediação:** Aplicar pesos imediatamente; reavaliar; limites.
 
-**Fontes:**
-- https://docs.marginfi.com/
-- https://github.com/coral-xyz/sealevel-attacks
-
 [↑ Índice](#indice)
 ---
 
@@ -24712,10 +21341,6 @@
 **Variantes:** Tick oracle (prior-h11), stable AMM removal (prior-k4).
 
 **Remediação:** TWAP; agregar bins; limites; múltiplas fontes.
-
-**Fontes:**
-- https://docs.meteora.ag/
-- https://chain.link/education-hub/market-manipulation-vs-oracle-exploits
 
 [↑ Índice](#indice)
 ---
@@ -24741,10 +21366,6 @@
 
 **Remediação:** Accrue em cada mudança; invariantes; auditar.
 
-**Fontes:**
-- https://orca-so.gitbook.io/orca-developer-portal/
-- https://github.com/coral-xyz/sealevel-attacks
-
 [↑ Índice](#indice)
 ---
 
@@ -24768,10 +21389,6 @@
 **Variantes:** Raydium CLMM rounding (prior-l1), mulDiv overflow (prior-h4).
 
 **Remediação:** Math de precisão total; validar faixas; auditar.
-
-**Fontes:**
-- https://cetus-1.gitbook.io/cetus-developer-docs/
-- https://move-language.github.io/move/
 
 [↑ Índice](#indice)
 ---
@@ -24797,10 +21414,6 @@
 
 **Remediação:** Oráculo robusto; TWAP; limites de cunhagem.
 
-**Fontes:**
-- https://docs.thala.fi/
-- https://chain.link/education-hub/market-manipulation-vs-oracle-exploits
-
 [↑ Índice](#indice)
 ---
 
@@ -24824,10 +21437,6 @@
 **Variantes:** Aftermath AMM (new), Raydium CLMM rounding (prior-l1).
 
 **Remediação:** Arredondar contra o trader; checar invariante; auditar.
-
-**Fontes:**
-- https://docs.aftermath.finance/
-- https://move-language.github.io/move/
 
 [↑ Índice](#indice)
 ---
@@ -24853,10 +21462,6 @@
 
 **Remediação:** Convergência robusta; validar invariante; auditar.
 
-**Fontes:**
-- https://docs.liquidswap.com/
-- https://move-language.github.io/move/
-
 [↑ Índice](#indice)
 ---
 
@@ -24880,10 +21485,6 @@
 **Variantes:** Hot potato (prior-i3), multicall msg.value (prior-h7).
 
 **Remediação:** Invariantes resistentes a composição; hot potato; auditar.
-
-**Fontes:**
-- https://docs.sui.io/concepts/transactions/prog-txn-blocks
-- https://move-book.com/
 
 [↑ Índice](#indice)
 ---
@@ -24909,10 +21510,6 @@
 
 **Remediação:** Limites; paginação; estruturas O(1); caps.
 
-**Fontes:**
-- https://aptos.dev/en/build/smart-contracts
-- https://github.com/aptos-labs/aptos-core
-
 [↑ Índice](#indice)
 ---
 
@@ -24936,10 +21533,6 @@
 **Variantes:** Merkle root (prior-h3), bridge replay (prior).
 
 **Remediação:** Inicializar raiz corretamente; validação estrita; auditar.
-
-**Fontes:**
-- https://github.com/nomad-xyz/monorepo
-- https://ethereum.org/en/developers/docs/bridges/
 
 [↑ Índice](#indice)
 ---
@@ -24965,10 +21558,6 @@
 
 **Remediação:** Distribuir chaves; rotação; monitorar; HSM.
 
-**Fontes:**
-- https://github.com/axieinfinity/ronin-dpos-contracts
-- https://ethereum.org/en/developers/docs/bridges/
-
 [↑ Índice](#indice)
 ---
 
@@ -24992,10 +21581,6 @@
 **Variantes:** Optimistic oracle griefing (prior-h9), bridge replay (prior).
 
 **Remediação:** Prova robusta; janela de disputa; bonds; auditar.
-
-**Fontes:**
-- https://docs.across.to/
-- https://ethereum.org/en/developers/docs/bridges/
 
 [↑ Índice](#indice)
 ---
@@ -25021,10 +21606,6 @@
 
 **Remediação:** Validar originador/domínio; allowlist; mínimos privilégios.
 
-**Fontes:**
-- https://docs.connext.network/
-- https://ethereum.org/en/developers/docs/bridges/
-
 [↑ Índice](#indice)
 ---
 
@@ -25048,10 +21629,6 @@
 **Variantes:** Time-bandit reorg (prior-h3), nothing-at-stake (abaixo).
 
 **Remediação:** Weak subjectivity; checkpoints; finality; key eviction.
-
-**Fontes:**
-- https://ethereum.org/en/developers/docs/consensus-mechanisms/pos/weak-subjectivity/
-- https://eth2book.info/
 
 [↑ Índice](#indice)
 ---
@@ -25077,10 +21654,6 @@
 
 **Remediação:** Slashing por double-sign; detectores; incentivos.
 
-**Fontes:**
-- https://ethereum.org/en/developers/docs/consensus-mechanisms/pos/
-- https://eth2book.info/
-
 [↑ Índice](#indice)
 ---
 
@@ -25104,10 +21677,6 @@
 **Variantes:** DNS rebinding (prior), eclipse (new).
 
 **Remediação:** Diversidade de peers; anchor connections; hardening de descoberta.
-
-**Fontes:**
-- https://www.usenix.org/conference/usenixsecurity15/technical-sessions/presentation/heilman
-- https://ethereum.org/en/developers/docs/nodes-and-clients/
 
 [↑ Índice](#indice)
 ---
@@ -25133,10 +21702,6 @@
 
 **Remediação:** Exigir confirmações; finalidade; não creditar 0-conf.
 
-**Fontes:**
-- https://github.com/bitcoin/bips/blob/master/bip-0125.mediawiki
-- https://en.bitcoin.it/wiki/Replace_by_fee
-
 [↑ Índice](#indice)
 ---
 
@@ -25160,10 +21725,6 @@
 **Variantes:** Firebase rules (prior), S3 (new).
 
 **Remediação:** Block Public Access; políticas mínimas; auditar ACLs.
-
-**Fontes:**
-- https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html
-- https://owasp.org/www-project-cloud-native-application-security-top-10/
 
 [↑ Índice](#indice)
 ---
@@ -25189,10 +21750,6 @@
 
 **Remediação:** Autenticação real; não confiar em atributos de evento; validar.
 
-**Fontes:**
-- https://owasp.org/www-project-serverless-top-10/
-- https://docs.aws.amazon.com/lambda/latest/dg/lambda-security.html
-
 [↑ Índice](#indice)
 ---
 
@@ -25216,10 +21773,6 @@
 **Variantes:** Dependency confusion (prior-k5), GitHub Actions (prior).
 
 **Remediação:** Isolar cache por escopo/confiança; verificar integridade.
-
-**Fontes:**
-- https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions
-- https://owasp.org/www-project-top-10-ci-cd-security-risks/
 
 [↑ Índice](#indice)
 ---
@@ -25245,10 +21798,6 @@
 
 **Remediação:** Invalidar atomicamente; uso único; constraints no DB.
 
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/10-Business_Logic_Testing/
-- https://portswigger.net/web-security/logic-flaws
-
 [↑ Índice](#indice)
 ---
 
@@ -25272,10 +21821,6 @@
 **Variantes:** Refund manipulation (prior), coupon reuse (feito).
 
 **Remediação:** Reembolsar após validar devolução; fluxos com etapas.
-
-**Fontes:**
-- https://portswigger.net/web-security/logic-flaws
-- https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/10-Business_Logic_Testing/
 
 [↑ Índice](#indice)
 ---
@@ -25301,10 +21846,6 @@
 
 **Remediação:** Transação atômica; lock; constraint de saldo >= 0.
 
-**Fontes:**
-- https://portswigger.net/web-security/race-conditions
-- https://cwe.mitre.org/data/definitions/362.html
-
 [↑ Índice](#indice)
 ---
 
@@ -25328,10 +21869,6 @@
 **Variantes:** Currency confusion (prior), rounding abuse (prior).
 
 **Remediação:** Validar limites no servidor; tipos sem sinal; testes.
-
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/10-Business_Logic_Testing/
-- https://portswigger.net/web-security/logic-flaws
 
 [↑ Índice](#indice)
 ---
@@ -25357,10 +21894,6 @@
 
 **Remediação:** Exigir 2FA completo; estado de sessão explícito; validar.
 
-**Fontes:**
-- https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html
-- https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/04-Authentication_Testing/
-
 [↑ Índice](#indice)
 ---
 
@@ -25384,10 +21917,6 @@
 **Variantes:** BOLA/IDOR (prior), SCIM IDOR (prior-k5).
 
 **Remediação:** Authz por dono; não confiar em obscuridade do ID.
-
-**Fontes:**
-- https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/
-- https://portswigger.net/web-security/access-control/idor
 
 [↑ Índice](#indice)
 ---
@@ -25413,10 +21942,6 @@
 
 **Remediação:** Validar com o gateway (webhook assinado/consulta); não confiar no cliente.
 
-**Fontes:**
-- https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/10-Business_Logic_Testing/
-- https://stripe.com/docs/webhooks/signatures
-
 [↑ Índice](#indice)
 ---
 
@@ -25440,10 +21965,6 @@
 **Variantes:** Nullifier binding (prior-h9), incremental Merkle (prior-i1).
 
 **Remediação:** Vincular destino na prova; usar relayer; auditar.
-
-**Fontes:**
-- https://docs.semaphore.pse.dev/
-- https://github.com/0xPARC/zk-bug-tracker
 
 [↑ Índice](#indice)
 ---
@@ -25469,10 +21990,6 @@
 
 **Remediação:** Vincular reivindicante/nonce; domain separation; auditar.
 
-**Fontes:**
-- https://prove.email/
-- https://github.com/zkemail
-
 [↑ Índice](#indice)
 ---
 
@@ -25496,10 +22013,6 @@
 **Variantes:** Nullifier binding (prior-h9), nullifier context (prior-h12).
 
 **Remediação:** External nullifier por app; domain separation; auditar.
-
-**Fontes:**
-- https://docs.world.org/world-id
-- https://docs.semaphore.pse.dev/
 
 [↑ Índice](#indice)
 ---
@@ -25525,10 +22038,6 @@
 
 **Remediação:** Restringir bridge; conteúdo confiável; HTTPS; @JavascriptInterface mínimo.
 
-**Fontes:**
-- https://developer.android.com/privacy-and-security/risks/insecure-webview-native-bridges
-- https://owasp.org/www-project-mobile-top-10/
-
 [↑ Índice](#indice)
 ---
 
@@ -25552,10 +22061,6 @@
 **Variantes:** WebView bridge (feito), MITM (prior).
 
 **Remediação:** Certificate/public-key pinning; validar cadeia; detectar proxy.
-
-**Fontes:**
-- https://owasp.org/www-community/controls/Certificate_and_Public_Key_Pinning
-- https://owasp.org/www-project-mobile-top-10/
 
 [↑ Índice](#indice)
 ---
@@ -25581,10 +22086,6 @@
 
 **Remediação:** Pausa limitada; multisig/timelock; garantir saída.
 
-**Fontes:**
-- https://docs.openzeppelin.com/contracts/5.x/api/utils#Pausable
-- https://consensys.github.io/smart-contract-best-practices/
-
 [↑ Índice](#indice)
 ---
 
@@ -25608,10 +22109,6 @@
 **Variantes:** Liquidation lag (prior-h2), oracle staleness (prior).
 
 **Remediação:** OSM fresco; limites de desconto; parâmetros do Clipper.
-
-**Fontes:**
-- https://docs.makerdao.com/smart-contract-modules/dog-and-clipper-detailed-documentation
-- https://chain.link/education-hub/market-manipulation-vs-oracle-exploits
 
 [↑ Índice](#indice)
 ---
@@ -25637,10 +22134,6 @@
 
 **Remediação:** Contabilização atômica; validar nível; auditar.
 
-**Fontes:**
-- https://aave.com/docs
-- https://github.com/aave/gho-core
-
 [↑ Índice](#indice)
 ---
 
@@ -25664,10 +22157,6 @@
 **Variantes:** PSM arbitrage (prior), crvUSD LLAMMA (prior-i2).
 
 **Remediação:** Parâmetros robustos; dificultar antecipação; limites.
-
-**Fontes:**
-- https://github.com/curvefi/curve-stablecoin
-- https://resources.curve.finance/
 
 [↑ Índice](#indice)
 ---
@@ -25693,10 +22182,6 @@
 
 **Remediação:** Garantir delta zero; checagem final robusta; auditar hooks.
 
-**Fontes:**
-- https://docs.uniswap.org/contracts/v4/concepts/flash-accounting
-- https://github.com/Uniswap/v4-core
-
 [↑ Índice](#indice)
 ---
 
@@ -25720,10 +22205,6 @@
 **Variantes:** Uniswap v4 hook (prior-h4), fee switch (prior).
 
 **Remediação:** Limites de taxa; hooks auditados; transparência.
-
-**Fontes:**
-- https://docs.uniswap.org/contracts/v4/concepts/dynamic-fees
-- https://github.com/Uniswap/v4-core
 
 [↑ Índice](#indice)
 ---
@@ -25749,10 +22230,6 @@
 
 **Remediação:** Oráculo robusto; staleness; múltiplas fontes.
 
-**Fontes:**
-- https://docs.rocketpool.net/
-- https://chain.link/education-hub/market-manipulation-vs-oracle-exploits
-
 [↑ Índice](#indice)
 ---
 
@@ -25776,10 +22253,6 @@
 **Variantes:** LRT exchange rate (prior), restaking double-count (prior-h4).
 
 **Remediação:** Oráculo robusto; haircuts; limites; monitorar peg.
-
-**Fontes:**
-- https://github.com/Layr-Labs/eigenlayer-contracts
-- https://chain.link/education-hub/market-manipulation-vs-oracle-exploits
 
 [↑ Índice](#indice)
 ---
@@ -25805,10 +22278,6 @@
 
 **Remediação:** Regras anti-wash; distribuição justa; limites.
 
-**Fontes:**
-- https://aerodrome.finance/docs
-- https://resources.curve.finance/
-
 [↑ Índice](#indice)
 ---
 
@@ -25832,10 +22301,6 @@
 **Variantes:** Metapool contagion (prior-h2), options auction (prior-i2).
 
 **Remediação:** Parâmetros robustos; oráculos; limites de leilão.
-
-**Fontes:**
-- https://reserve.org
-- https://github.com/reserve-protocol/protocol
 
 [↑ Índice](#indice)
 ---
@@ -25861,10 +22326,6 @@
 
 **Remediação:** Buffer de solvência; liquidação; ordem justa.
 
-**Fontes:**
-- https://docs.sablier.com/
-- https://docs.superfluid.finance/
-
 [↑ Índice](#indice)
 ---
 
@@ -25888,10 +22349,6 @@
 **Variantes:** Gamma rebalance (prior-i2), auto-compounder (prior-h5).
 
 **Remediação:** TWAP; execução privada; aleatorizar; limites.
-
-**Fontes:**
-- https://docs.indexcoop.com/
-- https://www.flashbots.net/
 
 [↑ Índice](#indice)
 ---
@@ -25917,10 +22374,6 @@
 
 **Remediação:** Taxas de proteção; rampas curtas; monitorar.
 
-**Fontes:**
-- https://docs.balancer.fi/concepts/explore-available-balancer-pools
-- https://github.com/balancer/balancer-v2-monorepo
-
 [↑ Índice](#indice)
 ---
 
@@ -25944,10 +22397,6 @@
 **Variantes:** Meteora DLMM (prior-l1), tick oracle (prior-h11).
 
 **Remediação:** Parametrização robusta; limites; monitorar.
-
-**Fontes:**
-- https://docs.mav.xyz/
-- https://chain.link/education-hub/market-manipulation-vs-oracle-exploits
 
 [↑ Índice](#indice)
 ---
@@ -25973,10 +22422,6 @@
 
 **Remediação:** Limitar passivo; caps; pausas; reavaliar modelo.
 
-**Fontes:**
-- https://docs.bancor.network/
-- https://consensys.github.io/smart-contract-best-practices/
-
 [↑ Índice](#indice)
 ---
 
@@ -26000,10 +22445,6 @@
 **Variantes:** Debt pool skew (prior-i2), restaking double-count (prior-h4).
 
 **Remediação:** Contabilização atômica; limites por mercado; invariantes.
-
-**Fontes:**
-- https://docs.synthetix.io/
-- https://github.com/Synthetixio/synthetix-v3
 
 [↑ Índice](#indice)
 ---
@@ -26029,10 +22470,6 @@
 
 **Remediação:** Accrual contínuo; suavização; limites.
 
-**Fontes:**
-- https://gains-network.gitbook.io/docs-home/
-- https://chain.link/education-hub/market-manipulation-vs-oracle-exploits
-
 [↑ Índice](#indice)
 ---
 
@@ -26056,10 +22493,6 @@
 **Variantes:** Morpho Blue (prior-i2), fee switch front-run (prior-l6).
 
 **Remediação:** Timelock; curadoria; caps; mercados auditados.
-
-**Fontes:**
-- https://docs.morpho.org/
-- https://github.com/morpho-org/metamorpho
 
 [↑ Índice](#indice)
 ---
@@ -26085,10 +22518,6 @@
 
 **Remediação:** Isolamento estrito; contabilização por sub-conta; invariantes.
 
-**Fontes:**
-- https://docs.dolomite.io/
-- https://consensys.github.io/smart-contract-best-practices/
-
 [↑ Índice](#indice)
 ---
 
@@ -26112,10 +22541,6 @@
 **Variantes:** EVC deferred checks (prior-h7), session key scope (prior).
 
 **Remediação:** Escopo mínimo de operator; validar sub-conta; revogar.
-
-**Fontes:**
-- https://evc.wtf/
-- https://github.com/euler-xyz/ethereum-vault-connector
 
 [↑ Índice](#indice)
 ---
@@ -26141,10 +22566,6 @@
 
 **Remediação:** Validar manifesto; allowlist de plugins; limitar dependências.
 
-**Fontes:**
-- https://eips.ethereum.org/EIPS/eip-6900
-- https://erc6900.io/
-
 [↑ Índice](#indice)
 ---
 
@@ -26168,10 +22589,6 @@
 **Variantes:** Intents solver (prior-j2), Across relayer (prior-l3).
 
 **Remediação:** Binding estrito da saída; prova de settlement; disputa.
-
-**Fontes:**
-- https://eips.ethereum.org/EIPS/eip-7683
-- https://www.erc7683.org/
 
 [↑ Índice](#indice)
 ---
@@ -26197,10 +22614,6 @@
 
 **Remediação:** Quórum por snapshot/absoluto; checkpoints; timelock.
 
-**Fontes:**
-- https://docs.openzeppelin.com/contracts/5.x/api/governance#GovernorVotesQuorumFraction
-- https://docs.openzeppelin.com/contracts/5.x/governance
-
 [↑ Índice](#indice)
 ---
 
@@ -26224,10 +22637,6 @@
 **Variantes:** Governance flash (prior-h4), vote delegation (prior).
 
 **Remediação:** Ler poder de bloco passado; snapshot; timelock.
-
-**Fontes:**
-- https://docs.openzeppelin.com/contracts/5.x/api/governance#Votes
-- https://docs.openzeppelin.com/contracts/5.x/governance
 
 [↑ Índice](#indice)
 ---
@@ -26253,10 +22662,6 @@
 
 **Remediação:** Bond/janela robustos; monitorar; allowlist de transações.
 
-**Fontes:**
-- https://github.com/gnosisguild/zodiac
-- https://reality.eth.limo/
-
 [↑ Índice](#indice)
 ---
 
@@ -26280,10 +22685,6 @@
 **Variantes:** Safe module (prior-h10), delegatecall (prior-h6).
 
 **Remediação:** Inspecionar/decodificar lote; guards; simular antes de assinar.
-
-**Fontes:**
-- https://docs.safe.global/advanced/smart-account-supported-networks
-- https://github.com/safe-global/safe-smart-account
 
 [↑ Índice](#indice)
 ---
@@ -26309,10 +22710,6 @@
 
 **Remediação:** Snapshot único; lock durante voto; agregação cuidadosa.
 
-**Fontes:**
-- https://docs.openzeppelin.com/contracts/5.x/governance
-- https://eips.ethereum.org/EIPS/eip-7683
-
 [↑ Índice](#indice)
 ---
 
@@ -26336,10 +22733,6 @@
 **Variantes:** Governance timelock (prior-h10), grace period (prior).
 
 **Remediação:** updateDelay sujeito ao delay; monitorar; guardar grace.
-
-**Fontes:**
-- https://docs.openzeppelin.com/contracts/5.x/api/governance#TimelockController
-- https://docs.openzeppelin.com/contracts/5.x/access-control
 
 [↑ Índice](#indice)
 ---
@@ -26365,10 +22758,6 @@
 
 **Remediação:** Criar+inicializar atômico; implementação sem estado.
 
-**Fontes:**
-- https://eips.ethereum.org/EIPS/eip-1167
-- https://docs.openzeppelin.com/contracts/5.x/api/proxy#Clones
-
 [↑ Índice](#indice)
 ---
 
@@ -26392,10 +22781,6 @@
 **Variantes:** 63/64 OOG (prior-h2), try/catch (prior-h7).
 
 **Remediação:** Exigir gas mínimo; validar causa; cuidado com catch.
-
-**Fontes:**
-- https://docs.soliditylang.org/en/latest/control-structures.html#try-catch
-- https://eips.ethereum.org/EIPS/eip-150
 
 [↑ Índice](#indice)
 ---
@@ -26421,10 +22806,6 @@
 
 **Remediação:** Desambiguar tipo de conta; verificação robusta; auditar.
 
-**Fontes:**
-- https://eips.ethereum.org/EIPS/eip-1271
-- https://docs.openzeppelin.com/contracts/5.x/api/utils#SignatureChecker
-
 [↑ Índice](#indice)
 ---
 
@@ -26448,10 +22829,6 @@
 **Variantes:** Threshold DKG (prior-i1), Pedersen commitment (prior-i1).
 
 **Remediação:** Usar VSS (Feldman/Pedersen); detectar shares inválidas.
-
-**Fontes:**
-- https://en.wikipedia.org/wiki/Verifiable_secret_sharing
-- https://eprint.iacr.org/2016/1021
 
 [↑ Índice](#indice)
 ---
@@ -26477,10 +22854,6 @@
 
 **Remediação:** Rejeitar identidade; subgroup check; validar entradas.
 
-**Fontes:**
-- https://eips.ethereum.org/EIPS/eip-197
-- https://hackmd.io/@benjaminion/bls12-381
-
 [↑ Índice](#indice)
 ---
 
@@ -26504,10 +22877,6 @@
 **Variantes:** Timing attack (prior-i1), VRF (prior-k1).
 
 **Remediação:** Usar hash-to-curve padronizado (RFC 9380); tempo constante.
-
-**Fontes:**
-- https://datatracker.ietf.org/doc/html/rfc9380
-- https://eprint.iacr.org/2019/403
 
 [↑ Índice](#indice)
 ---
@@ -26533,10 +22902,6 @@
 
 **Remediação:** Verificar assinatura do round; chave pública correta.
 
-**Fontes:**
-- https://drand.love/docs/
-- https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-bls-signature-05
-
 [↑ Índice](#indice)
 ---
 
@@ -26560,10 +22925,6 @@
 **Variantes:** ecrecover zero (prior-h2), signature malleability (prior).
 
 **Remediação:** Usar ECDSA.recover; normalizar v; exigir low-s; rejeitar zero.
-
-**Fontes:**
-- https://docs.openzeppelin.com/contracts/5.x/api/utils#ECDSA
-- https://eips.ethereum.org/EIPS/eip-2
 
 [↑ Índice](#indice)
 ---
@@ -26589,10 +22950,6 @@
 
 **Remediação:** Merge seguro; Object.create(null); validar chaves (__proto__).
 
-**Fontes:**
-- https://portswigger.net/web-security/prototype-pollution
-- https://github.com/BlackFan/client-side-prototype-pollution
-
 [↑ Índice](#indice)
 ---
 
@@ -26616,10 +22973,6 @@
 **Variantes:** ffmpeg SSRF (prior), file upload polyglot (prior-j4).
 
 **Remediação:** policy.xml restritiva; desabilitar coders; validar entrada.
-
-**Fontes:**
-- https://imagemagick.org/script/security-policy.php
-- https://owasp.org/www-community/vulnerabilities/Unrestricted_File_Upload
 
 [↑ Índice](#indice)
 ---
@@ -26645,10 +22998,6 @@
 
 **Remediação:** Desabilitar DTD/parameter entities externas; validar.
 
-**Fontes:**
-- https://portswigger.net/web-security/xxe/blind
-- https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html
-
 [↑ Índice](#indice)
 ---
 
@@ -26672,10 +23021,6 @@
 **Variantes:** SSRF gopher (prior-h3), SSRF cloud metadata (prior).
 
 **Remediação:** Parser único; validar pós-resolução DNS; allowlist de IP.
-
-**Fontes:**
-- https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html
-- https://portswigger.net/web-security/ssrf
 
 [↑ Índice](#indice)
 ---
@@ -26701,10 +23046,6 @@
 
 **Remediação:** Allowlist de destino; validar host; redirects relativos seguros.
 
-**Fontes:**
-- https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html
-- https://cwe.mitre.org/data/definitions/601.html
-
 [↑ Índice](#indice)
 ---
 
@@ -26728,10 +23069,6 @@
 **Variantes:** SSRF PDF (prior), SSRF parser confusion (feito).
 
 **Remediação:** Isolar rede; bloquear file://; sandbox; allowlist.
-
-**Fontes:**
-- https://portswigger.net/research/server-side-prototype-pollution
-- https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html
 
 [↑ Índice](#indice)
 ---
@@ -26757,10 +23094,6 @@
 
 **Remediação:** Desabilitar XInclude; validar; parser seguro.
 
-**Fontes:**
-- https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html
-- https://www.w3.org/TR/xinclude-11/
-
 [↑ Índice](#indice)
 ---
 
@@ -26784,10 +23117,6 @@
 **Variantes:** Oracle manip (prior), NFT floor (new).
 
 **Remediação:** TWAP de piso; oráculo robusto; haircuts; limites.
-
-**Fontes:**
-- https://chain.link/education-hub/market-manipulation-vs-oracle-exploits
-- https://consensys.github.io/smart-contract-best-practices/
 
 [↑ Índice](#indice)
 ---
@@ -26813,10 +23142,6 @@
 
 **Remediação:** TWAP; limites; não usar spot como oráculo.
 
-**Fontes:**
-- https://docs.sudoswap.xyz/
-- https://chain.link/education-hub/market-manipulation-vs-oracle-exploits
-
 [↑ Índice](#indice)
 ---
 
@@ -26840,10 +23165,6 @@
 **Variantes:** Interest index rounding (prior-h12), accRewardPerShare (new).
 
 **Remediação:** Fator de escala adequado; tratar resto; invariantes.
-
-**Fontes:**
-- https://github.com/sushiswap/sushiswap
-- https://consensys.github.io/smart-contract-best-practices/
 
 [↑ Índice](#indice)
 ---
@@ -26869,10 +23190,6 @@
 
 **Remediação:** Migrator imutável/limitado; timelock; auditar.
 
-**Fontes:**
-- https://github.com/sushiswap/sushiswap
-- https://consensys.github.io/smart-contract-best-practices/
-
 [↑ Índice](#indice)
 ---
 
@@ -26896,10 +23213,6 @@
 **Variantes:** ERC777 hooks (prior), reentrancy (prior).
 
 **Remediação:** CEI; guard; evitar tokens com hook; atualizar antes de transferir.
-
-**Fontes:**
-- https://eips.ethereum.org/EIPS/eip-777
-- https://consensys.github.io/smart-contract-best-practices/
 
 [↑ Índice](#indice)
 ---
@@ -26925,10 +23238,6 @@
 
 **Remediação:** Reconciliar/zerar reward; invariantes; auditar.
 
-**Fontes:**
-- https://github.com/sushiswap/sushiswap
-- https://consensys.github.io/smart-contract-best-practices/
-
 [↑ Índice](#indice)
 ---
 
@@ -26952,10 +23261,6 @@
 **Variantes:** Account confusion (prior), PDA bump (prior).
 
 **Remediação:** Checar owner; usar PDA próprio; validar contas.
-
-**Fontes:**
-- https://neodyme.io/en/blog/solana_common_pitfalls/
-- https://docs.anza.xyz/
 
 [↑ Índice](#indice)
 ---
@@ -26981,10 +23286,6 @@
 
 **Remediação:** Checar stack height; validar origem; desenho robusto.
 
-**Fontes:**
-- https://docs.rs/solana-program/latest/solana_program/sysvar/instructions/index.html
-- https://neodyme.io/en/blog/solana_common_pitfalls/
-
 [↑ Índice](#indice)
 ---
 
@@ -27008,10 +23309,6 @@
 **Variantes:** Realloc residual (feito), revival (new).
 
 **Remediação:** Usar close do Anchor; zerar discriminator; marcar fechada.
-
-**Fontes:**
-- https://www.anchor-lang.com/docs/account-constraints
-- https://neodyme.io/en/blog/solana_common_pitfalls/
 
 [↑ Índice](#indice)
 ---
@@ -27037,10 +23334,6 @@
 
 **Remediação:** Checar publish_time + confidence; limites; fallback.
 
-**Fontes:**
-- https://docs.pyth.network/price-feeds/best-practices
-- https://neodyme.io/en/blog/solana_common_pitfalls/
-
 [↑ Índice](#indice)
 ---
 
@@ -27064,10 +23357,6 @@
 **Variantes:** invoke_signed seeds (prior-M0647), namespace collision (new).
 
 **Remediação:** Prefixo de tipo nas sementes; discriminador por categoria; validar categoria da conta.
-
-**Fontes:**
-- https://neodyme.io/en/blog/solana_common_pitfalls/
-- https://www.anchor-lang.com/docs
 
 [↑ Índice](#indice)
 ---
@@ -27093,10 +23382,6 @@
 
 **Remediação:** Revalidar cada conta; checar owner/tipo; limites.
 
-**Fontes:**
-- https://www.anchor-lang.com/docs/account-constraints
-- https://neodyme.io/en/blog/solana_common_pitfalls/
-
 [↑ Índice](#indice)
 ---
 
@@ -27120,10 +23405,6 @@
 **Variantes:** try/catch OOG (prior-m4), CU exhaustion (new).
 
 **Remediação:** Atomicidade; CEI; checar retorno; reservar CU.
-
-**Fontes:**
-- https://docs.anza.xyz/
-- https://neodyme.io/en/blog/solana_common_pitfalls/
 
 [↑ Índice](#indice)
 ---
@@ -27149,10 +23430,6 @@
 
 **Remediação:** Revalidar; hot potato; checar contexto.
 
-**Fontes:**
-- https://move-book.com/
-- https://docs.sui.io/concepts/object-ownership
-
 [↑ Índice](#indice)
 ---
 
@@ -27176,10 +23453,6 @@
 **Variantes:** Aptos Block-STM (prior-h12), shared object (new).
 
 **Remediação:** Minimizar shared mutável; checar versão; desenho robusto.
-
-**Fontes:**
-- https://docs.sui.io/concepts/object-ownership
-- https://move-book.com/
 
 [↑ Índice](#indice)
 ---
@@ -27205,10 +23478,6 @@
 
 **Remediação:** reply_on::Always; tratar erro; invariantes.
 
-**Fontes:**
-- https://docs.cosmwasm.com/docs/smart-contracts/message/submessage/
-- https://github.com/CosmWasm/cosmwasm
-
 [↑ Índice](#indice)
 ---
 
@@ -27232,10 +23501,6 @@
 **Variantes:** IBC head-of-line (prior-h12), determinism (new).
 
 **Remediação:** Iterar ordenado; usar store; evitar mapa Go.
-
-**Fontes:**
-- https://github.com/cosmos/cosmos-sdk/tree/main/types/module
-- https://github.com/cosmos/cosmos-sdk
 
 [↑ Índice](#indice)
 ---
@@ -27261,10 +23526,6 @@
 
 **Remediação:** Ordem correta; usar cadeia padrão; testar.
 
-**Fontes:**
-- https://github.com/cosmos/cosmos-sdk/blob/main/baseapp/baseapp.go
-- https://github.com/cosmos/cosmos-sdk
-
 [↑ Índice](#indice)
 ---
 
@@ -27288,10 +23549,6 @@
 **Variantes:** IBC head-of-line (prior-h12), timeout (new).
 
 **Remediação:** Prova de recebimento; timeout atômico; validar.
-
-**Fontes:**
-- https://ibc.cosmos.network/main/ibc/overview
-- https://github.com/cosmos/ibc-go
 
 [↑ Índice](#indice)
 ---
@@ -27317,10 +23574,6 @@
 
 **Remediação:** Salt imprevisível; validar ocupante; desenho robusto.
 
-**Fontes:**
-- https://github.com/CosmWasm/cosmwasm
-- https://docs.cosmwasm.com/
-
 [↑ Índice](#indice)
 ---
 
@@ -27344,10 +23597,6 @@
 **Variantes:** Governance exec (prior), gov authz (new).
 
 **Remediação:** Allowlist; revisar propostas; limitar autoridade.
-
-**Fontes:**
-- https://github.com/cosmos/cosmos-sdk/tree/main/x/gov
-- https://github.com/cosmos/cosmos-sdk
 
 [↑ Índice](#indice)
 ---
@@ -27373,10 +23622,6 @@
 
 **Remediação:** Checar sucesso; retry seguro; gas adequado.
 
-**Fontes:**
-- https://docs.optimism.io/stack/transactions/deposit-flow
-- https://docs.optimism.io/
-
 [↑ Índice](#indice)
 ---
 
@@ -27400,10 +23645,6 @@
 **Variantes:** CREATE2 (prior), zkSync address (new).
 
 **Remediação:** Usar API do zkSync; não assumir fórmula EVM.
-
-**Fontes:**
-- https://docs.zksync.io/zksync-protocol/differences/evm-instructions
-- https://docs.zksync.io/
 
 [↑ Índice](#indice)
 ---
@@ -27429,10 +23670,6 @@
 
 **Remediação:** Usar u256/tipos limitados; range checks; testar.
 
-**Fontes:**
-- https://book.cairo-lang.org/
-- https://docs.starknet.io/
-
 [↑ Índice](#indice)
 ---
 
@@ -27456,10 +23693,6 @@
 **Variantes:** Bridge replay (prior), exit proof (new).
 
 **Remediação:** Registrar nullifier; checar consumo; validar prova.
-
-**Fontes:**
-- https://docs.polygon.technology/pos/
-- https://github.com/0xPolygon
 
 [↑ Índice](#indice)
 ---
@@ -27485,10 +23718,6 @@
 
 **Remediação:** Tratar forced inclusion; não confiar só no sequencer.
 
-**Fontes:**
-- https://docs.arbitrum.io/how-arbitrum-works/sequencer
-- https://docs.optimism.io/
-
 [↑ Índice](#indice)
 ---
 
@@ -27512,10 +23741,6 @@
 **Variantes:** Fraud proof (prior), fault proof DA (new).
 
 **Remediação:** Garantir DA; incentivos; janela adequada.
-
-**Fontes:**
-- https://docs.optimism.io/stack/fault-proofs/fp-components
-- https://specs.optimism.io/fault-proof/index.html
 
 [↑ Índice](#indice)
 ---
@@ -27541,10 +23766,6 @@
 
 **Remediação:** Esperar finalização; checar estado; não creditar cedo.
 
-**Fontes:**
-- https://docs.optimism.io/stack/transactions/withdrawal-flow
-- https://docs.arbitrum.io/
-
 [↑ Índice](#indice)
 ---
 
@@ -27568,10 +23789,6 @@
 **Variantes:** zk soundness (prior), under-constrained (new).
 
 **Remediação:** Restringir todos os sinais; auditoria; testes negativos.
-
-**Fontes:**
-- https://github.com/0xPARC/zk-bug-tracker
-- https://github.com/iden3/circom
 
 [↑ Índice](#indice)
 ---
@@ -27597,10 +23814,6 @@
 
 **Remediação:** Range checks; Num2Bits; testar limites.
 
-**Fontes:**
-- https://github.com/0xPARC/zk-bug-tracker
-- https://github.com/iden3/circom
-
 [↑ Índice](#indice)
 ---
 
@@ -27624,10 +23837,6 @@
 **Variantes:** Fiat-Shamir domain (prior-m4), nullifier (new).
 
 **Remediação:** Domain separation; binding de contexto; registrar.
-
-**Fontes:**
-- https://github.com/0xPARC/zk-bug-tracker
-- https://eprint.iacr.org/2019/191
 
 [↑ Índice](#indice)
 ---
@@ -27653,10 +23862,6 @@
 
 **Remediação:** Nonce único; RFC6979; CSPRNG; proteger estado.
 
-**Fontes:**
-- https://datatracker.ietf.org/doc/html/rfc6979
-- https://eprint.iacr.org/2020/1390
-
 [↑ Índice](#indice)
 ---
 
@@ -27680,10 +23885,6 @@
 **Variantes:** Merkle second preimage (prior), multiproof (new).
 
 **Remediação:** Verificar índices/ordem; usar lib auditada; testar.
-
-**Fontes:**
-- https://docs.openzeppelin.com/contracts/5.x/api/utils#MerkleProof
-- https://github.com/OpenZeppelin/openzeppelin-contracts
 
 [↑ Índice](#indice)
 ---
@@ -27709,10 +23910,6 @@
 
 **Remediação:** domainSeparator completo; nonce; chainId.
 
-**Fontes:**
-- https://eips.ethereum.org/EIPS/eip-712
-- https://docs.openzeppelin.com/contracts/5.x/api/utils#EIP712
-
 [↑ Índice](#indice)
 ---
 
@@ -27736,10 +23933,6 @@
 **Variantes:** Bridge log (prior), emitter check (new).
 
 **Remediação:** Checar emitter; prova de estado; validar origem.
-
-**Fontes:**
-- https://consensys.github.io/smart-contract-best-practices/
-- https://blog.chain.link/cross-chain-bridge-vulnerabilities/
 
 [↑ Índice](#indice)
 ---
@@ -27765,10 +23958,6 @@
 
 **Remediação:** Exigir finalidade; confirmações; prova robusta.
 
-**Fontes:**
-- https://blog.chain.link/cross-chain-bridge-vulnerabilities/
-- https://ethereum.org/en/developers/docs/bridges/
-
 [↑ Índice](#indice)
 ---
 
@@ -27792,10 +23981,6 @@
 **Variantes:** Oracle median (prior), quorum (new).
 
 **Remediação:** Quorum alto; limites de desvio; múltiplas fontes.
-
-**Fontes:**
-- https://chain.link/education-hub/market-manipulation-vs-oracle-exploits
-- https://docs.chain.link/data-feeds
 
 [↑ Índice](#indice)
 ---
@@ -27821,10 +24006,6 @@
 
 **Remediação:** Fallback robusto; pausar em divergência; limites.
 
-**Fontes:**
-- https://chain.link/education-hub/market-manipulation-vs-oracle-exploits
-- https://docs.chain.link/data-feeds
-
 [↑ Índice](#indice)
 ---
 
@@ -27848,10 +24029,6 @@
 **Variantes:** Bridge reorg (feito), time-bandit (new).
 
 **Remediação:** Distribuir valor; PBS; reduzir MEV concentrado.
-
-**Fontes:**
-- https://www.paradigm.xyz/2021/02/mev-and-me
-- https://ethereum.org/en/developers/docs/mev/
 
 [↑ Índice](#indice)
 ---
@@ -27877,10 +24054,6 @@
 
 **Remediação:** Proteção por spot; limites apertados; oráculo fresco.
 
-**Fontes:**
-- https://www.paradigm.xyz/2021/02/mev-and-me
-- https://chain.link/education-hub/market-manipulation-vs-oracle-exploits
-
 [↑ Índice](#indice)
 ---
 
@@ -27904,10 +24077,6 @@
 **Variantes:** CL.TE smuggling (prior), CL.0 (new).
 
 **Remediação:** Consumir corpo; não reusar conexão; normalizar.
-
-**Fontes:**
-- https://portswigger.net/research/browser-powered-desync-attacks
-- https://portswigger.net/web-security/request-smuggling
 
 [↑ Índice](#indice)
 ---
@@ -27933,10 +24102,6 @@
 
 **Remediação:** Match exato; PKCE; registrar URIs.
 
-**Fontes:**
-- https://datatracker.ietf.org/doc/html/rfc6749#section-10.6
-- https://oauth.net/2/pkce/
-
 [↑ Índice](#indice)
 ---
 
@@ -27960,10 +24125,6 @@
 **Variantes:** JWT alg none (prior-m?), OIDC id_token (new).
 
 **Remediação:** Verificar assinatura; JWKS; alg fixo; validar claims.
-
-**Fontes:**
-- https://openid.net/specs/openid-connect-core-1_0.html
-- https://datatracker.ietf.org/doc/html/rfc7519
 
 [↑ Índice](#indice)
 ---
@@ -27989,10 +24150,6 @@
 
 **Remediação:** Sanitizar operadores; tipos estritos; validar.
 
-**Fontes:**
-- https://owasp.org/www-community/Injection_Flaws
-- https://portswigger.net/web-security/nosql-injection
-
 [↑ Índice](#indice)
 ---
 
@@ -28016,10 +24173,6 @@
 **Variantes:** SSTI generic (prior-h6), Jinja2 (new).
 
 **Remediação:** Não renderizar input; sandbox; autoescape.
-
-**Fontes:**
-- https://portswigger.net/web-security/server-side-template-injection
-- https://cwe.mitre.org/data/definitions/1336.html
 
 [↑ Índice](#indice)
 ---
@@ -28045,10 +24198,6 @@
 
 **Remediação:** CSPRNG; token longo; expiração; one-time.
 
-**Fontes:**
-- https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html
-- https://cwe.mitre.org/data/definitions/640.html
-
 [↑ Índice](#indice)
 ---
 
@@ -28072,10 +24221,6 @@
 **Variantes:** OTP brute (feito), coupon race (new).
 
 **Remediação:** Transação atômica; lock; idempotência; constraint única.
-
-**Fontes:**
-- https://portswigger.net/web-security/race-conditions
-- https://cwe.mitre.org/data/definitions/362.html
 
 [↑ Índice](#indice)
 ---
@@ -28101,10 +24246,6 @@
 
 **Remediação:** Block Public Access; condições robustas; least privilege.
 
-**Fontes:**
-- https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-policy-language-overview.html
-- https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html
-
 [↑ Índice](#indice)
 ---
 
@@ -28128,10 +24269,6 @@
 **Variantes:** GitHub Actions injection (prior), env entrypoint (new).
 
 **Remediação:** Env sanitizado; comando fixo; isolar PR não confiável.
-
-**Fontes:**
-- https://docs.docker.com/reference/dockerfile/
-- https://owasp.org/www-community/attacks/Command_Injection
 
 [↑ Índice](#indice)
 ---
@@ -28157,10 +24294,6 @@
 
 **Remediação:** Field presence; wrappers; validar; não usar default como escopo.
 
-**Fontes:**
-- https://protobuf.dev/programming-guides/proto3/
-- https://protobuf.dev/programming-guides/field_presence/
-
 [↑ Índice](#indice)
 ---
 
@@ -28184,10 +24317,6 @@
 **Variantes:** Comptroller (prior), market listing (new).
 
 **Remediação:** collateralFactor=0 inicial; validar oráculo/liquidez; timelock.
-
-**Fontes:**
-- https://docs.compound.finance/v2/
-- https://github.com/compound-finance/compound-protocol
 
 [↑ Índice](#indice)
 ---
@@ -28213,10 +24342,6 @@
 
 **Remediação:** Arredondar a favor do protocolo; limites; invariantes.
 
-**Fontes:**
-- https://aave.com/docs/developers/liquidations
-- https://docs.compound.finance/v2/
-
 [↑ Índice](#indice)
 ---
 
@@ -28240,10 +24365,6 @@
 **Variantes:** accRewardPerShare dust (prior-m6), redistribution (new).
 
 **Remediação:** Correção de erro robusta; invariantes; testes de estresse.
-
-**Fontes:**
-- https://docs.liquity.org/
-- https://github.com/liquity/dev
 
 [↑ Índice](#indice)
 ---
@@ -28269,10 +24390,6 @@
 
 **Remediação:** Fontes coerentes; pausar em divergência; limites.
 
-**Fontes:**
-- https://chain.link/education-hub/market-manipulation-vs-oracle-exploits
-- https://docs.makerdao.com/
-
 [↑ Índice](#indice)
 ---
 
@@ -28296,10 +24413,6 @@
 **Variantes:** Supply cap (prior), multi-account (new).
 
 **Remediação:** Cap global; agregar por ativo; monitorar.
-
-**Fontes:**
-- https://github.com/aave/aave-v3-core
-- https://docs.aave.com/
 
 [↑ Índice](#indice)
 ---
@@ -28325,10 +24438,6 @@
 
 **Remediação:** Execução privada; randomizar; limites de slippage.
 
-**Fontes:**
-- https://docs.frax.finance/
-- https://github.com/FraxFinance
-
 [↑ Índice](#indice)
 ---
 
@@ -28352,10 +24461,6 @@
 **Variantes:** RWA oracle (prior), NAV window (new).
 
 **Remediação:** Fechar janela; taxas; gates; atualização frequente.
-
-**Fontes:**
-- https://docs.ondo.finance/
-- https://chain.link/education-hub/market-manipulation-vs-oracle-exploits
 
 [↑ Índice](#indice)
 ---
@@ -28381,10 +24486,6 @@
 
 **Remediação:** TWAP; limites; curva robusta; auditar expiração.
 
-**Fontes:**
-- https://docs.pendle.finance/
-- https://github.com/pendle-finance
-
 [↑ Índice](#indice)
 ---
 
@@ -28408,10 +24509,6 @@
 **Variantes:** GMX oracle (prior), GLP pricing (new).
 
 **Remediação:** TWAP; taxas dinâmicas; limites; oráculo robusto.
-
-**Fontes:**
-- https://docs.gmx.io/
-- https://chain.link/education-hub/market-manipulation-vs-oracle-exploits
 
 [↑ Índice](#indice)
 ---
@@ -28437,10 +24534,6 @@
 
 **Remediação:** Rampas lentas; limites; monitorar; alertar LPs.
 
-**Fontes:**
-- https://github.com/curvefi/curve-contract
-- https://resources.curve.finance/
-
 [↑ Índice](#indice)
 ---
 
@@ -28464,10 +24557,6 @@
 **Variantes:** Fair LP pricing (prior-m6), v3 range (new).
 
 **Remediação:** Precificar por faixa; haircuts; limites.
-
-**Fontes:**
-- https://docs.uniswap.org/concepts/protocol/concentrated-liquidity
-- https://github.com/Uniswap/v3-core
 
 [↑ Índice](#indice)
 ---
@@ -28493,10 +24582,6 @@
 
 **Remediação:** Fees coerentes; limites; invariantes.
 
-**Fontes:**
-- https://docs.balancer.fi/
-- https://github.com/balancer/balancer-v2-monorepo
-
 [↑ Índice](#indice)
 ---
 
@@ -28520,10 +24605,6 @@
 **Variantes:** v4 flash accounting (prior-m1), hook state (new).
 
 **Remediação:** Isolar estado; validar origem; limites.
-
-**Fontes:**
-- https://docs.uniswap.org/contracts/v4/overview
-- https://github.com/Uniswap/v4-core
 
 [↑ Índice](#indice)
 ---
@@ -28549,10 +24630,6 @@
 
 **Remediação:** Média temporal; amostragem contínua; limites.
 
-**Fontes:**
-- https://docs.gmx.io/
-- https://www.paradigm.xyz/2021/02/mev-and-me
-
 [↑ Índice](#indice)
 ---
 
@@ -28576,10 +24653,6 @@
 **Variantes:** Options pricing (prior), IV static (new).
 
 **Remediação:** IV dinâmica; oráculo de vol; limites; skew.
-
-**Fontes:**
-- https://www.paradigm.xyz/2021/02/mev-and-me
-- https://chain.link/education-hub/market-manipulation-vs-oracle-exploits
 
 [↑ Índice](#indice)
 ---
@@ -28605,10 +24678,6 @@
 
 **Remediação:** Approve exato; zerar; Permit2; auditar adapters.
 
-**Fontes:**
-- https://docs.uniswap.org/contracts/permit2/overview
-- https://consensys.github.io/smart-contract-best-practices/
-
 [↑ Índice](#indice)
 ---
 
@@ -28632,10 +24701,6 @@
 **Variantes:** 4626 rounding (prior), inflation attack (new).
 
 **Remediação:** Virtual shares (OZ); dead shares; depósito mínimo inicial.
-
-**Fontes:**
-- https://docs.openzeppelin.com/contracts/5.x/erc4626
-- https://github.com/OpenZeppelin/openzeppelin-contracts
 
 [↑ Índice](#indice)
 ---
@@ -28661,10 +24726,6 @@
 
 **Remediação:** Contabilidade interna; não usar balanceOf cru; limites.
 
-**Fontes:**
-- https://docs.openzeppelin.com/contracts/5.x/erc4626
-- https://eips.ethereum.org/EIPS/eip-4626
-
 [↑ Índice](#indice)
 ---
 
@@ -28688,10 +24749,6 @@
 **Variantes:** Aggregator allowance (feito), zap slippage (new).
 
 **Remediação:** Validar minOut por oráculo; allowlist; limites.
-
-**Fontes:**
-- https://consensys.github.io/smart-contract-best-practices/
-- https://docs.uniswap.org/contracts/permit2/overview
 
 [↑ Índice](#indice)
 ---
@@ -28717,10 +24774,6 @@
 
 **Remediação:** Limites de época robustos; frequência; proteções.
 
-**Fontes:**
-- https://docs.lido.fi/
-- https://github.com/lidofinance/lido-dao
-
 [↑ Índice](#indice)
 ---
 
@@ -28744,10 +24797,6 @@
 **Variantes:** Gauge last-minute (prior-h5), harvest accounting (new).
 
 **Remediação:** Harvest forçado; accrual contínuo; invariantes.
-
-**Fontes:**
-- https://docs.convexfinance.com/
-- https://github.com/convex-eth/platform
 
 [↑ Índice](#indice)
 ---
@@ -28773,10 +24822,6 @@
 
 **Remediação:** TWAP; limites; pool profundo; oráculo robusto.
 
-**Fontes:**
-- https://docs.olympusdao.finance/
-- https://chain.link/education-hub/market-manipulation-vs-oracle-exploits
-
 [↑ Índice](#indice)
 ---
 
@@ -28800,10 +24845,6 @@
 **Variantes:** Gauge vote (prior), liquidity direction (new).
 
 **Remediação:** Snapshot temporal; vote locking; limites.
-
-**Fontes:**
-- https://docs.tokemak.xyz/
-- https://consensys.github.io/smart-contract-best-practices/
 
 [↑ Índice](#indice)
 ---
@@ -28829,10 +24870,6 @@
 
 **Remediação:** Checar subjacente; pausar em depeg; limites.
 
-**Fontes:**
-- https://chain.link/education-hub/market-manipulation-vs-oracle-exploits
-- https://docs.abracadabra.money/
-
 [↑ Índice](#indice)
 ---
 
@@ -28856,10 +24893,6 @@
 **Variantes:** Profit lock (feito), self-repaying (new).
 
 **Remediação:** Accrual por tempo; lock; invariantes.
-
-**Fontes:**
-- https://docs.alchemix.fi/
-- https://consensys.github.io/smart-contract-best-practices/
 
 [↑ Índice](#indice)
 ---
@@ -28885,10 +24918,6 @@
 
 **Remediação:** Tratar stored payload; ordem robusta; recuperação.
 
-**Fontes:**
-- https://docs.layerzero.network/
-- https://github.com/LayerZero-Labs
-
 [↑ Índice](#indice)
 ---
 
@@ -28912,10 +24941,6 @@
 **Variantes:** Bridge emitter (prior-n5), guardian set (new).
 
 **Remediação:** Validar índice/expiração; rejeitar set antigo; monitorar.
-
-**Fontes:**
-- https://docs.wormhole.com/
-- https://github.com/wormhole-foundation/wormhole
 
 [↑ Índice](#indice)
 ---
@@ -28941,10 +24966,6 @@
 
 **Remediação:** Janela de saque >= disputa; escrow; detecção rápida.
 
-**Fontes:**
-- https://github.com/Layr-Labs/eigenlayer-contracts
-- https://consensys.github.io/smart-contract-best-practices/
-
 [↑ Índice](#indice)
 ---
 
@@ -28968,10 +24989,6 @@
 **Variantes:** AMO front-run (prior-n9), treasury swap (new).
 
 **Remediação:** TWAP; execução privada; limites de slippage; DEX agregador.
-
-**Fontes:**
-- https://www.paradigm.xyz/2021/02/mev-and-me
-- https://consensys.github.io/smart-contract-best-practices/
 
 [↑ Índice](#indice)
 ---
@@ -28997,10 +25014,6 @@
 
 **Remediação:** Binding ao account; sem parâmetros do chamador; validar.
 
-**Fontes:**
-- https://github.com/Uniswap/merkle-distributor
-- https://docs.openzeppelin.com/contracts/5.x/api/utils#MerkleProof
-
 [↑ Índice](#indice)
 ---
 
@@ -29024,10 +25037,6 @@
 **Variantes:** Wormhole guardian (prior-n11), rate bucket (new).
 
 **Remediação:** Teto agregado; janela deslizante; monitorar; pausas.
-
-**Fontes:**
-- https://docs.chain.link/ccip
-- https://github.com/smartcontractkit/ccip
 
 [↑ Índice](#indice)
 ---

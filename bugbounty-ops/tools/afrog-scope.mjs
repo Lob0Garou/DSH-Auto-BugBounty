@@ -4,7 +4,7 @@
  *
  * Converts `<engagementDir>/scope.json` into:
  *   1. `<engagementDir>/state/afrog-policy.yaml` (single-engagement strict policy)
- *   2. `C:\Users\Yuri\.dsh\afrog\policy.yaml` (shared MCP daemon policy merging active targets,
+ *   2. `%USERPROFILE%\.dsh\afrog\policy.yaml` (shared MCP daemon policy merging active targets,
  *      with default `readonly` when no active targets exist)
  *   3. Optionally reloads ONLY the local `afrog.exe mcp` sidecar (`127.0.0.1:16870`) so active
  *      DSH chats see the updated allow_hosts immediately without restarting `dsh web`.

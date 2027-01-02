@@ -13,8 +13,8 @@
     "allow_same_root_cause_after_archive": false,
     "max_technical_retries": 1
   },
-  "cordis_patch_path": "C:/Users/Yuri/.dsh/profiles/web/cordis.patch.yml",
-  "credentials_path": "C:/Users/Yuri/.dsh/.credentials.yaml",
+  "cordis_patch_path": "%USERPROFILE%/.dsh/profiles/web/cordis.patch.yml",
+  "credentials_path": "%USERPROFILE%/.dsh/.credentials.yaml",
   "slots": {
     "reviewer_a": {
       "enabled": true,

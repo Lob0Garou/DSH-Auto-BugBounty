@@ -25,13 +25,13 @@ assuming a particular provider or model exists.
 Run Python from the engine directory, not the harness repository:
 
 ~~~powershell
-$SRE = "C:\Users\Yuri\Documents\Codex\2026-11-08\https-chatgpt-com-share-6af03c4a-2ca8-3\outputs\security-research-engine"
+$SRE = "$env:USERPROFILE\Documents\Codex\2026-11-08\https-chatgpt-com-share-6af03c4a-2ca8-3\outputs\security-research-engine"
 $DB = "$env:USERPROFILE\sre\engagements.sqlite3"
 Set-Location -LiteralPath $SRE
 python -X utf8 -B -m research_engine --db $DB validate
 ~~~
 
-For Bash/MSYS, translate these paths to /c/Users/Yuri/... and use the same Python
+For Bash/MSYS, translate these paths to `/c/Users/<user>/...` (the MSYS form of `%USERPROFILE%`) and use the same Python
 arguments. Resolve working files to absolute paths before changing directories.
 
 Read current counts, catalog_digest and problems from the database and

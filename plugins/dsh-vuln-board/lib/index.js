@@ -1,5 +1,6 @@
 import path from 'node:path';
 import fs from 'node:fs';
+import os from 'node:os';
 import { loadBoardState, updateChainStatus } from './board-data.mjs';
 
 const STATE_ROUTE = '/api/dsh-vuln-board/state';
@@ -7,8 +8,8 @@ const CHAIN_ROUTE = '/api/dsh-vuln-board/chain-status';
 const MAX_BODY_BYTES = 8192;
 
 const ALLOWED_ROOTS = [
-  path.resolve('C:\\Users\\Yuri\\Desktop\\Yuri\\deepseek-harness'),
-  path.resolve('C:\\Users\\Yuri\\Desktop\\Yuri'),
+  path.resolve(path.join(os.homedir(), 'Desktop', 'Yuri', 'deepseek-harness')),
+  path.resolve(path.join(os.homedir(), 'Desktop', 'Yuri')),
 ];
 
 export const name = 'dsh-vuln-board';

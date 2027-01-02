@@ -1,5 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
+
+const DEFAULT_HARNESS_ROOT = path.join(os.homedir(), 'Desktop', 'Yuri', 'deepseek-harness');
+const DEFAULT_DSH_HOME = path.join(os.homedir(), '.dsh');
 
 export const TIERS = ['INFO', 'LOW', 'MEDIUM', 'HIGH', 'CRITICAL'];
 const TIER_RANK = { INFO: 0, LOW: 1, MEDIUM: 2, HIGH: 3, CRITICAL: 4 };
@@ -111,7 +115,7 @@ export function hasBoardData(dir) {
   return false;
 }
 
-export function listAvailableEngagements({ harnessRoot = 'C:\\Users\\Yuri\\Desktop\\Yuri\\deepseek-harness' } = {}) {
+export function listAvailableEngagements({ harnessRoot = DEFAULT_HARNESS_ROOT } = {}) {
   const seen = new Map();
   const roots = [
     path.join(harnessRoot, 'bugbounty-ops', 'esteira', 'engagements'),
@@ -156,9 +160,9 @@ function pickTopEngagementMention(text, nonHuntDirs) {
 export function resolveCanonicalWorkspaceDir(
   workspacePath,
   {
-    harnessRoot = 'C:\\Users\\Yuri\\Desktop\\Yuri\\deepseek-harness',
+    harnessRoot = DEFAULT_HARNESS_ROOT,
     sessionId = null,
-    dshHome = 'C:\\Users\\Yuri\\.dsh',
+    dshHome = DEFAULT_DSH_HOME,
     autoPersistLink = true,
   } = {}
 ) {
@@ -516,9 +520,9 @@ export function computeChainingEdges(vulns, explicitChains = []) {
 export function loadBoardState(
   workspacePath,
   {
-    harnessRoot = 'C:\\Users\\Yuri\\Desktop\\Yuri\\deepseek-harness',
+    harnessRoot = DEFAULT_HARNESS_ROOT,
     sessionId = null,
-    dshHome = 'C:\\Users\\Yuri\\.dsh',
+    dshHome = DEFAULT_DSH_HOME,
     overrideDir = null,
   } = {}
 ) {
@@ -692,7 +696,7 @@ export function loadBoardState(
  * Never opens state.sqlite or mutates any deep-hunt file.
  */
 export function loadDeepHuntSnapshot({
-  harnessRoot = 'C:\\Users\\Yuri\\Desktop\\Yuri\\deepseek-harness',
+  harnessRoot = DEFAULT_HARNESS_ROOT,
 } = {}) {
   const snapPath = path.join(harnessRoot, 'bugbounty-ops', 'deep-hunt', 'data', 'board-snapshot.json');
   const raw = readJsonSafe(snapPath, null);
@@ -725,7 +729,7 @@ export function loadDeepHuntSnapshot({
 export function updateChainStatus(
   workspacePath,
   { chainId, status, fromId = null, toId = null, title = null, escalatedTier = 'HIGH', rationale = null, overrideDir = null },
-  { harnessRoot = 'C:\\Users\\Yuri\\Desktop\\Yuri\\deepseek-harness', sessionId = null, dshHome = 'C:\\Users\\Yuri\\.dsh' } = {}
+  { harnessRoot = DEFAULT_HARNESS_ROOT, sessionId = null, dshHome = DEFAULT_DSH_HOME } = {}
 ) {
   if (!VALID_CHAIN_STATUSES.has(status)) {
     throw new Error(`Status inválido "${status}"`);

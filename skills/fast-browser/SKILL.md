@@ -33,7 +33,7 @@ In DSH, **`hb_*` (`dsh-hyper-browser` / `hyper-browser` skill)** is the **PRIMAR
 
 ## Optional Headless Fallback (`agent-browser` CLI — only when `hb_*` is unavailable)
 
-Use `agent-browser` ONLY in headless isolated sessions (`--session <name>`) or against the dedicated DSH browser (`--cdp 9229`, started via `C:\Users\Yuri\.dsh\bin\dsh-chrome.cmd -Headless`):
+Use `agent-browser` ONLY in headless isolated sessions (`--session <name>`) or against the dedicated DSH browser (`--cdp 9229`, started via `%USERPROFILE%\.dsh\bin\dsh-chrome.cmd -Headless`):
 
 - **Use `snapshot -i`** (interactive elements only, ~200-400 tokens with `@e1`, `@e2` refs). Never dump full DOM or take screenshots inside the interaction loop.
 - **Batch known steps in one shell command** (`;` in PowerShell) whenever targets are known, minimizing LLM round-trips.

@@ -19,8 +19,19 @@ const execFileAsync = promisify(execFile);
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const HARNESS_ROOT = path.resolve(HERE, '..', '..');
 
+function expandEnvVars(value) {
+  if (typeof value === 'string') {
+    return value.replace(/%([A-Za-z_][A-Za-z0-9_]*)%/g, (match, name) => process.env[name] ?? match);
+  }
+  if (Array.isArray(value)) return value.map(expandEnvVars);
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, expandEnvVars(item)]));
+  }
+  return value;
+}
+
 export function loadRoutes(routesPath = path.join(HERE, 'routes.json')) {
-  return JSON.parse(fs.readFileSync(routesPath, 'utf8'));
+  return expandEnvVars(JSON.parse(fs.readFileSync(routesPath, 'utf8')));
 }
 
 export function computeCommonPayloadSha256(systemPrompt, userPrompt) {

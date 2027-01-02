@@ -43,11 +43,11 @@ def manifest():
 
 
 def catalog():
-    raw = (BASE/'references/catalog.json').read_bytes()
+    text = (BASE/'references/catalog.json').read_bytes().decode('utf-8-sig').replace('\r\n', '\n').replace('\r', '\n')
     info = manifest()
-    if sha(raw) != info['catalog_sha256']:
+    if sha(text.encode('utf-8')) != info['catalog_sha256']:
         raise ValueError('Catalog hash mismatch')
-    cards = json.loads(raw)
+    cards = json.loads(text)
     expected = [method for corpus in info['corpora'] for method in corpus['ids']]
     if ([c['id'] for c in cards] != expected or len(set(expected)) != len(expected)
             or len(cards) != info['cards']):
@@ -61,73 +61,7 @@ def catalog():
 def normalize_id(value):
     if re.fullmatch(r'[mM]\d{4}', value):
         return value.upper()
-    if re.fullmatch(r'\d{1,4}', value):
-        return f'{int(value):03d}'
-    raise ValueError('Use an original numeric ID or an explicit M0001-style method ID')
-
-
-def extend_campaign(source_path, output_path):
-    """Copy a compatible old ledger and append obligations; never write the source."""
-    source = Path(source_path).resolve(strict=True)
-    output = Path(output_path).resolve()
-    if not source.is_file() or output == source or output.parent != source.parent:
-        raise ValueError('Extension requires a different output filename in the same evidence directory')
-    if output.exists() or output.is_symlink():
-        raise ValueError('Extension output already exists; refusing to overwrite it')
-    cards, info = catalog(), manifest()
-    previous = info['extension_from']
-    old = sqlite3.connect(source.as_uri()+'?mode=ro', uri=True)
-    old.row_factory = sqlite3.Row
-    new = None
-    try:
-        old_hash = old.execute("SELECT value FROM meta WHERE key='catalog_hash'").fetchone()[0]
-        if old_hash != previous['campaign_catalog_hash']:
-            raise ValueError('Unknown or already-current source catalog; explicit extension refused')
-        if old.execute('PRAGMA integrity_check').fetchone()[0] != 'ok':
-            raise ValueError('Source database integrity check failed')
-        old_ids = set(previous['ids'])
-        surfaces = list(old.execute('SELECT id FROM surfaces'))
-        for surface in surfaces:
-            baseline = list(old.execute("SELECT id,methods FROM tasks WHERE surface=? AND layer='baseline'", (surface['id'],)))
-            actual = [json.loads(row['methods']) for row in baseline]
-            if len(actual) != len(old_ids) or any(len(ids) != 1 for ids in actual):
-                raise ValueError('Incomplete legacy baseline; repair or review it before extension')
-            if {ids[0] for ids in actual} != old_ids:
-                raise ValueError('Legacy baseline IDs differ from the compatible catalog')
-            if any(row['id'] != surface['id']+':'+json.loads(row['methods'])[0] for row in baseline):
-                raise ValueError('Legacy task identities are inconsistent')
-        for row in old.execute('SELECT methods FROM tasks'):
-            if not set(json.loads(row['methods'])).issubset(old_ids):
-                raise ValueError('Unexpected method IDs in legacy task history')
-        with output.open('xb'):
-            pass
-        new = sqlite3.connect(output)
-        old.backup(new)
-        new.execute('PRAGMA foreign_keys = ON')
-        added = 0
-        with new:
-            for surface in surfaces:
-                for card in cards:
-                    if card['id'] in old_ids:
-                        continue
-                    new.execute('INSERT INTO tasks(id,surface,layer,methods,state) VALUES(?,?,?,?,?)',
-                                (surface['id']+':'+card['id'], surface['id'], 'baseline', dump([card['id']]), 'pending'))
-                    added += 1
-            new.execute('UPDATE surfaces SET review=NULL')
-            new.execute("UPDATE meta SET value=? WHERE key='catalog_hash'", (sha(dump(cards).encode()),))
-            new.execute('INSERT INTO events(at,action,payload) VALUES(?,?,?)',
-                        (datetime.now(timezone.utc).isoformat(), 'catalog-extension',
-                         dump(dict(from_catalog_hash=old_hash, to_catalog_hash=sha(dump(cards).encode()),
-                                   source_database=source.name, added_obligations=added,
-                                   surface_reviews_invalidated=len(surfaces)))))
-        if new.execute('PRAGMA integrity_check').fetchone()[0] != 'ok':
-            raise ValueError('Extended database integrity check failed; do not use the output')
-        return dict(output=str(output), source_opened_read_only=True, added_obligations=added,
-                    surfaces=len(surfaces), baseline_per_surface=len(cards))
-    finally:
-        if new is not None:
-            new.close()
-        old.close()
+    raise ValueError('Use an explicit M0001-style method ID (M0001-M1000)')
 
 
 def origin(url):
@@ -152,7 +86,7 @@ class Campaign:
         self.config = json.loads(self.conn.execute("SELECT value FROM meta WHERE key='config'").fetchone()[0])
         if self.conn.execute("SELECT value FROM meta WHERE key='catalog_hash'").fetchone()[0] != sha(dump(catalog()).encode()):
             self.conn.close()
-            raise ValueError('Campaign catalog differs; use extend-catalog --db OLD --out NEW in the same directory, or the original bundle')
+            raise ValueError('Campaign catalog differs; initialize a new campaign database with the current catalog')
 
     @classmethod
     def create(cls, path, config):
@@ -456,7 +390,7 @@ class Campaign:
         invalid = sum(t['state'] in FINAL and not valid(t['evidence']) for t in tasks)
         unreviewed, missing_pairs, invalid_mix, invalid_baseline = 0, 0, 0, 0
         surfaces = list(self.conn.execute('SELECT * FROM surfaces'))
-        pair_expected = pair_materialized = cross_expected = cross_materialized = 0
+        pair_expected = pair_materialized = 0
         for surface in surfaces:
             expected = expected_ids
             baseline = [t for t in tasks if t['surface'] == surface['id'] and t['layer'] == 'baseline']
@@ -472,9 +406,6 @@ class Campaign:
             missing_pairs += len(applicable)*(len(applicable)-1)-len(pairs)
             pair_expected += len(applicable)*(len(applicable)-1)
             pair_materialized += len(pairs)
-            corpus_sizes = Counter(corpus_of[method] for method in applicable)
-            cross_expected += len(applicable)*(len(applicable)-1)-sum(n*(n-1) for n in corpus_sizes.values())
-            cross_materialized += sum(corpus_of[a] != corpus_of[b] for a, b in pairs)
             invalid_mix += sum(not set(t['methods']).issubset(applicable) for t in mixes
                                if t['state'] in {'confirmed', 'not_reproduced'})
         events = list(self.conn.execute('SELECT * FROM events ORDER BY seq'))
@@ -504,8 +435,7 @@ class Campaign:
                     unreviewed_surfaces=unreviewed, unmaterialized_ordered_pairs=missing_pairs,
                     deferred_candidate_events=outstanding,
                     corpus_coverage=coverage,
-                    ordered_pair_coverage=dict(expected=pair_expected, materialized=pair_materialized,
-                        expected_cross_corpus=cross_expected, materialized_cross_corpus=cross_materialized),
+                    ordered_pair_coverage=dict(expected=pair_expected, materialized=pair_materialized),
                     meaning='Local ledger closure only; evidence semantics and live execution require agent review')
 
 
@@ -522,9 +452,6 @@ def main():
     cards.add_argument('--limit', type=int, default=25)
     cards.add_argument('--full', action='store_true')
     cards.add_argument('--corpus', choices=[c['id'] for c in manifest()['corpora']])
-    extension = sub.add_parser('extend-catalog')
-    extension.add_argument('--db', required=True)
-    extension.add_argument('--out', required=True)
     init = sub.add_parser('init')
     init.add_argument('--db', required=True)
     init.add_argument('--config', required=True)
@@ -559,9 +486,6 @@ def main():
         if not args.full:
             values = [{k:c[k] for k in ['id', 'corpus', 'title', 'category', 'source_file', 'source_start_line']} for c in values]
         print(dump(values))
-        return
-    if args.command == 'extend-catalog':
-        print(dump(extend_campaign(args.db, args.out)))
         return
     campaign = Campaign.create(args.db, read_json(args.config)) if args.command == 'init' else Campaign(args.db)
     try:

@@ -1,8 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
 
-const DEFAULT_ENGAGEMENTS_ROOT = 'C:\\Users\\Yuri\\Desktop\\Yuri\\deepseek-harness\\bugbounty-ops\\esteira\\engagements';
-const HARNESS_ROOT = 'C:\\Users\\Yuri\\Desktop\\Yuri\\deepseek-harness';
+const HARNESS_ROOT = path.join(os.homedir(), 'Desktop', 'Yuri', 'deepseek-harness');
+const DEFAULT_ENGAGEMENTS_ROOT = path.join(HARNESS_ROOT, 'bugbounty-ops', 'esteira', 'engagements');
 const ROUTE_PATH = '/api/dsh-new-hunt/create';
 const MAX_BODY_BYTES = 8192;
 

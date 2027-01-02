@@ -16,11 +16,13 @@
 import { spawn } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, mkdirSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
+import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const RUNNER = join(HERE, 'ask.mjs');
-const SCOPES_ROOT = 'C:/Users/Yuri/Desktop/Yuri/deepseek-harness/bugbounty-ops/scopes';
+const SCOPES_ROOT = process.env.DSH_SCOPES_ROOT
+  || join(os.homedir(), 'Desktop', 'Yuri', 'deepseek-harness', 'bugbounty-ops', 'scopes');
 
 const argv = process.argv.slice(2);
 const target = argv.find((a) => !a.startsWith('--'));

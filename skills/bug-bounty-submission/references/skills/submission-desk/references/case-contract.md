@@ -1,6 +1,6 @@
 # Case and CLI contract
 
-CLI: `C:/Users/Yuri/Desktop/Yuri/deepseek-harness/bugbounty-ops/tools/submission-desk/desk.mjs`.
+CLI: `%USERPROFILE%/Desktop/Yuri/deepseek-harness/bugbounty-ops/tools/submission-desk/desk.mjs`.
 Commands take explicit absolute paths; no default engagement or program. All data records are JSON. Existing YAML manifests remain read-only sources; map them into the JSON contract while preserving claim IDs and references. Never copy secret values into chat to perform the mapping.
 
 ```text

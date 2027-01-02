@@ -10,7 +10,7 @@ O mesmo arquivo roda nos dois harnesses. O que muda:
 | | dsh | Pi |
 |---|---|---|
 | shell | `pwsh` | `bash` |
-| raiz do repo | `C:\Users\Yuri\Desktop\Yuri\deepseek-harness` | `/c/Users/Yuri/Desktop/Yuri/deepseek-harness` |
+| raiz do repo | `%USERPROFILE%\Desktop\Yuri\deepseek-harness` | `$HOME/Desktop/Yuri/deepseek-harness` |
 | delegação | `subagent`, `subagent_fork` | não existe — execute em série |
 | browser | `hb_*` 3-tier: `background` (`9229`) / `isolated` (A/B) → `logged_in` (extensão `37086`, zero popup) → `new_browser` (`9230`); proibido `--auto-connect` / `9222` | `agent-browser --session <nome>` headless (proibido `--auto-connect` / `9222`) |
 | busca web | `web_search` / `web_fetch` | `google_search` (com `urls` para página específica) |
@@ -19,7 +19,7 @@ O mesmo arquivo roda nos dois harnesses. O que muda:
 Todo caminho `bugbounty-ops/...` é relativo à raiz do repo. Entre nela antes de rodar qualquer comando:
 
 ```bash
-cd /c/Users/Yuri/Desktop/Yuri/deepseek-harness
+cd "$HOME/Desktop/Yuri/deepseek-harness"
 ```
 
 Se uma instrução abaixo citar uma ferramenta que não existe no harness atual, faça a mesma etapa com o equivalente da tabela ou em série — a etapa é o que importa, não o nome da ferramenta.

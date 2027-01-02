@@ -12,13 +12,15 @@ $ledger = Join-Path $skill 'scripts\hunt_ledger.py'
 $run = 'C:\path\to\engagements\authorized-campaign'
 $db = Join-Path $run 'campaign.sqlite'
 python $ledger cards --offset 0 --limit 10 --full
-python $ledger cards --id 643 --full
+python $ledger cards --id M0643 --full
 python $ledger init --db $db --config (Join-Path $run 'campaign.json')
 ```
 
 Copy the example configuration into the campaign directory, fill it from actual authorization/program rules, and review it before active traffic. `init` requires a nonempty campaign label, authorization reference, exact allowed origins and positive ledger caps. It refuses an existing database. **These structural checks do not verify the authorization's substance.** The agent must inspect the actual policy and permission, not merely populate a label.
 
-`cards` without `--full` returns discovery metadata only. With `--full` it includes every field and the original card body. Read bounded pages and advance the offset through all 1000 records. ID strings use `001` through `999`, then `1000`. The helper checks catalog integrity against the manifest and binds a campaign to the catalog hash.
+`cards` without `--full` returns discovery metadata only. With `--full` it includes every field and the card body. Read bounded pages and advance the offset through all 1,000 records. IDs are `M0001` through `M1000` (`--id` accepts case-insensitive `M####`, for example `m0001`; numeric-only IDs such as `1` are rejected). `--corpus methods-v2` is accepted as a filter. The helper checks catalog integrity against the manifest (normalizing CRLF/LF so Windows and Unix checkouts behave the same) and binds a campaign to the catalog hash.
+
+Campaigns created against an older catalog hash are refused with an error; start a new campaign database with `init` against the current catalog instead of modifying an old database in place.
 
 ## Add an observed context
 
@@ -44,17 +46,17 @@ python $ledger surface --db $db --file (Join-Path $run 'surface.json')
 python $ledger next --db $db --layer baseline --limit 10
 ```
 
-The returned `s-...` ID identifies the exact URL/context pair. Repeating that pair is idempotent. A new context creates another full set of pending obligations, one per catalog ID in both layers. For a child include `"parent": "s-<returned-parent-id>"`. Record the evidence of discovery in the campaign evidence/checkpoint and its pointer in `reason`; the helper does not discover endpoints.
+The returned `s-...` ID identifies the exact URL/context pair. Repeating that pair is idempotent. A new context creates another full set of 1,000 pending obligations, one per catalog ID. For a child include `"parent": "s-<returned-parent-id>"`. Record the evidence of discovery in the campaign evidence/checkpoint and its pointer in `reason`; the helper does not discover endpoints.
 
 Only exact configured HTTP(S) origins are accepted. Basic excluded-path and URL checks are included. They do not enforce network egress, DNS ownership, redirect destinations, program operation permissions or every possible URL normalization. Perform those checks with the request tooling. Use canonical URLs without credentials or fragments; never put secrets in URL queries or context labels.
 
 ## Assess one obligation
 
-Save the actual task ID returned by `next`, for example `s-...:025`, in `assessment.json`:
+Save the actual task ID returned by `next`, for example `s-...:M0025`, in `assessment.json`:
 
 ```json
 {
-  "task_id": "s-REPLACE:025",
+  "task_id": "s-REPLACE:M0025",
   "state": "ready",
   "kind": "test",
   "reason": "The controlled object and second controlled identity satisfy this card's prerequisites",
@@ -75,7 +77,7 @@ python $ledger assess --db $db --file (Join-Path $run 'assessment.json')
 | `not_applicable` | Proven absence of a prerequisite in this context, or explicit exclusion | Reason and nonempty `evidence` paths |
 | `blocked` | Prerequisite, source clarity, permission, tool, account or permitted capability unavailable | Specific reason and next recovery action in that reason |
 
-For `not_applicable`, include `"evidence": ["evidence/technology-and-scope.txt"]`. No mass assessment command exists. Reading a category or failing to discover a feature is not enough. For a mixed `ready` assessment, also supply `hypothesis` and `compatibility` explaining the causal relationship. Use the full source records, not only their titles.
+For `not_applicable`, include `"evidence": ["evidence/technology-and-scope.txt"]`. No mass assessment command exists. Reading a category or failing to discover a feature is not enough. For a mixed `ready` assessment, also supply `hypothesis` and `compatibility` explaining the causal relationship. Use the full card records, not only their titles.
 
 Assessing again reopens the obligation, clears its current result and invalidates the surface review. Previous assessments/results remain in `events` with artifact hashes. Prefer a new versioned surface when the application context changed; reopening is for a retry or correction on the same context.
 
@@ -87,14 +89,14 @@ Example shape, to fill only after an actual test:
 
 ```json
 {
-  "task_id": "s-REPLACE:025",
+  "task_id": "s-REPLACE:M0025",
   "state": "not_reproduced",
   "reason": "The observed server-side boundary held for every enumerated permitted variant",
   "observed": "Controlled account B was denied access while controlled owner A could read the synthetic object",
-  "evidence": ["evidence/025-owner.txt", "evidence/025-nonowner.txt"],
+  "evidence": ["evidence/M0025-owner.txt", "evidence/M0025-nonowner.txt"],
   "controls": {
-    "baseline": "evidence/025-owner.txt",
-    "negative": "evidence/025-nonowner.txt"
+    "baseline": "evidence/M0025-owner.txt",
+    "negative": "evidence/M0025-nonowner.txt"
   },
   "reproduced": false
 }
@@ -128,14 +130,14 @@ python $ledger next --db $db --layer mixed --limit 10
 
 `pairs` considers every ordered pair of assessed, applicable technical baseline IDs. Existing pairs are idempotent. Blocked/unassessed/non-applicable methods do not enter the current universe; their baseline states keep coverage incomplete. When they become applicable, repeat `pairs`. Applicable negative single-method outcomes remain in the universe.
 
-Each candidate starts pending; it must receive a causal compatibility assessment before execution or an evidenced non-applicability disposition. It cannot be relabeled as a procedure. The maximum number of materialized mixed tasks is global to the campaign; missing ordered pairs remain visible in `status`, even after the cap is reached.
+Each candidate starts pending; it must receive a causal compatibility assessment before execution or an evidenced non-applicability disposition. It cannot be relabeled as a procedure. The maximum number of materialized mixed tasks is global to the campaign; missing ordered pairs remain visible in `status` (`unmaterialized_ordered_pairs` and `ordered_pair_coverage`), even after the cap is reached.
 
 For a causally supported longer chain, save `mix.json`:
 
 ```json
 {
   "surface_id": "s-REPLACE",
-  "methods": ["012", "025", "032"],
+  "methods": ["M0012", "M0025", "M0032"],
   "hypothesis": "Replace with a concrete hypothesis supported by observations on controlled resources",
   "preconditions": "Replace with the actual compatible data flow and permission requirements",
   "oracle": "Replace with the observable property that proves or falsifies the complete chain"
@@ -175,6 +177,8 @@ python $ledger events --db $db
 
 `status` returns exit code **0** only for structural closure, **2** for incomplete coverage, **1** for an error. New assessments/results, newly added combinations and child contexts invalidate relevant surface reviews. Review is a required, evidenced agent attestation; it does not perform discovery itself.
 
-`export` returns all tasks, optionally filtered by `--surface` and `--layer`. `events` includes attempt history and deferred candidates. `next` retrieves pending/ready tasks in FIFO creation order with the same optional filters; it does not retry blocked/inconclusive work automatically. Reassess that work when its prerequisites change.
+In `status`, `corpus_coverage` reports `methods-v2` baseline counts (`expected`, `total`, `states`, `completed_technical_tests`, `documented_procedures`, `excluded`), and `ordered_pair_coverage` reports `expected` and `materialized` ordered pairs across all applicable technical IDs.
+
+`export` returns all tasks, optionally filtered by `--surface` and `--layer` (`--corpus methods-v2` is also accepted). `events` includes attempt history and deferred candidates. `next` retrieves pending/ready tasks in FIFO creation order with the same optional filters; it does not retry blocked/inconclusive work automatically. Reassess that work when its prerequisites change.
 
 Persist `runtime.json`, `checkpoint.md`, findings, cleanup obligations and redacted evidence beside the database. Close the process before making a SQLite backup; no automatic migration is provided. Resume the same database with the same catalog after checking live permissions and sessions. Always apply the semantic completion gate in [workflow.md](workflow.md).

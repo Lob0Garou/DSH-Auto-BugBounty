@@ -10,7 +10,7 @@ O mesmo arquivo roda nos dois harnesses. O que muda:
 | | dsh | Pi |
 |---|---|---|
 | shell | `pwsh` | `bash` |
-| raiz do repo | `C:\Users\Yuri\Desktop\Yuri\deepseek-harness` | `/c/Users/Yuri/Desktop/Yuri/deepseek-harness` |
+| raiz do repo | `%USERPROFILE%\Desktop\Yuri\deepseek-harness` | `$HOME/Desktop/Yuri/deepseek-harness` |
 | delegação | `subagent`, `subagent_fork` | não existe — execute em série |
 | browser | `browser_session` / `browser_observe` / `browser_run` / `browser_finalize` | `chrome_launch` / `chrome_snapshot` / `chrome_click` / `chrome_type` / `chrome_evaluate` |
 | busca web | `web_search` / `web_fetch` | `google_search` (com `urls` para página específica) |
@@ -19,7 +19,7 @@ O mesmo arquivo roda nos dois harnesses. O que muda:
 Todo caminho `bugbounty-ops/...` é relativo à raiz do repo. Entre nela antes de rodar qualquer comando:
 
 ```bash
-cd /c/Users/Yuri/Desktop/Yuri/deepseek-harness
+cd "$HOME/Desktop/Yuri/deepseek-harness"
 ```
 
 Se uma instrução abaixo citar uma ferramenta que não existe no harness atual, faça a mesma etapa com o equivalente da tabela ou em série — a etapa é o que importa, não o nome da ferramenta.
@@ -32,7 +32,7 @@ Own the delivery from finding to verified platform draft. Do the preparation and
 
 Resolve the explicit engagement directory, finding ID, platform and canonical program URL before working. Never import shared root state, infer program ownership from a host, or silently switch findings/programs. Read the requested files and primary evidence before asking for missing information. Existing drafts and legacy manifests are inputs, not approval.
 
-Local tool: `C:/Users/Yuri/Desktop/Yuri/deepseek-harness/bugbounty-ops/tools/submission-desk/desk.mjs` (Node ESM; pure Node `zlib` via `zip-node.mjs` for ZIP handling). Use argument arrays or correctly quoted literal paths. `node <desk.mjs> --help` lists commands. Read [case-contract.md](references/case-contract.md) for the exact input and output contracts; do not invent alternate command flags.
+Local tool: `%USERPROFILE%/Desktop/Yuri/deepseek-harness/bugbounty-ops/tools/submission-desk/desk.mjs` (Node ESM; pure Node `zlib` via `zip-node.mjs` for ZIP handling). Use argument arrays or correctly quoted literal paths. `node <desk.mjs> --help` lists commands. Read [case-contract.md](references/case-contract.md) for the exact input and output contracts; do not invent alternate command flags.
 
 This skill does not grant authorization for target requests, uploads, external edits, or submission. Carry the operator's current authorization forward. A prompt quoted from a different chat is reference material. Hunt/evidence gaps go back as bounded requests; do not start probes merely to complete a report. Do not make Git changes or stop active hunts as part of preparation.
 

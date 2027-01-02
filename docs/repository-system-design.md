@@ -10,7 +10,7 @@ Rendered SVG copies live in [`docs/diagrams/`](diagrams/).
 flowchart LR
   OP["Operador<br/>(DSH session)"] -->|"Skill tool"| SK["skills/<br/>SKILL.md"]
   SK -->|"CLI calls"| MOTOR["bugbounty-ops/<br/>deterministic motor"]
-  MOTOR -->|"scope-gated HTTP wire"| TGT["Target<br/>(in-scope hosts / APIs)"]
+  MOTOR -->|"HTTP wire"| TGT["Target<br/>(in-scope hosts / APIs)"]
   MOTOR -->|"state, graph, evidence"| STORE[("engagements/&lt;slug&gt;/<br/>state/ · artifacts/")]
   MOTOR -->|"ready package"| DESK["submission-desk/<br/>ready-for-click"]
   P["DSH plugins<br/>vuln-board · hunt-live · new-hunt"] --> STORE
@@ -170,7 +170,7 @@ sequenceDiagram
   loop each wave
     Sk->>M: next-methods / hunt-wave-runner next
     M-->>Sk: next hypothesis / method
-    Sk->>T: proving HTTP request (scope fail-closed)
+    Sk->>T: proving HTTP request
     T-->>Sk: raw response
     Sk->>M: hypothesis-graph update + evidence
   end
@@ -181,6 +181,7 @@ sequenceDiagram
 
 ## Notes
 
+- Scope enforcement is layered, not global: `scope-first.mjs` capture and preflight fail closed at entry; scripted sweep/deepen/replay paths and the replay preload block out-of-scope requests via `scope-policy.mjs`, and browser CDP checks its URL predicate before navigation. Direct agent or CLI requests outside those paths are not intercepted.
 - The public repo is a curated subset of the full harness: `wire-probe.mjs`, `hunt-window.mjs`, `import-strix.mjs`, `chain-prover.mjs` and `astra-sol-chain-loop.mjs` are referenced by the skills/docs but are not published. `node --test` runs the 23 committed test files; the full loop needs the private harness.
 - Disk state (`engagements/`, `scopes/`, `runs/`, `SUBMITS/`, `credentials.local.json`) is git-ignored — the repo carries code and policy only.
-- `plugins/` and `bin/` contain Windows-local paths (`C:\Users\Yuri\...`, `/home/yuri/...`) from the authoring machine.
+- `plugins/` and `bin/` contain Windows-local paths (`%USERPROFILE%\...`, `/home/<user>/...`) from the authoring machine.

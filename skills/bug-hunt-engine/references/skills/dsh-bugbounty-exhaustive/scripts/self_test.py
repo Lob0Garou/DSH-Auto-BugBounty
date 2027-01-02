@@ -5,7 +5,6 @@ import tempfile
 import unittest
 import subprocess
 import sys
-import hashlib
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -47,21 +46,21 @@ class CoverageTests(unittest.TestCase):
                             controls=dict(baseline='evidence.txt', negative='evidence.txt'),
                             reproduced=True))
 
-    def test_all_two_thousand_and_first_success_does_not_complete(self):
+    def test_all_one_thousand_and_first_success_does_not_complete(self):
         tasks = self.db.tasks(self.surface)
-        self.assertEqual(len(tasks), 2000)
+        self.assertEqual(len(tasks), 1000)
         self.ready(tasks[0]['id'])
         self.result(tasks[0]['id'], 'confirmed')
         status = self.db.status()
         self.assertFalse(status['complete'])
-        self.assertEqual(status['states']['pending'], 1999)
+        self.assertEqual(status['states']['pending'], 999)
 
     def test_new_context_reopens_all_and_duplicate_is_idempotent(self):
         other = self.add_surface('member')
         self.assertNotEqual(other, self.surface)
         self.assertEqual(self.add_surface('member'), other)
-        self.assertEqual(len(self.db.tasks(other)), 2000)
-        self.assertEqual(self.db.status()['total'], 4000)
+        self.assertEqual(len(self.db.tasks(other)), 1000)
+        self.assertEqual(self.db.status()['total'], 2000)
 
     def test_scope_and_caps_do_not_silently_finish(self):
         for url in ['https://app.example.test.evil.test/', 'https://other.example.test/',
@@ -90,7 +89,7 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(len(mixed), 2)
         self.assertEqual(mixed[0]['methods'], list(reversed(mixed[1]['methods'])))
         self.assertEqual(self.db.generate_pairs(self.surface)['created'], 0)
-        self.assertEqual(len(self.db.tasks(self.surface, 'baseline')), 2000)
+        self.assertEqual(len(self.db.tasks(self.surface, 'baseline')), 1000)
 
     def test_false_completion_without_branch_review_is_rejected(self):
         self.assertIn('unreviewed_surfaces', self.db.status())
@@ -133,7 +132,7 @@ class CoverageTests(unittest.TestCase):
         self.assertTrue(result['capped'])
         self.assertEqual(self.db.status()['unmaterialized_ordered_pairs'], 5)
         with self.assertRaises(ValueError):
-            self.db.add_mix(dict(surface_id=self.surface, methods=['001', '002', '003'],
+            self.db.add_mix(dict(surface_id=self.surface, methods=['M0001', 'M0002', 'M0003'],
                                  hypothesis='Synthetic causal chain', preconditions='Fixture only',
                                  oracle='Synthetic condition'))
         self.assertEqual(len(self.db.status()['deferred_candidate_events']), 1)
@@ -153,7 +152,7 @@ class CoverageTests(unittest.TestCase):
         for task in tasks[:4]:
             self.ready(task['id'])
         with self.assertRaises(ValueError):
-            self.db.add_mix(dict(surface_id=self.surface, methods=['001', '002', '003', '004'],
+            self.db.add_mix(dict(surface_id=self.surface, methods=['M0001', 'M0002', 'M0003', 'M0004'],
                                  hypothesis='Synthetic extension', preconditions='Fixture only',
                                  oracle='Synthetic condition'))
         self.assertEqual(len(self.db.status()['deferred_candidate_events']), 1)
@@ -186,7 +185,7 @@ class CoverageTests(unittest.TestCase):
             self.add_surface('member')
         other = ledger.Campaign(self.db.path)
         try:
-            self.assertEqual(len(other.tasks()), 2000)
+            self.assertEqual(len(other.tasks()), 1000)
             self.assertEqual(len(other.status()['deferred_candidate_events']), 1)
         finally:
             other.close()
@@ -209,46 +208,48 @@ class CoverageTests(unittest.TestCase):
         self.assertGreater(self.db.status()['invalid_baseline_obligations'], 0)
         self.assertFalse(self.db.status()['complete'])
 
-    def test_both_corpora_have_complete_independent_namespaces(self):
+    def test_single_methods_corpus_has_complete_namespace_and_schema(self):
         cards = ledger.catalog()
-        expected = {f'{i:03d}' for i in range(1, 1001)} | {f'M{i:04d}' for i in range(1, 1001)}
-        self.assertEqual(len(cards), 2000)
+        expected = {f'M{i:04d}' for i in range(1, 1001)}
+        self.assertEqual(len(cards), 1000)
         self.assertEqual({c['id'] for c in cards}, expected)
-        self.assertEqual(sum(c['corpus'] == 'original' for c in cards), 1000)
-        self.assertEqual(sum(c['corpus'] == 'methods-v2' for c in cards), 1000)
+        self.assertTrue(all(c['corpus'] == 'methods-v2' for c in cards))
+        self.assertTrue(all(len(c['fields']) == 9 and 'Fontes' not in c['fields'] for c in cards))
+        self.assertTrue(all('**Fontes:**' not in c['body'] for c in cards))
+        self.assertNotIn('extension_from', ledger.manifest())
 
-    def test_cross_corpus_pairs_and_longer_chain_are_independent(self):
-        for method in ['001', 'M0001', 'M1000']:
+    def test_same_corpus_pairs_and_longer_chain_are_independent(self):
+        for method in ['M0001', 'M0002', 'M1000']:
             self.ready(self.surface+':'+method)
         self.db.generate_pairs(self.surface)
         pairs = {tuple(t['methods']) for t in self.db.tasks(self.surface, 'mixed')}
         self.assertEqual(len(pairs), 6)
-        self.assertIn(('001', 'M0001'), pairs)
-        self.assertIn(('M0001', '001'), pairs)
+        self.assertIn(('M0001', 'M0002'), pairs)
+        self.assertIn(('M0002', 'M0001'), pairs)
         self.assertIn(('M0001', 'M1000'), pairs)
-        mixed = self.db.add_mix(dict(surface_id=self.surface, methods=['M0001', '001', 'M1000'],
-                                    hypothesis='Synthetic cross-layer causal chain',
+        mixed = self.db.add_mix(dict(surface_id=self.surface, methods=['M0001', 'M0002', 'M1000'],
+                                    hypothesis='Synthetic causal chain',
                                     preconditions='Local fixture only', oracle='Synthetic invariant'))
         self.assertEqual(self.db.task_row(mixed)['layer'], 'mixed')
         stats = self.db.status()['ordered_pair_coverage']
-        self.assertEqual(stats['expected_cross_corpus'], 4)
-        self.assertEqual(stats['materialized_cross_corpus'], 4)
+        self.assertEqual(stats['expected'], 6)
+        self.assertEqual(stats['materialized'], 6)
+        self.assertNotIn('expected_cross_corpus', stats)
 
-    def test_closing_original_layer_leaves_entire_new_layer_pending(self):
-        for task in self.db.tasks(self.surface):
-            if task['methods'][0].startswith('M'):
-                continue
+    def test_partial_dispositions_do_not_close_single_corpus(self):
+        for task in self.db.tasks(self.surface)[:500]:
             self.db.assess(dict(task_id=task['id'], state='not_applicable', kind='test',
-                                reason='Synthetic original-layer exclusion', evidence=['evidence.txt']))
+                                reason='Synthetic fixture exclusion', evidence=['evidence.txt']))
         self.db.review(dict(surface_id=self.surface, reason='Synthetic review',
                             branch_review='Fixture only', higher_order_review='No causal edges yet',
                             evidence=['evidence.txt']))
         status = self.db.status()
         self.assertFalse(status['complete'])
-        self.assertEqual(status['corpus_coverage']['original']['states']['not_applicable'], 1000)
-        self.assertEqual(status['corpus_coverage']['methods-v2']['states']['pending'], 1000)
+        self.assertEqual(status['corpus_coverage']['methods-v2']['states']['not_applicable'], 500)
+        self.assertEqual(status['corpus_coverage']['methods-v2']['states']['pending'], 500)
+        self.assertEqual(status['corpus_coverage']['methods-v2']['expected'], 1000)
 
-    def test_new_layer_first_success_and_last_id_stay_accounted(self):
+    def test_method_first_success_and_last_id_stay_accounted(self):
         self.ready(self.surface+':M0001')
         self.result(self.surface+':M0001', 'confirmed')
         self.assertFalse(self.db.status()['complete'])
@@ -257,64 +258,19 @@ class CoverageTests(unittest.TestCase):
             self.db.conn.execute('DELETE FROM tasks WHERE id=?', (self.surface+':M1000',))
         self.assertGreater(self.db.status()['invalid_baseline_obligations'], 0)
 
-    def test_cli_explicit_new_ids_and_layer_pagination(self):
+    def test_cli_explicit_ids_and_corpus_pagination(self):
         for args, expected in [(['--id', 'm0001'], 'M0001'),
-                               (['--id', '1'], '001'),
+                               (['--id', 'M1000'], 'M1000'),
                                (['--corpus', 'methods-v2', '--offset', '999', '--limit', '1'], 'M1000')]:
             result = subprocess.run([sys.executable, str(SCRIPT), 'cards', *args],
                                     capture_output=True, text=True, encoding='utf-8')
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual(json.loads(result.stdout)[0]['id'], expected)
-
-    def legacy_fixture(self):
-        with self.db.conn:
-            for task in self.db.tasks():
-                if task['layer'] == 'baseline' and task['methods'][0].startswith('M'):
-                    self.db.conn.execute('DELETE FROM tasks WHERE id=?', (task['id'],))
-            self.db.conn.execute("UPDATE meta SET value=? WHERE key='catalog_hash'",
-                                 (ledger.manifest()['extension_from']['campaign_catalog_hash'],))
-
-    def test_explicit_extension_preserves_original_database_and_history(self):
-        self.add_surface('member')
-        first = self.surface+':001'
-        self.ready(first)
-        self.result(first, 'confirmed')
-        self.legacy_fixture()
-        originals = [tuple(r) for r in self.db.conn.execute('SELECT * FROM tasks ORDER BY seq')]
-        history = [tuple(r) for r in self.db.conn.execute('SELECT * FROM events ORDER BY seq')]
-        before = hashlib.sha256(self.db.path.read_bytes()).hexdigest()
-        output = self.root/'extended.sqlite'
-        result = ledger.extend_campaign(self.db.path, output)
-        self.assertEqual(result['added_obligations'], 2000)
-        self.assertEqual(hashlib.sha256(self.db.path.read_bytes()).hexdigest(), before)
-        extended = ledger.Campaign(output)
-        try:
-            self.assertEqual(len(extended.tasks()), 4000)
-            self.assertEqual(extended.task_row(first)['state'], 'confirmed')
-            rows = [tuple(r) for r in extended.conn.execute('SELECT * FROM tasks ORDER BY seq')]
-            self.assertEqual(rows[:len(originals)], originals)
-            events = [tuple(r) for r in extended.conn.execute('SELECT * FROM events ORDER BY seq')]
-            self.assertEqual(events[:len(history)], history)
-            self.assertEqual(extended.status()['unreviewed_surfaces'], 2)
-            self.assertEqual(extended.status()['corpus_coverage']['methods-v2']['states']['pending'], 2000)
-        finally:
-            extended.close()
-
-    def test_unknown_or_incomplete_legacy_catalog_refuses_extension(self):
-        self.legacy_fixture()
-        with self.db.conn:
-            self.db.conn.execute('DELETE FROM tasks WHERE id=?', (self.surface+':1000',))
-        with self.assertRaises(ValueError):
-            ledger.extend_campaign(self.db.path, self.root/'incomplete.sqlite')
-        self.assertFalse((self.root/'incomplete.sqlite').exists())
-        with self.db.conn:
-            self.db.conn.execute("UPDATE meta SET value='unknown' WHERE key='catalog_hash'")
-        with self.assertRaises(ValueError):
-            ledger.extend_campaign(self.db.path, self.root/'unknown.sqlite')
-        self.assertFalse((self.root/'unknown.sqlite').exists())
+        numeric_only = subprocess.run([sys.executable, str(SCRIPT), 'cards', '--id', '1'],
+                                      capture_output=True, text=True, encoding='utf-8')
+        self.assertEqual(numeric_only.returncode, 1)
+        self.assertIn('error', json.loads(numeric_only.stderr))
 
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)
-
-

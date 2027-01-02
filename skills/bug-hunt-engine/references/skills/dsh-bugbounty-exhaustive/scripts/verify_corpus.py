@@ -1,10 +1,11 @@
 """Verify the packaged source bytes, catalog completeness and every source pointer.
 
-Two corpora coexist: the original 1000 tips (numeric IDs, `### 001. Title`) and the
-1000-method layer (explicit `M####` IDs, `### M0001 — Title`). Nothing here is
-hardcoded to a count: the manifest declares the corpora, the ids and the source
-files, and this verifier fails loudly when a corpus is missing a rule instead of
-silently checking only the layer it knows.
+One corpus is packaged: 1000 v2 method cards (explicit `M####` IDs,
+`### M0001 — Title`, nine mechanism fields without external `Fontes` links).
+Nothing here is hardcoded to a count: the manifest declares the corpus, the ids and
+the source file, and this verifier fails loudly when a corpus is missing a rule.
+Digests and slices are checked over canonical LF text so Windows CRLF checkouts
+verify identically to LF checkouts.
 """
 import hashlib
 import json
@@ -16,16 +17,6 @@ BASE = Path(__file__).resolve().parents[1]
 # One entry per corpus id declared in the manifest. `heading` must capture
 # (id, title); `fields` is the exact labeled-field set of that layer.
 CORPUS_RULES = {
-    'original': {
-        'heading': r'^###\s+(\d{1,4})\.\s+([^\r\n]+)',
-        'id_pattern': r'\d{1,4}',
-        'fields': {
-            'Categoria', 'Princípio e por que importa', 'Quando se aplica',
-            'Como validar em alvo autorizado ou laboratório', 'Exemplo hipotético',
-            'Evidência e critério de sucesso', 'Armadilha e falso positivo', 'Fonte no X',
-            'Resumo fiel do post', 'Elaboração deste guia',
-        },
-    },
     'methods-v2': {
         'heading': r'^###\s+(M\d{4})\s+[—–-]\s+([^\r\n]+)',
         'id_pattern': r'M\d{4}',
@@ -33,7 +24,7 @@ CORPUS_RULES = {
             'Classe', 'Mecanismo (por que funciona)', 'Pré-condições',
             'Como reconhecer alvos', 'Procedimento de teste',
             'Confirmação / falso positivo', 'Demonstração de impacto (segura)',
-            'Variantes', 'Remediação', 'Fontes',
+            'Variantes', 'Remediação',
         },
     },
 }
@@ -42,6 +33,10 @@ CORPUS_RULES = {
 def check(condition, message):
     if not condition:
         raise ValueError(message)
+
+
+def canonical_lf(raw):
+    return raw.decode('utf-8-sig').replace('\r\n', '\n').replace('\r', '\n')
 
 
 def rule_for(corpus_id):
@@ -54,9 +49,10 @@ def rule_for(corpus_id):
 
 def verify():
     manifest = json.loads((BASE/'references/corpus-manifest.json').read_text(encoding='utf-8'))
-    catalog_raw = (BASE/'references/catalog.json').read_bytes()
-    check(hashlib.sha256(catalog_raw).hexdigest() == manifest['catalog_sha256'], 'Catalog hash mismatch')
-    cards = json.loads(catalog_raw)
+    catalog_text = canonical_lf((BASE/'references/catalog.json').read_bytes())
+    check(hashlib.sha256(catalog_text.encode('utf-8')).hexdigest() == manifest['catalog_sha256'],
+          'Catalog hash mismatch')
+    cards = json.loads(catalog_text)
 
     corpora = manifest['corpora']
     check(bool(corpora), 'Manifest declares no corpora')
@@ -87,10 +83,10 @@ def verify():
     for item in manifest['sources']:
         path = (BASE/'references/sources'/item['file']).resolve()
         check(path.is_relative_to((BASE/'references/sources').resolve()), 'Invalid source path')
-        raw = path.read_bytes()
-        check(len(raw) == item['bytes'], f'Source size mismatch: {item["file"]}')
-        check(hashlib.sha256(raw).hexdigest() == item['sha256'], f'Source hash mismatch: {item["file"]}')
-        text = raw.decode('utf-8-sig')
+        text = canonical_lf(path.read_bytes())
+        encoded = text.encode('utf-8')
+        check(len(encoded) == item['bytes'], f'Source size mismatch: {item["file"]}')
+        check(hashlib.sha256(encoded).hexdigest() == item['sha256'], f'Source hash mismatch: {item["file"]}')
         corpus_id = item['corpus']
         rule = rule_for(corpus_id)
         found = re.findall(rule['heading'], text, re.M)
@@ -111,10 +107,15 @@ def verify():
         body = ''.join(lines[start-1:end]).rstrip()
         check(body == card['body'], f'Source pointer/body mismatch: {card["id"]}')
         expected_fields = rule['fields']
-        check(expected_fields.issubset(card['fields']),
-              f'Missing fields: {card["id"]} '
-              f'(absent: {sorted(expected_fields - set(card["fields"]))})')
+        check(set(card['fields']) == expected_fields,
+              f'Field schema mismatch: {card["id"]} '
+              f'(absent: {sorted(expected_fields - set(card["fields"]))}, '
+              f'extra: {sorted(set(card["fields"]) - expected_fields)})')
         check(all(card['fields'][f] for f in expected_fields), f'Empty field: {card["id"]}')
+        check('Fontes' not in card['fields'] and '**Fontes:**' not in body,
+              f'External source links block still present: {card["id"]}')
+        check(not re.search(r'^\s*-\s*https?://', body, re.M),
+              f'Source URL list still present: {card["id"]}')
         heading = re.match(rule['heading'], body)
         check(heading is not None and str(heading[1]) == str(card['id'])
               and heading[2].strip() == card['title'], f'Heading mismatch: {card["id"]}')
